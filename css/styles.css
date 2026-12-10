@@ -1446,11 +1446,6 @@ h1 em {
   gap: 14px;
 }
 
-/* Subtle alternating editorial wave rhythm on desktop */
-.s-step:nth-child(even) {
-  margin-top: 28px;
-}
-
 .s-step__media {
   position: relative;
   border-radius: var(--radius-lg);
