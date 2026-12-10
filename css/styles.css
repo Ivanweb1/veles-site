@@ -1,55 +1,55 @@
 /* ==========================================================================
-   ВЕЛЕС — Lawora Architectural Editorial System + Veles Logo Gold
-   Fonts: Inter Tight + Playfair Display (exact Lawora pairing)
+   ВЕЛЕС — Original Editorial Legal-Tech Design System
+   Aesthetic DNA: Inter Tight + Playfair Display Italic, Midnight Navy,
+   Architectural White/Grey & Veles Logo Gold — original block compositions
    ========================================================================== */
 
 :root {
-  /* Brand Gold — sampled from Veles monogram */
+  /* Veles Brand Gold (sampled from logo) */
   --gold-bright: #efca65;
-  --gold-mid: #e3b857;
-  --gold-primary: #d6a046;
-  --gold-deep: #b57a24;
-  --gold-ink: #9d6616;
-  --gold-gradient: linear-gradient(135deg, #b57a24 0%, #cc9233 54%, #dfa944 100%);
-  --gold-gradient-hover: linear-gradient(135deg, #a36b1c 0%, #bc8327 54%, #d39b36 100%);
-  --gold-soft: rgba(214, 160, 70, 0.12);
-  --gold-border: rgba(214, 160, 70, 0.36);
+  --gold-mid: #e0b350;
+  --gold-primary: #d19938;
+  --gold-deep: #b37820;
+  --gold-ink: #996214;
+  --gold-gradient: linear-gradient(135deg, #b37820 0%, #cc9233 54%, #dfa844 100%);
+  --gold-gradient-hover: linear-gradient(135deg, #a06918 0%, #ba8126 54%, #d19936 100%);
+  --gold-soft: rgba(209, 153, 56, 0.11);
+  --gold-border: rgba(209, 153, 56, 0.34);
 
-  /* Lawora Architectural Neutrals */
+  /* Architectural Neutrals */
   --navy: #0b1a2a;
-  --navy-2: #122438;
-  --obsidian: #111316;
+  --navy-2: #12253a;
+  --obsidian: #101317;
   --surface-white: #ffffff;
   --surface-grey: #f4f5f7;
-  --surface-chip: #ebedf0;
+  --surface-warm: #f7f6f2;
 
-  /* Ink */
+  /* Typography Ink */
   --ink: #0f1419;
-  --ink-secondary: #4e5660;
-  --ink-muted: #767f8a;
+  --ink-secondary: #4e5661;
+  --ink-muted: #767f8b;
   --ink-on-dark: #f5f7fa;
   --ink-on-dark-muted: rgba(245, 247, 250, 0.72);
 
-  /* Borders & Shadows */
+  /* Hairlines & Elevations */
   --line: rgba(15, 20, 25, 0.09);
   --line-strong: rgba(15, 20, 25, 0.16);
   --line-dark: rgba(255, 255, 255, 0.12);
   --shadow-sm: 0 2px 10px rgba(11, 26, 42, 0.05);
   --shadow-md: 0 14px 36px rgba(11, 26, 42, 0.07);
   --shadow-lg: 0 24px 60px rgba(11, 26, 42, 0.16);
-  --shadow-nav: 0 16px 40px rgba(0, 0, 0, 0.24);
 
-  /* Typography */
+  /* Fonts */
   --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
 
-  /* Geometry */
+  /* Grid & Geometry */
+  --container: 1220px;
+  --gutter: clamp(18px, 3vw, 40px);
   --radius-sm: 8px;
   --radius-md: 14px;
-  --radius-lg: 18px;
+  --radius-lg: 20px;
   --radius-xl: 24px;
-  --container: 1240px;
-  --gutter: clamp(18px, 3vw, 40px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -70,7 +70,7 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.56;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -109,137 +109,109 @@ button {
 }
 
 /* ==========================================================================
-   Lawora Signature Section Marker (01 · Label) & Headings
+   Editorial Typography Helpers
    ========================================================================== */
 
-.sec-tag {
+.eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 18px;
-}
-
-.sec-tag__num {
-  display: inline-grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--navy);
-  color: #ffffff;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  flex-shrink: 0;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  margin-bottom: 14px;
 }
 
-.sec-tag__label {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  letter-spacing: 0.01em;
+.eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 1.5px;
+  background: var(--gold-primary);
+}
+
+.eyebrow--light {
+  color: var(--gold-bright);
+}
+
+.eyebrow--light::before {
+  background: var(--gold-bright);
 }
 
 h1 em,
 h2 em,
-.editorial-heading em {
+.heading em {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 500;
   letter-spacing: -0.005em;
 }
 
-.editorial-heading {
+.heading {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  font-size: clamp(2rem, 3.5vw, 3.1rem);
   font-weight: 500;
   line-height: 1.07;
   letter-spacing: -0.03em;
   color: var(--ink);
 }
 
-.lead-copy {
+.lead {
   margin: 0;
   font-size: 15.5px;
-  line-height: 1.56;
+  line-height: 1.58;
   color: var(--ink-secondary);
 }
 
 /* ==========================================================================
-   Buttons — Signature Lawora Gold & Navy with Inset Arrow Square
+   Buttons — Refined Architectural Proportion (pixel-exact unified heights)
    ========================================================================== */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  min-height: 50px;
-  padding: 10px 11px 10px 20px;
-  border-radius: 9px;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 10px;
   border: 1px solid transparent;
   font-size: 14.5px;
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
-  transition: transform 0.26s var(--ease), box-shadow 0.26s var(--ease), background 0.26s var(--ease), border-color 0.26s var(--ease), color 0.26s var(--ease);
-}
-
-.btn--plain {
-  padding: 10px 22px;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
 }
 
 .btn--sm {
   min-height: 40px;
-  padding: 7px 8px 7px 15px;
+  padding: 0 16px;
   font-size: 13.5px;
-  border-radius: 8px;
-  gap: 10px;
+  border-radius: 9px;
+  gap: 8px;
 }
 
-.btn--sm.btn--plain {
-  padding: 7px 16px;
+.btn__arrow {
+  display: inline-flex;
+  transition: transform 0.25s var(--ease);
 }
 
-.btn__icon {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  background: #ffffff;
-  color: var(--gold-deep);
-  flex-shrink: 0;
-  transition: transform 0.26s var(--ease);
-}
-
-.btn--sm .btn__icon {
-  width: 24px;
-  height: 24px;
-  border-radius: 5px;
-}
-
-.btn__icon svg {
-  width: 13px;
-  height: 13px;
-}
-
-.btn:hover .btn__icon {
-  transform: translateX(2px);
+.btn:hover .btn__arrow {
+  transform: translateX(3px);
 }
 
 .btn-primary {
   background: var(--gold-gradient);
   color: #ffffff;
-  text-shadow: 0 1px 2px rgba(90, 56, 8, 0.22);
-  box-shadow: 0 8px 22px rgba(181, 122, 36, 0.26), inset 0 1px 0 rgba(255, 245, 214, 0.32);
+  text-shadow: 0 1px 2px rgba(88, 54, 8, 0.2);
+  box-shadow: 0 8px 22px rgba(179, 120, 32, 0.26), inset 0 1px 0 rgba(255, 245, 214, 0.3);
 }
 
 .btn-primary:hover {
   background: var(--gold-gradient-hover);
   transform: translateY(-1px);
-  box-shadow: 0 12px 28px rgba(181, 122, 36, 0.36);
+  box-shadow: 0 12px 28px rgba(179, 120, 32, 0.36);
 }
 
 .btn-navy {
@@ -247,38 +219,34 @@ h2 em,
   color: #ffffff;
 }
 
-.btn-navy .btn__icon {
-  color: var(--navy);
-}
-
 .btn-navy:hover {
   background: var(--navy-2);
   transform: translateY(-1px);
 }
 
-.btn-secondary {
+.btn-outline {
   background: var(--surface-white);
   color: var(--ink);
   border-color: var(--line-strong);
 }
 
-.btn-secondary:hover {
+.btn-outline:hover {
   border-color: var(--navy);
   color: var(--navy);
   transform: translateY(-1px);
 }
 
-.btn-dark-ghost {
+.btn-glass {
   background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.26);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
 
-.btn-dark-ghost:hover {
+.btn-glass:hover {
   background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(239, 202, 101, 0.58);
+  border-color: rgba(239, 202, 101, 0.6);
   transform: translateY(-1px);
 }
 
@@ -301,56 +269,62 @@ h2 em,
 }
 
 /* ==========================================================================
-   Floating Lawora Header Bar
+   Architectural Top Header Bar (Clean Sticky Strip — Not Floating Box Clone)
    ========================================================================== */
 
 .site-header {
-  position: fixed;
-  top: clamp(18px, 2.2vw, 28px);
-  left: 0;
-  right: 0;
+  position: sticky;
+  top: 0;
   z-index: 90;
-  pointer-events: none;
-  transition: top 0.3s var(--ease);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow 0.28s var(--ease);
 }
 
 .site-header.is-scrolled {
-  top: 12px;
+  box-shadow: 0 8px 28px rgba(11, 26, 42, 0.08);
 }
 
-.nav-shell {
-  pointer-events: auto;
-  width: min(100% - clamp(28px, 4.5vw, 68px), 1240px);
-  margin-inline: auto;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(15, 20, 25, 0.08);
-  border-radius: 12px;
-  box-shadow: var(--shadow-nav);
-  padding: 9px 12px 9px 18px;
+.nav-bar {
+  height: 74px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-}
-
-.site-header.is-scrolled .nav-shell {
-  border-color: rgba(15, 20, 25, 0.12);
-  box-shadow: 0 12px 32px rgba(11, 26, 42, 0.13);
+  gap: 24px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   flex-shrink: 0;
 }
 
-.brand__mark {
-  height: 34px;
-  width: auto;
+/* Navy monogram tile makes the thin gold Veles emblem crisp & unmistakable on white */
+.brand__crest {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--navy);
+  border: 1px solid rgba(224, 179, 80, 0.34);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.brand__crest img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
 }
 
 .brand__name {
@@ -362,8 +336,25 @@ h2 em,
   line-height: 1;
 }
 
+.brand__sub {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  line-height: 1.1;
+}
+
 .brand--dark .brand__name {
   color: #ffffff;
+}
+
+.brand--dark .brand__sub {
+  color: rgba(245, 247, 250, 0.56);
+}
+
+.brand--dark .brand__crest {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(239, 202, 101, 0.34);
 }
 
 .nav-links {
@@ -380,7 +371,7 @@ h2 em,
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 8px 13px;
+  padding: 8px 14px;
   border-radius: 8px;
   border: 0;
   background: transparent;
@@ -457,7 +448,7 @@ h2 em,
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
@@ -466,8 +457,8 @@ h2 em,
   align-items: center;
   gap: 7px;
   min-height: 40px;
-  padding: 7px 14px;
-  border-radius: 8px;
+  padding: 0 15px;
+  border-radius: 9px;
   font-size: 13.5px;
   font-weight: 500;
   color: var(--ink);
@@ -491,9 +482,9 @@ h2 em,
   display: none;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--ink);
@@ -502,14 +493,9 @@ h2 em,
 /* Mobile Drawer */
 .mobile-drawer {
   display: none;
-  pointer-events: auto;
-  width: min(100% - clamp(28px, 4.5vw, 68px), 1240px);
-  margin: 10px auto 0;
+  border-top: 1px solid var(--line);
   background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: var(--shadow-lg);
-  padding: 16px;
+  padding: 16px var(--gutter) 20px;
 }
 
 .mobile-drawer.is-open {
@@ -533,8 +519,8 @@ h2 em,
   color: var(--ink);
 }
 
-.mobile-drawer__links a:hover,
-.mobile-drawer__links a.active {
+.mobile-drawer__links a.active,
+.mobile-drawer__links a:hover {
   background: var(--surface-grey);
   color: var(--gold-ink);
 }
@@ -562,98 +548,60 @@ h2 em,
 }
 
 /* ==========================================================================
-   1. HERO — Framed Lawora Editorial Stage
+   1. HERO — Framed Editorial Canvas + Integrated 3-Pillar Bottom Glass Dock
    ========================================================================== */
 
-.hero-frame {
-  padding: clamp(10px, 1.2vw, 16px);
+.hero-wrap {
+  padding: 18px 0 clamp(32px, 4vw, 52px);
   background: var(--surface-white);
 }
 
-.hero-banner {
+.hero-stage {
   position: relative;
-  min-height: clamp(640px, calc(100svh - 32px), 860px);
+  min-height: clamp(560px, calc(100svh - 118px), 740px);
   border-radius: var(--radius-xl);
   overflow: hidden;
   background: var(--obsidian);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  box-shadow: 0 22px 64px rgba(11, 26, 42, 0.2);
+  justify-content: space-between;
+  box-shadow: 0 22px 60px rgba(11, 26, 42, 0.18);
 }
 
-.hero-banner__media {
+.hero-stage__media {
   position: absolute;
   inset: 0;
   z-index: 0;
 }
 
-.hero-banner__media img {
+.hero-stage__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: 62% 38%;
 }
 
-.hero-banner__shade {
+.hero-stage__shade {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(56% 66% at 72% 40%, rgba(214, 160, 70, 0.08) 0%, transparent 62%),
-    linear-gradient(180deg, rgba(11, 14, 18, 0.42) 0%, rgba(11, 14, 18, 0.16) 40%, rgba(10, 13, 17, 0.86) 100%),
-    linear-gradient(90deg, rgba(10, 13, 17, 0.8) 0%, rgba(10, 13, 17, 0.36) 52%, rgba(10, 13, 17, 0.14) 100%);
+    linear-gradient(90deg, rgba(10, 14, 19, 0.9) 0%, rgba(10, 14, 19, 0.56) 48%, rgba(10, 14, 19, 0.14) 100%),
+    linear-gradient(180deg, rgba(10, 14, 19, 0.25) 0%, rgba(10, 14, 19, 0.12) 45%, rgba(10, 14, 19, 0.88) 100%);
 }
 
-.hero-banner__inner {
+.hero-stage__body {
   position: relative;
-  z-index: 3;
-  width: min(100% - clamp(32px, 5vw, 96px), 1200px);
-  margin-inline: auto;
-  padding: clamp(132px, 16vh, 170px) 0 clamp(38px, 5vh, 58px);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: flex-end;
-  gap: clamp(28px, 4vw, 56px);
-}
-
-.hero-content {
-  max-width: 720px;
-}
-
-.hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--gold-bright);
-  margin-bottom: 16px;
-}
-
-.hero-kicker::before {
-  content: "";
-  width: 24px;
-  height: 1px;
-  background: var(--gold-bright);
-}
-
-.hero-lead {
-  margin: 0 0 20px;
-  max-width: 530px;
-  font-size: clamp(15px, 1.3vw, 17px);
-  line-height: 1.54;
-  color: rgba(255, 255, 255, 0.86);
+  z-index: 2;
+  padding: clamp(44px, 6.5vw, 78px) clamp(26px, 5vw, 64px) clamp(32px, 4.5vw, 52px);
+  max-width: 680px;
 }
 
 .hero-title {
-  margin: 0 0 30px;
-  font-family: var(--font-sans);
-  font-size: clamp(2.25rem, 5.4vw, 4.9rem);
+  margin: 0 0 20px;
+  font-size: clamp(2.3rem, 5.1vw, 4.55rem);
   font-weight: 500;
-  line-height: 1.02;
+  line-height: 1.03;
   letter-spacing: -0.032em;
   color: #ffffff;
 }
@@ -662,7 +610,15 @@ h2 em,
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 500;
-  color: #ffffff;
+  color: var(--gold-bright);
+}
+
+.hero-lead {
+  margin: 0 0 32px;
+  max-width: 500px;
+  font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.56;
+  color: rgba(245, 247, 250, 0.84);
 }
 
 .hero-cta {
@@ -672,98 +628,61 @@ h2 em,
   gap: 12px;
 }
 
-/* Lawora Signature Right Navy Badge */
-.hero-badge {
-  width: 236px;
-  padding: 24px 20px 20px;
-  background: rgba(11, 26, 42, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(227, 184, 87, 0.24);
-  border-radius: 12px;
-  text-align: center;
-  color: var(--ink-on-dark);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+/* Original Veles Bottom 3-Pillar Glass Dock inside Hero */
+.hero-dock {
+  position: relative;
+  z-index: 2;
+  margin: 0 clamp(16px, 2.5vw, 28px) clamp(16px, 2.5vw, 26px);
+  background: rgba(11, 26, 42, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(239, 202, 101, 0.22);
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.hero-badge__crest {
+.hero-dock__item {
+  padding: 18px 24px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 14px;
+  align-items: flex-start;
+  gap: 14px;
 }
 
-.hero-badge__crest::before,
-.hero-badge__crest::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(227, 184, 87, 0.55));
+.hero-dock__item + .hero-dock__item {
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.hero-badge__crest::after {
-  background: linear-gradient(270deg, transparent, rgba(227, 184, 87, 0.55));
-}
-
-.hero-badge__crest img {
-  height: 42px;
-  width: auto;
-  object-fit: contain;
-}
-
-.hero-badge__sub {
-  display: block;
-  font-size: 12px;
-  color: rgba(245, 247, 250, 0.72);
-  margin-bottom: 4px;
-}
-
-.hero-badge__title {
-  display: block;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  background: linear-gradient(135deg, #d6a046 0%, #efca65 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  margin-bottom: 4px;
-}
-
-.hero-badge__detail {
-  display: block;
-  font-size: 12.5px;
-  color: rgba(245, 247, 250, 0.8);
-  margin-bottom: 16px;
-}
-
-.hero-badge__foot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
-  font-size: 11px;
-  letter-spacing: 0.03em;
-  color: rgba(245, 247, 250, 0.72);
-}
-
-.hero-badge__dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--gold-mid);
+.hero-dock__num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--gold-bright);
+  line-height: 1.2;
   flex-shrink: 0;
 }
 
+.hero-dock__item strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+
+.hero-dock__item span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.42;
+  color: rgba(245, 247, 250, 0.72);
+}
+
 /* ==========================================================================
-   Sections Shared Rhythm (Lawora White ↔ Light Architectural Grey)
+   Shared Section Rhythm
    ========================================================================== */
 
 .section {
-  padding-block: clamp(68px, 7.5vw, 112px);
+  padding-block: clamp(64px, 7vw, 104px);
 }
 
 .section--white {
@@ -774,42 +693,146 @@ h2 em,
   background: var(--surface-grey);
 }
 
-.section--bordered {
-  border-top: 1px solid var(--line);
+.section--navy {
+  background: var(--navy);
+  color: var(--ink-on-dark);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 36px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.section-head__copy {
+  max-width: 640px;
+}
+
+.section-head__copy p {
+  margin-top: 12px;
 }
 
 /* ==========================================================================
-   2. QUIZ — Lawora Split Editorial + Navy Overlay Photo + Crisp Quiz Stage
+   2. QUIZ — Unified Private-Banking Diagnostic Workbench
    ========================================================================== */
 
-.quiz-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: clamp(28px, 4vw, 56px);
-  align-items: stretch;
+.quiz-workbench {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface-white);
+  box-shadow: var(--shadow-md);
 }
 
-.quiz-intro {
+.quiz-workbench__top {
+  background: var(--navy);
+  color: #ffffff;
+  padding: clamp(24px, 3.2vw, 38px) clamp(24px, 3.6vw, 44px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.75fr);
+  gap: 24px 40px;
+  align-items: end;
+}
+
+.quiz-workbench__top h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.65rem, 2.8vw, 2.45rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  color: #ffffff;
+}
+
+.quiz-workbench__top p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-on-dark-muted);
+  max-width: 56ch;
+}
+
+.quiz-segments-wrap {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 10px;
 }
 
-.quiz-intro__head p {
-  margin-top: 14px;
-  max-width: 44ch;
+.quiz-segments-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
 }
 
-.quiz-photo-wrap {
+.quiz-back-btn {
+  border: 0;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: background 0.2s ease;
+}
+
+.quiz-back-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.quiz-back-btn[hidden] {
+  display: none;
+}
+
+.quiz-segments {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.quiz-seg {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background 0.3s var(--ease);
+}
+
+.quiz-seg.is-done {
+  background: var(--gold-primary);
+}
+
+.quiz-seg.is-current {
+  background: var(--gold-bright);
+}
+
+.quiz-workbench__body {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.4fr) minmax(0, 0.6fr);
+}
+
+.quiz-side {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-grey);
+  border-right: 1px solid var(--line);
+}
+
+.quiz-side__media {
   position: relative;
   flex: 1;
-  min-height: 300px;
-  border-radius: var(--radius-lg);
+  min-height: 290px;
   overflow: hidden;
   background: var(--obsidian);
 }
 
-.quiz-photo-wrap img {
+.quiz-side__media img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -817,119 +840,36 @@ h2 em,
   object-fit: cover;
 }
 
-/* Lawora signature bottom-right navy callout card tucked over photo */
-.quiz-photo-callout {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  left: 16px;
-  max-width: 310px;
-  margin-left: auto;
-  padding: 18px 20px;
-  border-radius: 12px;
-  background: rgba(11, 26, 42, 0.94);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(227, 184, 87, 0.26);
-  color: #ffffff;
-}
-
-.quiz-photo-callout__kicker {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold-bright);
-  margin-bottom: 6px;
-}
-
-.quiz-photo-callout p {
-  margin: 0;
-  font-size: 13.5px;
+.quiz-side__caption {
+  padding: 20px 24px;
+  font-size: 14px;
   line-height: 1.48;
-  color: rgba(245, 247, 250, 0.88);
+  color: var(--ink-secondary);
+  border-top: 1px solid var(--line);
 }
 
-.quiz-card {
-  background: var(--surface-grey);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: clamp(24px, 3.2vw, 40px);
-  display: flex;
-  flex-direction: column;
-}
-
-.quiz-progress {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 28px;
-}
-
-.quiz-progress__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-#quiz-step-label {
+.quiz-side__caption strong {
+  display: block;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--navy);
-}
-
-.quiz-back-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 0;
-  background: transparent;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-}
-
-.quiz-back-btn:hover {
-  color: var(--ink);
-  background: #ffffff;
-}
-
-.quiz-back-btn[hidden] {
-  display: none;
-}
-
-.quiz-bar {
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(11, 26, 42, 0.1);
-  overflow: hidden;
-}
-
-.quiz-bar span {
-  display: block;
-  height: 100%;
-  width: 16%;
-  border-radius: inherit;
-  background: var(--gold-gradient);
-  transition: width 0.42s var(--ease);
+  color: var(--gold-ink);
+  margin-bottom: 4px;
 }
 
 .quiz-stage {
-  flex: 1;
+  padding: clamp(26px, 3.6vw, 44px);
   display: flex;
   flex-direction: column;
+  min-height: 410px;
 }
 
 .quiz-panel {
   display: none;
   flex-direction: column;
   flex: 1;
-  animation: panelFade 0.3s var(--ease);
+  animation: panelFade 0.28s var(--ease);
 }
 
 .quiz-panel.is-active {
@@ -939,7 +879,7 @@ h2 em,
 @keyframes panelFade {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(7px);
   }
   to {
     opacity: 1;
@@ -949,11 +889,10 @@ h2 em,
 
 .quiz-question h3 {
   margin: 0 0 8px;
-  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
+  font-size: clamp(1.35rem, 2.1vw, 1.72rem);
   font-weight: 500;
   letter-spacing: -0.024em;
   line-height: 1.2;
-  color: var(--ink);
 }
 
 .quiz-question p {
@@ -964,50 +903,10 @@ h2 em,
 
 .quiz-answers {
   display: grid;
-  gap: 10px;
+  gap: 11px;
 }
 
-.quiz-answer-btn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-  text-align: left;
-  padding: 17px 18px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: #ffffff;
-  font-size: 15.5px;
-  font-weight: 500;
-  color: var(--ink);
-  transition: border-color 0.22s var(--ease), transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
-}
-
-.quiz-answer-btn:hover {
-  border-color: var(--gold-primary);
-  transform: translateX(4px);
-  box-shadow: 0 8px 20px rgba(11, 26, 42, 0.06);
-}
-
-.quiz-answer-btn__arrow {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  background: var(--navy);
-  color: #ffffff;
-  font-size: 13px;
-  flex-shrink: 0;
-  transition: background 0.22s var(--ease);
-}
-
-.quiz-answer-btn:hover .quiz-answer-btn__arrow {
-  background: var(--gold-gradient);
-}
-
-.quiz-footnote {
+.quiz-stage-foot {
   margin-top: auto;
   padding-top: 22px;
   border-top: 1px solid var(--line);
@@ -1020,9 +919,68 @@ h2 em,
   color: var(--ink-muted);
 }
 
-.quiz-footnote strong {
+.quiz-stage-foot strong {
   color: var(--ink);
   font-weight: 500;
+}
+
+.quiz-answer-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: 11px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-grey);
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color 0.22s var(--ease), background 0.22s var(--ease), transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.quiz-answer-btn:hover {
+  border-color: var(--gold-primary);
+  background: #ffffff;
+  transform: translateX(4px);
+  box-shadow: 0 8px 22px rgba(11, 26, 42, 0.06);
+}
+
+.quiz-answer-btn__key {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--navy);
+  flex-shrink: 0;
+  transition: background 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+
+.quiz-answer-btn:hover .quiz-answer-btn__key {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--gold-bright);
+}
+
+.quiz-answer-btn__label {
+  flex: 1;
+}
+
+.quiz-answer-btn__arrow {
+  color: var(--ink-muted);
+  transition: transform 0.22s var(--ease), color 0.22s var(--ease);
+}
+
+.quiz-answer-btn:hover .quiz-answer-btn__arrow {
+  color: var(--gold-ink);
+  transform: translateX(3px);
 }
 
 .quiz-contact-fields {
@@ -1044,16 +1002,17 @@ h2 em,
   padding: 13px 14px;
   border-radius: 9px;
   border: 1px solid var(--line-strong);
-  background: #ffffff;
+  background: var(--surface-grey);
   font-size: 15px;
   color: var(--ink);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .quiz-field input:focus {
   outline: none;
   border-color: var(--gold-primary);
-  box-shadow: 0 0 0 3px rgba(214, 160, 70, 0.16);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(209, 153, 56, 0.16);
 }
 
 .quiz-result__badge {
@@ -1075,7 +1034,7 @@ h2 em,
 }
 
 .quiz-result__badge.warn {
-  background: #ffffff;
+  background: var(--surface-grey);
   color: var(--navy);
   border: 1px solid var(--line-strong);
 }
@@ -1085,7 +1044,6 @@ h2 em,
   font-size: clamp(1.35rem, 2.2vw, 1.7rem);
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: -0.025em;
 }
 
 #quiz-result-text {
@@ -1095,663 +1053,639 @@ h2 em,
 }
 
 /* ==========================================================================
-   3. SERVICES — EXACT Lawora 03 Expandable Architectural Rows
+   3. SERVICES — Dual-Tone Contrast Split (Light ФЛ vs Midnight Navy ЮЛ)
    ========================================================================== */
 
-.split-header {
+.dual-services {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: 24px 48px;
-  align-items: end;
-  margin-bottom: clamp(36px, 4.5vw, 56px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.6vw, 28px);
 }
 
-.split-header__right {
+.service-panel {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
+  transition: transform 0.34s var(--ease), box-shadow 0.34s var(--ease);
 }
 
-.service-rows {
-  border-top: 1px solid var(--line-strong);
+.service-panel:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }
 
-.service-row {
-  border-bottom: 1px solid var(--line-strong);
-  padding-block: clamp(28px, 3.6vw, 42px);
-  display: grid;
-  grid-template-columns: minmax(150px, 0.24fr) minmax(0, 0.48fr) minmax(240px, 0.28fr);
-  gap: 24px 36px;
-  align-items: start;
-}
-
-.service-row__index {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ink-muted);
-  padding-top: 6px;
-}
-
-.service-row__main h3 {
-  margin: 0 0 16px;
-  font-size: clamp(1.5rem, 2.4vw, 2.05rem);
-  font-weight: 500;
-  letter-spacing: -0.026em;
-  line-height: 1.12;
-  color: var(--ink);
-}
-
-.service-row__desc {
-  margin: 0 0 18px;
-  font-size: 15px;
-  color: var(--ink-secondary);
-  max-width: 52ch;
-}
-
-.service-row__bullets {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 9px;
-}
-
-.service-row__bullets li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 14.5px;
-  color: var(--ink);
-}
-
-.service-row__bullets li::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  margin-top: 8px;
-  border-radius: 50%;
-  background: var(--navy);
-  flex-shrink: 0;
-}
-
-.service-row__aside {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.service-row__top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.service-row__toggle {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
+.service-panel--light {
+  background: var(--surface-white);
   border: 1px solid var(--line-strong);
-  background: #ffffff;
   color: var(--ink);
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-  line-height: 1;
-  flex-shrink: 0;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.service-row__toggle:hover {
-  border-color: var(--navy);
+.service-panel--dark {
   background: var(--navy);
+  border: 1px solid rgba(239, 202, 101, 0.24);
   color: #ffffff;
 }
 
-.service-row__pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.service-pill {
-  padding: 6px 11px;
-  border-radius: 6px;
-  background: var(--surface-grey);
-  border: 1px solid var(--line);
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-}
-
-/* Expandable photo strip spanning columns 2 + 3 just like Lawora */
-.service-row__media {
-  grid-column: 2 / 4;
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.4s var(--ease), margin-top 0.4s var(--ease);
-}
-
-.service-row.is-open .service-row__media {
-  grid-template-rows: 1fr;
-  margin-top: 8px;
-}
-
-.service-row__media-inner {
-  overflow: hidden;
-}
-
-.service-row__figure {
+.service-panel__media {
   position: relative;
-  margin: 0;
-  border-radius: var(--radius-md);
+  aspect-ratio: 16 / 9.2;
   overflow: hidden;
-  aspect-ratio: 16 / 6.8;
   background: var(--obsidian);
 }
 
-.service-row__figure img {
+.service-panel__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.7s var(--ease);
 }
 
-.service-row__figure:hover img {
-  transform: scale(1.03);
-}
-
-/* Swap CTA button style based on expanded state like Lawora (Gold when open, Navy when closed) */
-.service-row:not(.is-open) .service-row__cta {
-  background: var(--navy);
-  box-shadow: none;
-  text-shadow: none;
-}
-
-.service-row:not(.is-open) .service-row__cta .btn__icon {
-  color: var(--navy);
-}
-
-/* ==========================================================================
-   4. STEPS — EXACT Lawora 06 Sticky Left Column + Right Editorial Photo Cards
-   ========================================================================== */
-
-.process-split {
-  display: grid;
-  grid-template-columns: minmax(280px, 0.38fr) minmax(0, 0.62fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: start;
-}
-
-.process-sticky {
-  position: sticky;
-  top: 108px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-}
-
-.process-sticky__rail {
-  margin-top: 12px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line-strong);
-  width: 100%;
-  display: grid;
-  gap: 10px;
-}
-
-.process-rail-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 13.5px;
-  color: var(--ink-muted);
-}
-
-.process-rail-item strong {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--gold-ink);
-  min-width: 24px;
-}
-
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 34px);
-}
-
-.process-card {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.process-card__media {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-  background: var(--obsidian);
-  box-shadow: var(--shadow-sm);
-}
-
-.process-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.65s var(--ease);
-}
-
-.process-card:hover .process-card__media img {
+.service-panel:hover .service-panel__media img {
   transform: scale(1.04);
 }
 
-.process-card__num {
-  font-size: 28px;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--gold-ink);
+.service-panel__chip {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(11, 26, 42, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(239, 202, 101, 0.38);
+  color: var(--gold-bright);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.process-card h3 {
-  margin: -6px 0 0;
-  font-size: 19px;
+.service-panel__body {
+  padding: clamp(26px, 3.2vw, 38px);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.service-panel__body h3 {
+  margin: 0 0 12px;
+  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  font-weight: 500;
+  letter-spacing: -0.026em;
+  line-height: 1.14;
+}
+
+.service-panel__body p {
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.56;
+}
+
+.service-panel--light .service-panel__body p {
+  color: var(--ink-secondary);
+}
+
+.service-panel--dark .service-panel__body p {
+  color: var(--ink-on-dark-muted);
+}
+
+.service-panel__points {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+  font-size: 14.5px;
+}
+
+.service-panel--dark .service-panel__points {
+  border-top-color: var(--line-dark);
+  color: rgba(245, 247, 250, 0.9);
+}
+
+.service-panel__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.service-panel__points li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: var(--gold-primary);
+  flex-shrink: 0;
+}
+
+.service-panel__foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.service-panel__num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 24px;
+  opacity: 0.42;
+}
+
+/* ==========================================================================
+   4. STEPS — Deep Midnight Navy Connected Timeline with Staggered Cards
+   ========================================================================== */
+
+.timeline-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.timeline-section::before {
+  content: "";
+  position: absolute;
+  top: -160px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 440px;
+  background: radial-gradient(ellipse, rgba(209, 153, 56, 0.11) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.timeline-section .heading {
+  color: #ffffff;
+}
+
+.timeline-section .lead {
+  color: var(--ink-on-dark-muted);
+}
+
+.timeline-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  padding-top: 44px;
+}
+
+/* Continuous gold-tinted architectural timeline rail across top of the 4 steps */
+.timeline-track::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-primary) 0%, rgba(239, 202, 101, 0.35) 55%, rgba(255, 255, 255, 0.14) 100%);
+}
+
+.timeline-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Subtle editorial stagger on desktop */
+.timeline-step:nth-child(even) {
+  margin-top: 26px;
+}
+
+.timeline-step__node {
+  position: absolute;
+  top: -44px;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--navy);
+  padding-right: 12px;
+}
+
+.timeline-step:nth-child(even) .timeline-step__node {
+  top: -70px;
+}
+
+.timeline-step__dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--navy-2);
+  border: 1px solid var(--gold-primary);
+  color: var(--gold-bright);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+}
+
+.timeline-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+.timeline-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(239, 202, 101, 0.45);
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.timeline-card__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--obsidian);
+}
+
+.timeline-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.timeline-card:hover .timeline-card__media img {
+  transform: scale(1.05);
+}
+
+.timeline-card__body {
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeline-card__body h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.timeline-card__body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.54;
+  color: var(--ink-on-dark-muted);
+}
+
+/* ==========================================================================
+   5. ABOUT & QUOTE — Editorial Index Spread + Sculptural Quote Card
+   ========================================================================== */
+
+.about-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.about-spread__copy p {
+  margin-top: 14px;
+  max-width: 50ch;
+}
+
+.editorial-index {
+  margin: 30px 0 32px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.editorial-index__row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.editorial-index__row:hover {
+  padding-left: 12px;
+  border-bottom-color: var(--gold-primary);
+}
+
+.editorial-index__num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--gold-ink);
+  min-width: 26px;
+}
+
+.editorial-index__text {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.editorial-index__arrow {
+  color: var(--ink-muted);
+  transition: transform 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.editorial-index__row:hover .editorial-index__arrow {
+  color: var(--gold-ink);
+  transform: translateX(4px);
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Sculptural Double-Framed Editorial Quote Panel */
+.quote-frame {
+  position: relative;
+  margin: 0;
+  padding: clamp(32px, 4vw, 48px);
+  border-radius: var(--radius-xl);
+  background: var(--surface-warm);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--gold-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+}
+
+.quote-frame__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.quote-frame__mark {
+  font-family: var(--font-serif);
+  font-size: 62px;
+  line-height: 0.65;
+  color: var(--gold-primary);
+}
+
+.quote-frame__seal {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--navy);
+  display: grid;
+  place-items: center;
+  padding: 5px;
+}
+
+.quote-frame__seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.quote-frame p {
+  margin: 0 0 32px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.38rem, 2.2vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.34;
+  color: var(--navy);
+}
+
+.quote-frame__foot {
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.quote-frame cite {
+  font-style: normal;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.quote-frame__role {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   6. NEWS & CASES — Magazine Front-Page Editorial Spread
+   ========================================================================== */
+
+.magazine-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(20px, 2.6vw, 28px);
+  align-items: stretch;
+}
+
+/* Left Cover Feature Card — split clean photo top + navy editorial caption bottom */
+.cover-story {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--navy);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.34s var(--ease), box-shadow 0.34s var(--ease);
+}
+
+.cover-story:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.cover-story__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--obsidian);
+}
+
+.cover-story__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transition: transform 0.7s var(--ease);
+}
+
+.cover-story:hover .cover-story__media img {
+  transform: scale(1.04);
+}
+
+.cover-story__body {
+  padding: clamp(26px, 3.2vw, 36px);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.story-date {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 12px;
+}
+
+.cover-story__body h3 {
+  margin: 0 0 12px;
+  font-size: clamp(1.4rem, 2.1vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: -0.024em;
+  line-height: 1.18;
+  color: #ffffff;
+}
+
+.cover-story__body p {
+  margin: 0 0 24px;
+  font-size: 15px;
+  color: var(--ink-on-dark-muted);
+  max-width: 46ch;
+}
+
+.cover-story__cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--gold-bright);
+  transition: gap 0.24s var(--ease);
+}
+
+.cover-story:hover .cover-story__cta {
+  gap: 13px;
+}
+
+/* Right Stack — 2 Horizontal Thumbnail Editorial Cards */
+.story-stack {
+  display: grid;
+  gap: clamp(18px, 2.4vw, 24px);
+}
+
+.story-row {
+  background: var(--surface-white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.story-row:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.story-row__media {
+  position: relative;
+  min-height: 190px;
+  overflow: hidden;
+  background: var(--obsidian);
+}
+
+.story-row__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.story-row:hover .story-row__media img {
+  transform: scale(1.06);
+}
+
+.story-row__body {
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-row__body .story-date {
+  color: var(--gold-ink);
+  margin-bottom: 10px;
+}
+
+.story-row__body h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.15rem, 1.55vw, 1.32rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.24;
   color: var(--ink);
 }
 
-.process-card p {
-  margin: -4px 0 0;
+.story-row__body p {
+  margin: 0 0 18px;
   font-size: 14.5px;
-  line-height: 1.54;
   color: var(--ink-secondary);
 }
 
-/* ==========================================================================
-   5. ABOUT & QUOTE — Lawora 02 Asymmetric Statement + 04 Why Choose Us Cards
-   ========================================================================== */
-
-.about-top {
-  display: grid;
-  grid-template-columns: minmax(250px, 0.34fr) minmax(0, 0.66fr);
-  gap: 28px clamp(32px, 5vw, 72px);
-  align-items: start;
-  margin-bottom: clamp(36px, 4.5vw, 56px);
-}
-
-.about-top__left {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-}
-
-.about-top__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-top: 4px;
-}
-
-.about-top__headline {
-  margin: 0;
-  font-size: clamp(2.15rem, 4.1vw, 3.65rem);
-  font-weight: 500;
-  line-height: 1.07;
-  letter-spacing: -0.032em;
-  color: var(--ink);
-}
-
-.about-bottom {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(20px, 2.6vw, 28px);
-  align-items: stretch;
-}
-
-/* Lawora 04 Why Choose Us feature cards with Navy icon squares */
-.why-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.why-card {
-  background: var(--surface-grey);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 24px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), background 0.28s var(--ease);
-}
-
-.why-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--gold-primary);
-  background: #ffffff;
-  box-shadow: var(--shadow-md);
-}
-
-.why-card__icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: var(--navy);
-  color: var(--gold-bright);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.why-card__icon svg {
-  width: 20px;
-  height: 20px;
-}
-
-.why-card h3 {
-  margin: 0;
-  font-size: 16.5px;
-  font-weight: 500;
-  line-height: 1.32;
-  letter-spacing: -0.018em;
-  color: var(--ink);
-}
-
-.why-card__link {
+.story-row__more {
   margin-top: auto;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
-  color: var(--gold-ink);
+  color: var(--navy);
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  transition: color 0.2s ease, gap 0.2s ease;
 }
 
-/* Lawora Deep Navy Quote Panel */
-.quote-card {
-  position: relative;
-  margin: 0;
-  padding: clamp(28px, 3.4vw, 40px);
-  border-radius: var(--radius-lg);
-  background: var(--navy);
-  color: #ffffff;
-  border: 1px solid rgba(227, 184, 87, 0.24);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-}
-
-.quote-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(80% 70% at 100% 0%, rgba(214, 160, 70, 0.14) 0%, transparent 65%);
-  pointer-events: none;
-}
-
-.quote-card__mark {
-  position: relative;
-  z-index: 1;
-  font-family: var(--font-serif);
-  font-size: 52px;
-  line-height: 0.72;
-  color: var(--gold-mid);
-  margin-bottom: 16px;
-}
-
-.quote-card p {
-  position: relative;
-  z-index: 1;
-  margin: 0 0 28px;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(1.25rem, 1.9vw, 1.55rem);
-  font-weight: 500;
-  line-height: 1.38;
-  color: #ffffff;
-}
-
-.quote-card__foot {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.quote-card cite {
-  font-style: normal;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold-bright);
-}
-
-.quote-card__logo {
-  height: 28px;
-  width: auto;
-  opacity: 0.9;
-}
-
-/* ==========================================================================
-   6. NEWS & CASES — EXACT Lawora 05 Tabbed Showcase + Circular Gold Action
-   ========================================================================== */
-
-.showcase-head {
-  display: grid;
-  grid-template-columns: minmax(180px, 0.34fr) minmax(0, 0.66fr);
-  gap: 20px 40px;
-  align-items: start;
-  margin-bottom: clamp(28px, 3.6vw, 42px);
-}
-
-.showcase-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.showcase-tab {
-  position: relative;
-  text-align: left;
-  padding: 18px 20px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  border-top: 2px solid transparent;
-  background: var(--surface-white);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: border-color 0.24s var(--ease), box-shadow 0.24s var(--ease), transform 0.24s var(--ease);
-}
-
-.showcase-tab:hover {
-  transform: translateY(-2px);
-  border-color: var(--line-strong);
-}
-
-.showcase-tab.is-active {
-  border-top-color: var(--gold-primary);
-  box-shadow: var(--shadow-md);
-}
-
-.showcase-tab__meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-muted);
-}
-
-.showcase-tab.is-active .showcase-tab__meta {
+.story-row:hover .story-row__more {
   color: var(--gold-ink);
-}
-
-.showcase-tab__title {
-  font-size: 15.5px;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-}
-
-.showcase-stage {
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  min-height: 410px;
-  background: var(--obsidian);
-  display: flex;
-  align-items: flex-end;
-  padding: clamp(26px, 3.8vw, 46px);
-  box-shadow: var(--shadow-lg);
-}
-
-.showcase-stage__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.7s var(--ease), opacity 0.3s ease;
-}
-
-.showcase-stage:hover .showcase-stage__img {
-  transform: scale(1.03);
-}
-
-.showcase-stage__shade {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(180deg, rgba(11, 20, 30, 0.16) 0%, rgba(11, 20, 30, 0.45) 45%, rgba(11, 20, 30, 0.92) 100%);
-}
-
-.showcase-stage__content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.showcase-stage__text {
-  max-width: 620px;
-}
-
-.showcase-stage__date {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold-bright);
-  margin-bottom: 10px;
-}
-
-.showcase-stage__text h3 {
-  margin: 0 0 10px;
-  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  color: #ffffff;
-}
-
-.showcase-stage__text p {
-  margin: 0;
-  font-size: 15.5px;
-  color: var(--ink-on-dark-muted);
-}
-
-/* Lawora Signature Circular Gold Action Button */
-.showcase-orb {
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  background: var(--gold-gradient);
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  box-shadow: 0 14px 32px rgba(181, 122, 36, 0.42);
-  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
-}
-
-.showcase-stage:hover .showcase-orb {
-  transform: scale(1.08) rotate(8deg);
-  box-shadow: 0 18px 40px rgba(181, 122, 36, 0.52);
-}
-
-.showcase-orb svg {
-  width: 22px;
-  height: 22px;
-}
-
-.showcase-foot {
-  margin-top: 28px;
-  display: flex;
-  justify-content: center;
+  gap: 10px;
 }
 
 /* ==========================================================================
-   7. FOOTER — Lawora Deep Midnight Navy Architecture
+   7. FOOTER — Architectural Midnight Navy
    ========================================================================== */
 
 .site-footer {
   background: var(--navy);
   color: var(--ink-on-dark);
-  padding: clamp(58px, 6.5vw, 88px) 0 34px;
-}
-
-.footer-top {
-  display: grid;
-  grid-template-columns: minmax(180px, 0.38fr) minmax(0, 0.62fr);
-  gap: 24px 48px;
-  align-items: start;
-  padding-bottom: clamp(36px, 4.5vw, 52px);
-  border-bottom: 1px solid var(--line-dark);
-}
-
-.footer-statement {
-  margin: 0;
-  font-size: clamp(1.35rem, 2.3vw, 1.95rem);
-  font-weight: 400;
-  line-height: 1.28;
-  letter-spacing: -0.02em;
-  color: rgba(255, 255, 255, 0.92);
+  border-top: 2px solid var(--gold-primary);
+  padding: clamp(54px, 6vw, 82px) 0 32px;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(28px, 4vw, 60px);
-  padding: clamp(34px, 4vw, 48px) 0;
+  padding-bottom: 42px;
   border-bottom: 1px solid var(--line-dark);
 }
 
-.footer-cta-box p {
-  margin: 0 0 18px;
+.footer-desc {
+  margin: 16px 0 24px;
   max-width: 34ch;
   font-size: 14.5px;
   color: var(--ink-on-dark-muted);
@@ -1790,13 +1724,13 @@ h2 em,
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 26px;
+  padding-top: 24px;
   font-size: 13.5px;
   color: rgba(245, 247, 250, 0.5);
 }
 
 /* ==========================================================================
-   Online Chat Widget & Concept Toast
+   Online Chat Widget (appears cleanly after scrolling past hero corner)
    ========================================================================== */
 
 .chat-widget {
@@ -1811,8 +1745,8 @@ h2 em,
 }
 
 .chat-toggle {
-  width: 56px;
-  height: 56px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   border: 1px solid rgba(239, 202, 101, 0.48);
   background: var(--navy);
@@ -1829,8 +1763,8 @@ h2 em,
 }
 
 .chat-toggle svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
 }
 
 .chat-panel {
@@ -1858,7 +1792,7 @@ h2 em,
   justify-content: space-between;
   font-size: 14.5px;
   font-weight: 500;
-  border-bottom: 1px solid rgba(227, 184, 87, 0.28);
+  border-bottom: 1px solid rgba(224, 179, 80, 0.28);
 }
 
 .chat-head__status {
@@ -1985,7 +1919,7 @@ h2 em,
 [data-reveal] {
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition: opacity 0.68s var(--ease), transform 0.68s var(--ease);
 }
 
 [data-reveal].is-visible {
@@ -2018,60 +1952,48 @@ h2 em,
     display: inline-flex;
   }
 
-  .service-row {
-    grid-template-columns: 1fr;
-    gap: 18px;
+  .timeline-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 0;
   }
 
-  .service-row__media {
-    grid-column: 1 / -1;
+  .timeline-track::before {
+    display: none;
   }
 
-  .process-split {
-    grid-template-columns: 1fr;
+  .timeline-step:nth-child(even) {
+    margin-top: 0;
   }
 
-  .process-sticky {
+  .timeline-step__node,
+  .timeline-step:nth-child(even) .timeline-step__node {
     position: static;
+    margin-bottom: 12px;
+    padding-right: 0;
   }
 
-  .about-bottom {
+  .about-spread,
+  .magazine-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 900px) {
-  .hero-banner__inner,
-  .quiz-layout,
-  .split-header,
-  .about-top,
-  .showcase-head,
-  .footer-top {
+  .hero-dock,
+  .quiz-workbench__top,
+  .quiz-workbench__body,
+  .dual-services {
     grid-template-columns: 1fr;
   }
 
-  .hero-badge {
-    width: 100%;
-    max-width: 320px;
-    padding: 18px 20px;
-    text-align: left;
+  .hero-dock__item + .hero-dock__item {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
 
-  .hero-badge__crest {
-    justify-content: flex-start;
-  }
-
-  .hero-badge__crest::before {
-    display: none;
-  }
-
-  .hero-badge__foot {
-    justify-content: flex-start;
-  }
-
-  .why-grid,
-  .showcase-tabs {
-    grid-template-columns: 1fr;
+  .quiz-side {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
 
   .footer-grid {
@@ -2084,26 +2006,19 @@ h2 em,
 }
 
 @media (max-width: 640px) {
-  .hero-frame {
-    padding: 8px;
-  }
-
-  .hero-banner {
+  .hero-stage {
     border-radius: 18px;
-    min-height: 600px;
   }
 
-  .process-grid,
+  .timeline-track,
+  .story-row,
   .mobile-drawer__actions,
   .footer-grid {
     grid-template-columns: 1fr;
   }
 
-  .service-row__figure {
+  .story-row__media {
     aspect-ratio: 16 / 10;
-  }
-
-  .showcase-stage {
-    min-height: 360px;
+    min-height: 0;
   }
 }

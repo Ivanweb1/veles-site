@@ -3,12 +3,12 @@
   const CONCEPT_PREVIEW = true;
 
   /* ------------------------------------------------------------------
-     1. Floating Header scroll state
+     1. Sticky Header shadow on scroll
   ------------------------------------------------------------------ */
   const header = document.querySelector("#site-header");
   if (header) {
     const syncScroll = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 36);
+      header.classList.toggle("is-scrolled", window.scrollY > 12);
     };
     window.addEventListener("scroll", syncScroll, { passive: true });
     syncScroll();
@@ -53,51 +53,7 @@
   }
 
   /* ------------------------------------------------------------------
-     3. Lawora Expandable Service Rows (+ / − toggle)
-  ------------------------------------------------------------------ */
-  document.querySelectorAll("[data-service-row]").forEach((row) => {
-    const toggleBtn = row.querySelector(".service-row__toggle");
-    if (!toggleBtn) return;
-    toggleBtn.addEventListener("click", () => {
-      const isOpen = row.classList.toggle("is-open");
-      toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      toggleBtn.textContent = isOpen ? "−" : "+";
-    });
-  });
-
-  /* ------------------------------------------------------------------
-     4. Lawora Tabbed News & Cases Showcase
-  ------------------------------------------------------------------ */
-  const showcaseRoot = document.querySelector("#news-showcase");
-  if (showcaseRoot) {
-    const tabs = [...showcaseRoot.querySelectorAll("[data-news-tab]")];
-    const stage = showcaseRoot.querySelector("#showcase-stage");
-    const imgEl = showcaseRoot.querySelector("#showcase-img");
-    const dateEl = showcaseRoot.querySelector("#showcase-date");
-    const titleEl = showcaseRoot.querySelector("#showcase-title");
-    const descEl = showcaseRoot.querySelector("#showcase-desc");
-
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle("is-active", active);
-          t.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        if (imgEl && tab.dataset.img) {
-          imgEl.src = tab.dataset.img;
-          imgEl.alt = tab.dataset.title || "";
-        }
-        if (dateEl) dateEl.textContent = tab.dataset.date || "";
-        if (titleEl) titleEl.textContent = tab.dataset.title || "";
-        if (descEl) descEl.textContent = tab.dataset.desc || "";
-        if (stage && tab.dataset.href) stage.setAttribute("href", tab.dataset.href);
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------------
-     5. Scroll Reveal Observer
+     3. Scroll Reveal Observer
   ------------------------------------------------------------------ */
   const revealNodes = document.querySelectorAll("[data-reveal]");
   if ("IntersectionObserver" in window && revealNodes.length) {
@@ -118,7 +74,7 @@
   }
 
   /* ------------------------------------------------------------------
-     6. Interactive Bankruptcy Quiz (verbatim prototype logic + back nav)
+     4. Interactive Bankruptcy Quiz (Segmented Workbench + Back Nav)
   ------------------------------------------------------------------ */
   const quizRoot = document.querySelector("#bankruptcy-quiz");
   if (quizRoot) {
@@ -181,7 +137,7 @@
     const resultEl = quizRoot.querySelector("#quiz-result");
     const panels = quizRoot.querySelectorAll(".quiz-panel");
     const stepLabel = quizRoot.querySelector("#quiz-step-label");
-    const bar = quizRoot.querySelector("#quiz-bar");
+    const segments = [...quizRoot.querySelectorAll("#quiz-segments .quiz-seg")];
     const badge = quizRoot.querySelector("#quiz-badge");
     const resultTitle = quizRoot.querySelector("#quiz-result-title");
     const resultText = quizRoot.querySelector("#quiz-result-text");
@@ -192,23 +148,31 @@
       panels.forEach((el) => el.classList.toggle("is-active", el === panel));
     };
 
+    const syncSegments = (activeIdx, allDone = false) => {
+      segments.forEach((seg, i) => {
+        seg.classList.toggle("is-done", allDone || i < activeIdx);
+        seg.classList.toggle("is-current", !allDone && i === activeIdx);
+      });
+    };
+
     const renderQuestion = () => {
       const q = questions[index];
       showPanel(questionsPanel);
       stepLabel.textContent = `Шаг ${index + 1} из ${totalSteps}`;
-      bar.style.width = `${((index + 1) / totalSteps) * 100}%`;
+      syncSegments(index);
       if (backBtn) backBtn.hidden = index === 0;
 
       questionEl.querySelector("h3").textContent = q.title;
       questionEl.querySelector("p").textContent = q.hint;
       answersEl.innerHTML = "";
 
-      q.answers.forEach((answer) => {
+      q.answers.forEach((answer, i) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "quiz-answer-btn";
         btn.innerHTML = `
-          <span>${answer.label}</span>
+          <span class="quiz-answer-btn__key" aria-hidden="true">0${i + 1}</span>
+          <span class="quiz-answer-btn__label">${answer.label}</span>
           <span class="quiz-answer-btn__arrow" aria-hidden="true">→</span>
         `;
         btn.addEventListener("click", () => {
@@ -227,15 +191,15 @@
     const showContacts = () => {
       showPanel(contactsEl);
       stepLabel.textContent = `Шаг ${totalSteps} из ${totalSteps}`;
-      bar.style.width = `${(questions.length / totalSteps) * 100}%`;
+      syncSegments(questions.length);
       if (backBtn) backBtn.hidden = false;
     };
 
     const finish = () => {
       const score = scoreHistory.reduce((acc, v) => acc + (v || 0), 0);
       showPanel(resultEl);
-      stepLabel.textContent = "Результат";
-      bar.style.width = "100%";
+      stepLabel.textContent = "Готово · Результат";
+      syncSegments(totalSteps, true);
       if (backBtn) backBtn.hidden = true;
 
       if (score >= 7) {
@@ -282,7 +246,7 @@
   }
 
   /* ------------------------------------------------------------------
-     7. Online Chat Widget
+     5. Online Chat Widget
   ------------------------------------------------------------------ */
   const chatToggle = document.querySelector("#chat-toggle");
   const chatPanel = document.querySelector("#chat-panel");
@@ -337,7 +301,7 @@
   });
 
   /* ------------------------------------------------------------------
-     8. Graceful notice for unbuilt subpages during Homepage review
+     6. Graceful notice for unbuilt subpages during Homepage review
   ------------------------------------------------------------------ */
   if (CONCEPT_PREVIEW) {
     const toast = document.querySelector("#concept-toast");
