@@ -1183,6 +1183,11 @@ h1 em {
   text-wrap: balance;
 }
 
+.services-mob-all,
+.service-tab__short {
+  display: none;
+}
+
 .service-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -2469,6 +2474,129 @@ h1 em {
   .hero__title {
     font-size: clamp(2.25rem, 9.5vw, 3.2rem);
     margin-bottom: 24px;
+  }
+
+  .services-top {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .services-top__kicker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .services-top__kicker-row .kicker {
+    margin-bottom: 0;
+  }
+
+  .services-mob-all {
+    display: inline-flex;
+    font-size: 12px;
+  }
+
+  .service-tabs {
+    border-bottom: 0;
+    margin-bottom: 16px;
+  }
+
+  .service-tabs__all {
+    display: none;
+  }
+
+  .service-tabs__list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 5px;
+    border-radius: 14px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .service-tab {
+    padding: 11px 10px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    text-align: center;
+    color: var(--ink-secondary);
+    transition: background 0.22s var(--ease), color 0.22s var(--ease);
+  }
+
+  .service-tab::after {
+    display: none;
+  }
+
+  .service-tab.is-active {
+    background: var(--navy);
+    color: #ffffff;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(11, 26, 42, 0.18);
+  }
+
+  .service-tab__full {
+    display: none;
+  }
+
+  .service-tab__short {
+    display: inline;
+  }
+
+  .service-showcase {
+    gap: 0;
+    min-height: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .service-stage__photo {
+    min-height: 210px;
+    border-radius: 0;
+  }
+
+  .service-stage__card {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 20px 20px 22px;
+  }
+
+  .service-stage__top {
+    margin-bottom: 14px;
+  }
+
+  .service-stage__icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .service-stage__badge {
+    display: none;
+  }
+
+  .service-stage__card h3 {
+    font-size: 1.48rem;
+    text-wrap: balance;
+    margin-bottom: 10px;
+  }
+
+  .service-stage__card p {
+    font-size: 14.5px;
+    margin-bottom: 20px;
+  }
+
+  .service-stage__actions .btn {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0 10px 0 22px;
   }
 }
 

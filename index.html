@@ -310,7 +310,10 @@
       <div class="container">
         <div class="services-top" data-reveal>
           <div class="services-top__left">
-            <span class="kicker">Услуги</span>
+            <div class="services-top__kicker-row">
+              <span class="kicker">Услуги</span>
+              <a class="text-link services-mob-all" href="services.html">Все услуги →</a>
+            </div>
             <h2 class="mixed-heading">Две услуги — <em>без&nbsp;лишнего</em></h2>
           </div>
           <p class="lead services-top__lead">
@@ -322,13 +325,15 @@
           <div class="service-tabs">
             <div class="service-tabs__list" role="tablist" aria-label="Направления услуг">
               <button class="service-tab is-active" type="button" role="tab" aria-selected="true" data-service-idx="0">
-                01. Банкротство физических лиц
+                <span class="service-tab__full">01. Банкротство физических лиц</span>
+                <span class="service-tab__short">01 · Физлица</span>
               </button>
               <button class="service-tab" type="button" role="tab" aria-selected="false" data-service-idx="1">
-                02. Банкротство юридических лиц
+                <span class="service-tab__full">02. Банкротство юридических лиц</span>
+                <span class="service-tab__short">02 · Юрлица</span>
               </button>
             </div>
-            <a class="text-link" href="services.html">Все услуги →</a>
+            <a class="text-link service-tabs__all" href="services.html">Все услуги →</a>
           </div>
 
           <div class="service-showcase">
