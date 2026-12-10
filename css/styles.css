@@ -1,54 +1,57 @@
 /* ==========================================================================
-   ВЕЛЕС — Cortiva-Inspired Boutique Editorial Legal System
-   Palette: Deep Obsidian (#0D0F12), Warm Linen (#F4F1EA), Pure White (#FFFFFF),
-            Veles Logo Gold (#C88F32 / #E6C16C)
-   Fonts: Inter Tight + Playfair Display
+   ВЕЛЕС — Lawora × Cortiva Collab Design System
+   Lawora DNA: Floating white rounded header, Inter Tight + Playfair Italic
+               mixed display typography, metallic gold [→] buttons, Midnight Navy
+   Cortiva DNA: Warm linen rhythm, fluid 60px desktop grid, serif marquee,
+                tabbed peek services, sculptural staggered steps, focus stack,
+                and monumental ВЕЛЕС footer wordmark
    ========================================================================== */
 
 :root {
   /* Veles Brand Gold (sampled from logo) */
   --gold-champagne: #e8c673;
-  --gold-bright: #e0b350;
-  --gold-primary: #cf9635;
-  --gold-deep: #b37920;
-  --gold-ink: #925e12;
-  --gold-gradient: linear-gradient(135deg, #b87e24 0%, #d49c3a 55%, #e5bc62 100%);
-  --gold-gradient-hover: linear-gradient(135deg, #a66f1b 0%, #c48c2c 55%, #d9ae50 100%);
-  --gold-soft: rgba(207, 150, 53, 0.12);
+  --gold-bright: #e3b857;
+  --gold-primary: #d19938;
+  --gold-deep: #b57a24;
+  --gold-ink: #966013;
+  --gold-gradient: linear-gradient(135deg, #b57a24 0%, #cc9233 54%, #dfa944 100%);
+  --gold-gradient-hover: linear-gradient(135deg, #a36b1c 0%, #bc8327 54%, #d39b36 100%);
+  --gold-soft: rgba(209, 153, 56, 0.12);
   --gold-border: rgba(232, 198, 115, 0.34);
 
-  /* Cortiva Warm Architectural Surfaces */
-  --obsidian: #0d0f12;
-  --obsidian-2: #15181d;
+  /* Collab Neutrals: Lawora Midnight Navy + Cortiva Warm Linen */
+  --navy: #0b1a2a;
+  --navy-2: #12253a;
+  --obsidian: #0e1116;
   --linen: #f4f1ea;
-  --linen-deep: #ebe6dc;
+  --linen-deep: #e8e3d8;
   --white: #ffffff;
 
   /* Ink */
-  --ink: #141619;
-  --ink-secondary: #52565e;
-  --ink-muted: #7c8088;
+  --ink: #11161c;
+  --ink-secondary: #4e5660;
+  --ink-muted: #767f8a;
   --ink-on-dark: #f5f3ee;
-  --ink-on-dark-muted: rgba(245, 243, 238, 0.72);
+  --ink-on-dark-muted: rgba(245, 243, 238, 0.74);
 
-  /* Borders & Shadows */
-  --line: rgba(20, 22, 25, 0.1);
-  --line-strong: rgba(20, 22, 25, 0.18);
+  /* Lines & Elevations */
+  --line: rgba(17, 22, 28, 0.1);
+  --line-strong: rgba(17, 22, 28, 0.17);
   --line-dark: rgba(255, 255, 255, 0.12);
-  --shadow-sm: 0 2px 12px rgba(13, 15, 18, 0.05);
-  --shadow-md: 0 14px 36px rgba(13, 15, 18, 0.07);
-  --shadow-lg: 0 24px 60px rgba(13, 15, 18, 0.16);
+  --shadow-sm: 0 2px 12px rgba(11, 26, 42, 0.05);
+  --shadow-md: 0 14px 36px rgba(11, 26, 42, 0.08);
+  --shadow-lg: 0 24px 60px rgba(11, 26, 42, 0.18);
+  --shadow-nav: 0 16px 40px rgba(0, 0, 0, 0.28);
 
-  /* Fonts */
+  /* Fonts — exact Lawora pairing */
   --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
 
-  /* Layout — Fluid rubber grid with 60px desktop side margins */
+  /* Fluid Rubber Desktop Grid (exact 60px from left & right edges) */
   --gutter: 60px;
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
-  --radius-pill: 999px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -109,11 +112,13 @@ button {
 }
 
 /* ==========================================================================
-   Editorial Typography Helpers
+   Lawora Mixed Display Typography (Inter Tight + Playfair Display Italic)
    ========================================================================== */
 
 .kicker {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -122,20 +127,29 @@ button {
   margin-bottom: 12px;
 }
 
-.serif-heading {
+.kicker::before {
+  content: "";
+  width: 20px;
+  height: 1.5px;
+  background: var(--gold-primary);
+}
+
+.mixed-heading {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.5vw, 3.15rem);
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
   font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  line-height: 1.07;
+  letter-spacing: -0.032em;
   color: var(--ink);
 }
 
-.serif-heading em,
+.mixed-heading em,
 h1 em {
+  font-family: var(--font-serif);
   font-style: italic;
   font-weight: 500;
+  letter-spacing: -0.005em;
 }
 
 .lead {
@@ -146,92 +160,122 @@ h1 em {
 }
 
 /* ==========================================================================
-   Cortiva Pill Buttons (pixel-exact unified height)
+   Lawora Signature Buttons (Unified pixel-exact 50px / 40px heights)
    ========================================================================== */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 46px;
-  padding: 0 24px;
-  border-radius: var(--radius-pill);
+  gap: 12px;
+  min-height: 50px;
+  padding: 10px 11px 10px 20px;
+  border-radius: 10px;
   border: 1px solid transparent;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 500;
-  letter-spacing: 0.01em;
   line-height: 1;
   white-space: nowrap;
-  transition: transform 0.25s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.btn--plain {
+  padding: 10px 22px;
 }
 
 .btn--sm {
-  min-height: 38px;
-  padding: 0 18px;
-  font-size: 13px;
-  gap: 8px;
+  min-height: 40px;
+  padding: 7px 8px 7px 15px;
+  font-size: 13.5px;
+  border-radius: 9px;
+  gap: 10px;
 }
 
-.btn__arrow {
-  display: inline-flex;
+.btn--sm.btn--plain {
+  padding: 7px 16px;
+}
+
+.btn__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--gold-deep);
+  flex-shrink: 0;
   transition: transform 0.25s var(--ease);
 }
 
-.btn:hover .btn__arrow {
-  transform: translateX(3px);
+.btn--sm .btn__icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
 }
 
-/* Champagne Gold Pill (Cortiva signature warm gold CTA) */
-.btn-gold {
+.btn__icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.btn:hover .btn__icon {
+  transform: translateX(2px);
+}
+
+/* Lawora Metallic Gold CTA */
+.btn-primary {
   background: var(--gold-gradient);
-  color: #14110b;
-  font-weight: 600;
-  box-shadow: 0 8px 24px rgba(179, 121, 32, 0.28);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(88, 54, 8, 0.22);
+  box-shadow: 0 8px 22px rgba(181, 122, 36, 0.28), inset 0 1px 0 rgba(255, 245, 214, 0.32);
 }
 
-.btn-gold:hover {
+.btn-primary:hover {
   background: var(--gold-gradient-hover);
   transform: translateY(-1px);
-  box-shadow: 0 12px 28px rgba(179, 121, 32, 0.38);
+  box-shadow: 0 12px 28px rgba(181, 122, 36, 0.38);
 }
 
-/* Dark Pill */
-.btn-dark {
-  background: var(--obsidian);
+/* Lawora Midnight Navy CTA */
+.btn-navy {
+  background: var(--navy);
   color: #ffffff;
 }
 
-.btn-dark:hover {
-  background: #232730;
+.btn-navy .btn__icon {
+  color: var(--navy);
+}
+
+.btn-navy:hover {
+  background: var(--navy-2);
   transform: translateY(-1px);
 }
 
-/* Outline on Dark */
-.btn-dark-outline {
-  background: rgba(255, 255, 255, 0.06);
+/* Ghost on Dark Hero */
+.btn-dark-ghost {
+  background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.26);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-.btn-dark-outline:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: var(--gold-champagne);
+.btn-dark-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(232, 198, 115, 0.6);
   transform: translateY(-1px);
 }
 
 /* Outline on Light */
 .btn-light-outline {
-  background: transparent;
+  background: var(--white);
   color: var(--ink);
   border-color: var(--line-strong);
 }
 
 .btn-light-outline:hover {
-  border-color: var(--obsidian);
-  background: var(--white);
+  border-color: var(--navy);
+  color: var(--navy);
   transform: translateY(-1px);
 }
 
@@ -256,57 +300,89 @@ h1 em {
 }
 
 /* ==========================================================================
-   Header — Cortiva Sleek Dark Transparent Bar inside Hero → Frosted on Scroll
+   Lawora Floating White Header Bar — Locked to Exact 60px Fluid Grid
    ========================================================================== */
 
 .site-header {
   position: fixed;
-  top: 0;
+  top: 20px;
   left: 0;
   right: 0;
   z-index: 90;
-  background: rgba(13, 15, 18, 0.25);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  pointer-events: none;
+  padding-inline: var(--gutter);
+  transition: top 0.28s var(--ease);
 }
 
 .site-header.is-scrolled {
-  background: rgba(13, 15, 18, 0.94);
-  border-bottom-color: rgba(232, 198, 115, 0.2);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  top: 12px;
 }
 
-.nav-bar {
-  height: 76px;
+.nav-shell {
+  pointer-events: auto;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(17, 22, 28, 0.08);
+  border-radius: 13px;
+  box-shadow: var(--shadow-nav);
+  padding: 9px 12px 9px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
+}
+
+.site-header.is-scrolled .nav-shell {
+  border-color: rgba(17, 22, 28, 0.13);
+  box-shadow: 0 12px 34px rgba(11, 26, 42, 0.14);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
-.brand__mark {
-  height: 36px;
-  width: auto;
+/* Crisp Midnight Navy Crest Tile makes the gold Veles monogram razor-sharp on white */
+.brand__crest {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--navy);
+  border: 1px solid rgba(232, 198, 115, 0.36);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.brand__crest img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
 .brand__name {
   font-family: var(--font-serif);
   font-size: 21px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--navy);
   line-height: 1;
+}
+
+.brand--dark .brand__name {
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.brand--dark .brand__crest {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(232, 198, 115, 0.38);
 }
 
 .nav-links {
@@ -315,7 +391,7 @@ h1 em {
   padding: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .nav-links > li > a,
@@ -324,21 +400,25 @@ h1 em {
   align-items: center;
   gap: 5px;
   padding: 8px 14px;
-  border-radius: var(--radius-pill);
+  border-radius: 8px;
   border: 0;
   background: transparent;
-  font-size: 14px;
-  font-weight: 400;
-  color: rgba(245, 243, 238, 0.78);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
   transition: color 0.2s ease, background 0.2s ease;
 }
 
 .nav-links > li > a:hover,
 .nav-dropdown-toggle:hover,
-.nav-item.is-open .nav-dropdown-toggle,
+.nav-item.is-open .nav-dropdown-toggle {
+  color: var(--ink);
+  background: var(--linen);
+}
+
 .nav-links > li > a.active {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .nav-caret {
@@ -358,14 +438,14 @@ h1 em {
   position: absolute;
   top: calc(100% + 12px);
   left: 0;
-  min-width: 205px;
+  min-width: 210px;
   list-style: none;
   margin: 0;
   padding: 8px;
-  background: var(--obsidian-2);
-  border: 1px solid rgba(232, 198, 115, 0.22);
-  border-radius: 14px;
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.44);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
   opacity: 0;
   visibility: hidden;
   transform: translateY(6px);
@@ -383,20 +463,47 @@ h1 em {
   padding: 9px 12px;
   border-radius: 8px;
   font-size: 14px;
-  color: rgba(245, 243, 238, 0.82);
+  font-weight: 500;
+  color: var(--ink-secondary);
   transition: background 0.18s ease, color 0.18s ease;
 }
 
 .nav-dropdown a:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--gold-champagne);
+  background: var(--linen);
+  color: var(--ink);
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-shrink: 0;
+}
+
+.nav-portal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.nav-portal-link:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-ink);
+  background: var(--gold-soft);
+}
+
+.nav-portal-link svg {
+  width: 15px;
+  height: 15px;
+  color: var(--gold-deep);
 }
 
 .nav-toggle {
@@ -405,18 +512,23 @@ h1 em {
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
   background: transparent;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 /* Mobile Drawer */
 .mobile-drawer {
   display: none;
-  background: var(--obsidian-2);
-  border-top: 1px solid var(--line-dark);
-  padding: 16px var(--gutter) 22px;
+  pointer-events: auto;
+  width: 100%;
+  margin-top: 10px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: var(--shadow-lg);
+  padding: 16px;
 }
 
 .mobile-drawer.is-open {
@@ -425,7 +537,7 @@ h1 em {
 
 .mobile-drawer__links {
   list-style: none;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   padding: 0;
   display: grid;
   gap: 4px;
@@ -436,18 +548,19 @@ h1 em {
   padding: 10px 12px;
   border-radius: 8px;
   font-size: 15px;
-  color: #ffffff;
+  font-weight: 500;
+  color: var(--ink);
 }
 
 .mobile-drawer__links a.active,
 .mobile-drawer__links a:hover {
-  background: rgba(255, 255, 255, 0.07);
-  color: var(--gold-champagne);
+  background: var(--linen);
+  color: var(--gold-ink);
 }
 
 .mobile-drawer__sub {
   padding-left: 14px;
-  border-left: 1px solid var(--gold-border);
+  border-left: 2px solid var(--gold-border);
   margin: 4px 0 6px 12px;
   display: grid;
   gap: 2px;
@@ -455,7 +568,7 @@ h1 em {
 
 .mobile-drawer__sub a {
   font-size: 14px;
-  color: var(--ink-on-dark-muted);
+  color: var(--ink-secondary);
   padding: 8px 10px;
 }
 
@@ -463,12 +576,12 @@ h1 em {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line-dark);
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 
 /* ==========================================================================
-   1. HERO — Full-Bleed Dark Obsidian Cortiva Editorial Stage
+   1. HERO — Lawora Mixed-Type + Gavel × Cortiva Full-Width Bottom Glass Strip
    ========================================================================== */
 
 .hero {
@@ -492,7 +605,7 @@ h1 em {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 64% 40%;
+  object-position: 64% 38%;
 }
 
 .hero__shade {
@@ -500,43 +613,47 @@ h1 em {
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(13, 15, 18, 0.92) 0%, rgba(13, 15, 18, 0.62) 48%, rgba(13, 15, 18, 0.14) 100%),
-    linear-gradient(180deg, rgba(13, 15, 18, 0.45) 0%, rgba(13, 15, 18, 0.14) 42%, rgba(13, 15, 18, 0.92) 100%);
+    radial-gradient(56% 64% at 74% 40%, rgba(209, 153, 56, 0.08) 0%, transparent 62%),
+    linear-gradient(90deg, rgba(12, 15, 20, 0.9) 0%, rgba(12, 15, 20, 0.56) 48%, rgba(12, 15, 20, 0.14) 100%),
+    linear-gradient(180deg, rgba(12, 15, 20, 0.42) 0%, rgba(12, 15, 20, 0.12) 44%, rgba(11, 18, 28, 0.94) 100%);
 }
 
 .hero__inner {
   position: relative;
   z-index: 2;
-  padding-block: clamp(136px, 16vh, 176px) clamp(32px, 4.5vh, 48px);
+  padding-block: clamp(138px, 16vh, 178px) clamp(32px, 4.5vh, 46px);
   display: flex;
   flex-direction: column;
-  gap: clamp(44px, 7vh, 76px);
+  gap: clamp(44px, 7vh, 72px);
 }
 
 .hero__copy {
-  max-width: 650px;
+  max-width: 720px;
+}
+
+.hero__lead {
+  margin: 0 0 20px;
+  max-width: 520px;
+  font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.56;
+  color: rgba(245, 243, 238, 0.84);
 }
 
 .hero__title {
-  margin: 0 0 22px;
-  font-family: var(--font-serif);
-  font-size: clamp(2.55rem, 5.4vw, 4.75rem);
+  margin: 0 0 32px;
+  font-family: var(--font-sans);
+  font-size: clamp(2.45rem, 5.4vw, 4.95rem);
   font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: 1.03;
+  letter-spacing: -0.034em;
   color: #ffffff;
 }
 
 .hero__title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
   color: var(--gold-champagne);
-}
-
-.hero__lead {
-  margin: 0 0 32px;
-  max-width: 490px;
-  font-size: clamp(15px, 1.25vw, 17px);
-  line-height: 1.58;
-  color: rgba(245, 243, 238, 0.8);
 }
 
 .hero__cta {
@@ -546,10 +663,10 @@ h1 em {
   gap: 12px;
 }
 
-/* Cortiva Bottom Hero Strip: Left Seal + Right Translucent Glass Cards */
+/* Collab Bottom Strip: Veles Seal + 3 Midnight-Navy Translucent Glass Cards */
 .hero__bottom {
   display: grid;
-  grid-template-columns: minmax(220px, 0.42fr) minmax(0, 0.58fr);
+  grid-template-columns: minmax(220px, 0.38fr) minmax(0, 0.62fr);
   gap: 24px 36px;
   align-items: end;
   padding-top: 26px;
@@ -563,14 +680,14 @@ h1 em {
 }
 
 .hero__seal-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(232, 198, 115, 0.42);
-  background: rgba(232, 198, 115, 0.08);
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  border: 1px solid rgba(232, 198, 115, 0.38);
+  background: rgba(11, 26, 42, 0.85);
   display: grid;
   place-items: center;
-  padding: 7px;
+  padding: 6px;
   flex-shrink: 0;
 }
 
@@ -582,7 +699,7 @@ h1 em {
 
 .hero__seal strong {
   display: block;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   color: #ffffff;
   margin-bottom: 2px;
@@ -601,30 +718,31 @@ h1 em {
 }
 
 .hero__glass-card {
-  padding: 18px 20px;
-  border-radius: 14px;
-  background: rgba(20, 22, 26, 0.62);
+  padding: 18px 22px;
+  border-radius: 13px;
+  background: rgba(11, 26, 42, 0.72);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(232, 198, 115, 0.22);
+  border: 1px solid rgba(232, 198, 115, 0.24);
 }
 
 .hero__glass-card strong {
   display: block;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-variant-numeric: lining-nums;
-  font-size: 20px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--gold-champagne);
-  line-height: 1.15;
-  margin-bottom: 6px;
+  line-height: 1.2;
+  margin-bottom: 5px;
 }
 
 .hero__glass-card span {
   display: block;
-  font-size: 12.5px;
-  line-height: 1.4;
-  color: rgba(245, 243, 238, 0.78);
+  font-size: 13px;
+  line-height: 1.42;
+  color: rgba(245, 243, 238, 0.8);
 }
 
 /* ==========================================================================
@@ -643,28 +761,27 @@ h1 em {
   background: var(--white);
 }
 
-/* Cortiva Asymmetric Top Header (Small Tag Left + Big Serif Headline Right) */
 .asymmetric-head {
   display: grid;
-  grid-template-columns: minmax(180px, 0.36fr) minmax(0, 0.64fr);
+  grid-template-columns: minmax(180px, 0.34fr) minmax(0, 0.66fr);
   gap: 18px 48px;
   align-items: start;
-  margin-bottom: clamp(34px, 4.5vw, 54px);
+  margin-bottom: clamp(34px, 4.2vw, 52px);
 }
 
 .asymmetric-head__copy p {
   margin-top: 14px;
-  max-width: 54ch;
+  max-width: 56ch;
 }
 
 /* ==========================================================================
-   2. QUIZ — Cortiva Warm Linen Split + Elevated Pure-White Interactive Stage
+   2. QUIZ — Warm Linen Asymmetric Split + Crisp Elevated White Workbench
    ========================================================================== */
 
 .quiz-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
-  gap: clamp(20px, 2.6vw, 28px);
+  gap: clamp(20px, 2.5vw, 28px);
   align-items: stretch;
 }
 
@@ -680,7 +797,7 @@ h1 em {
 .quiz-media-card__img {
   position: relative;
   flex: 1;
-  min-height: 300px;
+  min-height: 310px;
   background: var(--obsidian);
   overflow: hidden;
 }
@@ -714,7 +831,7 @@ h1 em {
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: clamp(26px, 3.4vw, 42px);
+  padding: clamp(26px, 3.4vw, 44px);
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
@@ -738,15 +855,15 @@ h1 em {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--gold-ink);
+  color: var(--navy);
 }
 
 .quiz-back-btn {
   border: 0;
   background: var(--linen);
   color: var(--ink);
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  border-radius: 7px;
   font-size: 12.5px;
   font-weight: 500;
 }
@@ -777,7 +894,7 @@ h1 em {
 }
 
 .quiz-seg.is-current {
-  background: var(--obsidian);
+  background: var(--navy);
 }
 
 .quiz-stage {
@@ -810,9 +927,10 @@ h1 em {
 
 .quiz-question h3 {
   margin: 0 0 8px;
-  font-family: var(--font-serif);
-  font-size: clamp(1.38rem, 2.2vw, 1.8rem);
+  font-family: var(--font-sans);
+  font-size: clamp(1.38rem, 2.1vw, 1.76rem);
   font-weight: 500;
+  letter-spacing: -0.025em;
   line-height: 1.2;
 }
 
@@ -834,7 +952,7 @@ h1 em {
   width: 100%;
   text-align: left;
   padding: 16px 18px;
-  border-radius: 12px;
+  border-radius: 11px;
   border: 1px solid var(--line-strong);
   background: var(--linen);
   font-size: 15.5px;
@@ -852,22 +970,22 @@ h1 em {
 .quiz-answer-btn__key {
   width: 28px;
   height: 28px;
-  border-radius: 50%;
+  border-radius: 7px;
   background: var(--white);
   border: 1px solid var(--line-strong);
   display: grid;
   place-items: center;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 13px;
-  color: var(--ink);
+  font-size: 13.5px;
+  color: var(--navy);
   flex-shrink: 0;
   transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
 }
 
 .quiz-answer-btn:hover .quiz-answer-btn__key {
-  background: var(--obsidian);
-  border-color: var(--obsidian);
+  background: var(--navy);
+  border-color: var(--navy);
   color: var(--gold-champagne);
 }
 
@@ -925,7 +1043,7 @@ h1 em {
   align-items: center;
   width: fit-content;
   padding: 6px 13px;
-  border-radius: var(--radius-pill);
+  border-radius: 999px;
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -934,21 +1052,21 @@ h1 em {
 }
 
 .quiz-result__badge.ok {
-  background: var(--obsidian);
+  background: var(--navy);
   color: var(--gold-champagne);
 }
 
 .quiz-result__badge.warn {
   background: var(--linen);
-  color: var(--ink);
+  color: var(--navy);
   border: 1px solid var(--line-strong);
 }
 
 #quiz-result-title {
   margin: 0 0 10px;
-  font-family: var(--font-serif);
-  font-size: clamp(1.38rem, 2.2vw, 1.8rem);
+  font-size: clamp(1.38rem, 2.2vw, 1.76rem);
   font-weight: 500;
+  letter-spacing: -0.024em;
   line-height: 1.2;
 }
 
@@ -959,7 +1077,7 @@ h1 em {
 }
 
 /* ==========================================================================
-   CORTIVA SIGNATURE MARQUEE RIBBON
+   CORTIVA ARCHITECTURAL MARQUEE RIBBON
    ========================================================================== */
 
 .marquee-band {
@@ -974,7 +1092,7 @@ h1 em {
 .marquee-track {
   display: flex;
   width: max-content;
-  gap: 36px;
+  gap: 38px;
   animation: velesMarquee 34s linear infinite;
 }
 
@@ -994,29 +1112,26 @@ h1 em {
 .marquee-group {
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 38px;
 }
 
 .marquee-word {
   font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 2.5vw, 2.15rem);
+  font-size: clamp(1.45rem, 2.3vw, 2.05rem);
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--navy);
   white-space: nowrap;
 }
 
 .marquee-sep {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   color: var(--gold-primary);
   font-size: 18px;
 }
 
 /* ==========================================================================
-   3. SERVICES — Cortiva Tabbed Split Showcase with Clickable Peek Card
+   3. SERVICES — Cortiva Tabbed Photo + Card + Peek × Lawora Gold [→] CTA
    ========================================================================== */
 
 .services-top {
@@ -1029,7 +1144,7 @@ h1 em {
 }
 
 .services-top__left {
-  max-width: 580px;
+  max-width: 600px;
 }
 
 .services-top__left p {
@@ -1041,7 +1156,7 @@ h1 em {
   align-items: center;
   gap: 12px;
   padding: 12px 18px;
-  border-radius: 14px;
+  border-radius: 13px;
   background: var(--white);
   border: 1px solid var(--line);
 }
@@ -1049,8 +1164,8 @@ h1 em {
 .services-trust-pill__icon {
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  background: var(--obsidian);
+  border-radius: 9px;
+  background: var(--navy);
   color: var(--gold-champagne);
   display: grid;
   place-items: center;
@@ -1070,7 +1185,6 @@ h1 em {
   color: var(--ink-muted);
 }
 
-/* Underline Tab Strip (Cortiva signature) */
 .service-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -1098,12 +1212,12 @@ h1 em {
   transition: color 0.22s ease;
 }
 
-.service-tab:hover {
-  color: var(--ink);
+.service-tab:hover,
+.service-tab.is-active {
+  color: var(--navy);
 }
 
 .service-tab.is-active {
-  color: var(--ink);
   font-weight: 600;
 }
 
@@ -1114,7 +1228,7 @@ h1 em {
   right: 0;
   bottom: -1px;
   height: 2px;
-  background: var(--obsidian);
+  background: var(--navy);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s var(--ease);
@@ -1124,13 +1238,12 @@ h1 em {
   transform: scaleX(1);
 }
 
-/* Cortiva 3-Part Interactive Stage: Photo + White Editorial Card + Peeking 2nd Service */
 .service-showcase {
   display: grid;
-  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.43fr) minmax(130px, 0.15fr);
-  gap: 18px;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.43fr) minmax(150px, 0.15fr);
+  gap: 20px;
   align-items: stretch;
-  min-height: 430px;
+  min-height: 440px;
 }
 
 .service-stage__photo {
@@ -1157,7 +1270,7 @@ h1 em {
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: clamp(26px, 3vw, 38px);
+  padding: clamp(26px, 3vw, 40px);
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-sm);
@@ -1167,23 +1280,22 @@ h1 em {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 36px;
+  margin-bottom: 34px;
 }
 
 .service-stage__icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: var(--linen);
-  border: 1px solid var(--line);
-  color: var(--obsidian);
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  background: var(--navy);
+  color: var(--gold-champagne);
   display: grid;
   place-items: center;
 }
 
 .service-stage__icon svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
 }
 
 .service-stage__badge {
@@ -1195,10 +1307,11 @@ h1 em {
 
 .service-stage__card h3 {
   margin: 0 0 12px;
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
   font-weight: 500;
-  line-height: 1.15;
+  letter-spacing: -0.026em;
+  line-height: 1.14;
   color: var(--ink);
 }
 
@@ -1215,7 +1328,7 @@ h1 em {
   border-top: 1px solid var(--line);
   display: grid;
   gap: 8px;
-  font-size: 14px;
+  font-size: 14.5px;
   color: var(--ink);
 }
 
@@ -1239,14 +1352,14 @@ h1 em {
   margin-top: auto;
 }
 
-/* Cortiva Interactive Faded Peek Card for the 2nd Service */
+/* Clickable Peeking Preview of the 2nd Service */
 .service-peek {
   position: relative;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   overflow: hidden;
   padding: 0;
-  background: var(--obsidian);
+  background: var(--navy);
   text-align: left;
   display: flex;
   flex-direction: column;
@@ -1279,7 +1392,7 @@ h1 em {
   position: relative;
   z-index: 2;
   padding: 20px 16px;
-  background: linear-gradient(180deg, transparent 0%, rgba(13, 15, 18, 0.92) 70%);
+  background: linear-gradient(180deg, transparent 0%, rgba(11, 26, 42, 0.94) 70%);
   color: #ffffff;
 }
 
@@ -1295,19 +1408,24 @@ h1 em {
 
 .service-peek__title {
   display: block;
-  font-family: var(--font-serif);
-  font-size: 16px;
-  line-height: 1.22;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.24;
 }
 
 /* ==========================================================================
-   4. STEPS — Cortiva Sculptural Staggered-Height Editorial Gallery
+   4. STEPS — Cortiva Sculptural Staggered-Height Photo Gallery
    ========================================================================== */
 
 .centered-head {
   text-align: center;
-  max-width: 640px;
-  margin: 0 auto clamp(38px, 5vw, 58px);
+  max-width: 680px;
+  margin: 0 auto clamp(38px, 5vw, 56px);
+}
+
+.centered-head .kicker::before {
+  display: none;
 }
 
 .centered-head p {
@@ -1317,7 +1435,7 @@ h1 em {
 .sculptural-steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
+  gap: 24px;
   align-items: start;
 }
 
@@ -1332,13 +1450,12 @@ h1 em {
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--obsidian);
-  aspect-ratio: 4 / 3.4;
+  aspect-ratio: 4 / 3.3;
   box-shadow: var(--shadow-sm);
 }
 
-/* Cortiva sculptural taller center frames */
 .s-step--tall .s-step__media {
-  aspect-ratio: 4 / 4.8;
+  aspect-ratio: 4 / 4.7;
 }
 
 .s-step__media img {
@@ -1356,36 +1473,37 @@ h1 em {
   position: absolute;
   top: 14px;
   left: 14px;
-  padding: 5px 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(13, 15, 18, 0.8);
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: rgba(11, 26, 42, 0.88);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(232, 198, 115, 0.36);
+  border: 1px solid rgba(232, 198, 115, 0.4);
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--gold-champagne);
 }
 
 .s-step h3 {
   margin: 2px 0 0;
-  font-family: var(--font-serif);
-  font-size: 20px;
+  font-family: var(--font-sans);
+  font-size: 19.5px;
   font-weight: 500;
-  line-height: 1.22;
+  letter-spacing: -0.02em;
+  line-height: 1.24;
   color: var(--ink);
 }
 
 .s-step p {
   margin: -4px 0 0;
   font-size: 14.5px;
-  line-height: 1.52;
+  line-height: 1.54;
   color: var(--ink-secondary);
 }
 
 /* ==========================================================================
-   5. ABOUT & QUOTE — Pure White Cortiva Split ("Our Work Speaks" Focus Stack)
+   5. ABOUT & QUOTE — White Band: Cortiva Focus Stack + Lawora Navy Quote
    ========================================================================== */
 
 .about-split {
@@ -1395,11 +1513,10 @@ h1 em {
   align-items: stretch;
 }
 
-/* Cortiva soft linen stacked container with highlighted active/hover item */
 .focus-stack {
   background: var(--linen);
   border-radius: var(--radius-lg);
-  padding: clamp(10px, 1.5vw, 16px);
+  padding: clamp(10px, 1.4vw, 16px);
   display: grid;
   gap: 8px;
 }
@@ -1455,45 +1572,52 @@ h1 em {
 .focus-item__arrow {
   width: 34px;
   height: 34px;
-  border-radius: 50%;
+  border-radius: 8px;
   border: 1px solid var(--line-strong);
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  color: var(--ink);
+  color: var(--navy);
   transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
 }
 
 .focus-item:hover .focus-item__arrow {
-  background: var(--obsidian);
-  border-color: var(--obsidian);
+  background: var(--navy);
+  border-color: var(--navy);
   color: var(--gold-champagne);
 }
 
-/* Deep Obsidian Editorial Quote Card */
-.quote-obsidian {
+.about-bottom-cta {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Lawora Deep Midnight Navy Quote Card */
+.quote-navy {
   position: relative;
   margin: 0;
   padding: clamp(32px, 4vw, 46px);
   border-radius: var(--radius-lg);
-  background: var(--obsidian);
+  background: var(--navy);
   color: #ffffff;
-  border: 1px solid rgba(232, 198, 115, 0.24);
+  border: 1px solid rgba(232, 198, 115, 0.26);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
 }
 
-.quote-obsidian::before {
+.quote-navy::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(85% 75% at 100% 0%, rgba(207, 150, 53, 0.16) 0%, transparent 64%);
+  background: radial-gradient(85% 75% at 100% 0%, rgba(209, 153, 56, 0.16) 0%, transparent 64%);
   pointer-events: none;
 }
 
-.quote-obsidian__top {
+.quote-navy__top {
   position: relative;
   z-index: 1;
   display: flex;
@@ -1502,20 +1626,20 @@ h1 em {
   margin-bottom: 24px;
 }
 
-.quote-obsidian__mark {
+.quote-navy__mark {
   font-family: var(--font-serif);
   font-size: 58px;
   line-height: 0.65;
   color: var(--gold-champagne);
 }
 
-.quote-obsidian__logo {
-  height: 34px;
+.quote-navy__logo {
+  height: 36px;
   width: auto;
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
-.quote-obsidian p {
+.quote-navy p {
   position: relative;
   z-index: 1;
   margin: 0 0 32px;
@@ -1527,7 +1651,7 @@ h1 em {
   color: #ffffff;
 }
 
-.quote-obsidian__foot {
+.quote-navy__foot {
   position: relative;
   z-index: 1;
   display: flex;
@@ -1539,7 +1663,7 @@ h1 em {
   border-top: 1px solid var(--line-dark);
 }
 
-.quote-obsidian cite {
+.quote-navy cite {
   font-style: normal;
   font-size: 13px;
   font-weight: 600;
@@ -1548,15 +1672,8 @@ h1 em {
   color: var(--gold-champagne);
 }
 
-.about-bottom-cta {
-  margin-top: 26px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
 /* ==========================================================================
-   6. NEWS & CASES — Warm Linen Editorial Magazine Spread
+   6. NEWS & CASES — Warm Linen Magazine Spread
    ========================================================================== */
 
 .news-head {
@@ -1578,7 +1695,7 @@ h1 em {
 .news-cover {
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: var(--obsidian);
+  background: var(--navy);
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -1625,9 +1742,10 @@ h1 em {
 
 .news-cover__body h3 {
   margin: 0 0 10px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(1.38rem, 2vw, 1.8rem);
   font-weight: 500;
+  letter-spacing: -0.024em;
   line-height: 1.2;
 }
 
@@ -1648,7 +1766,7 @@ h1 em {
   border-radius: var(--radius-lg);
   overflow: hidden;
   display: grid;
-  grid-template-columns: 175px minmax(0, 1fr);
+  grid-template-columns: 185px minmax(0, 1fr);
   transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
 }
 
@@ -1690,9 +1808,10 @@ h1 em {
 
 .news-item__body h3 {
   margin: 0 0 8px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(1.15rem, 1.55vw, 1.35rem);
   font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.24;
   color: var(--ink);
 }
@@ -1707,7 +1826,7 @@ h1 em {
   margin-top: auto;
   font-size: 13.5px;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--navy);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1718,13 +1837,14 @@ h1 em {
 }
 
 /* ==========================================================================
-   7. FOOTER — Cortiva Deep Obsidian + GIANT Monumental Champagne Wordmark
+   7. FOOTER — Lawora Midnight Navy + Cortiva Monumental ВЕЛЕС Wordmark
    ========================================================================== */
 
 .site-footer {
-  background: var(--obsidian);
+  background: var(--navy);
   color: var(--ink-on-dark);
-  padding: clamp(58px, 6.5vw, 88px) 0 32px;
+  border-top: 2px solid var(--gold-primary);
+  padding: clamp(58px, 6.5vw, 86px) 0 32px;
   overflow: hidden;
 }
 
@@ -1732,7 +1852,7 @@ h1 em {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(28px, 4vw, 60px);
-  padding-bottom: clamp(36px, 4.5vw, 56px);
+  padding-bottom: clamp(36px, 4.5vw, 54px);
   border-bottom: 1px solid var(--line-dark);
 }
 
@@ -1770,7 +1890,6 @@ h1 em {
   color: var(--gold-champagne);
 }
 
-/* Cortiva Signature Monumental Edge-to-Edge Wordmark */
 .footer-monument {
   padding: clamp(22px, 3vw, 36px) 0 clamp(14px, 2vw, 24px);
   text-align: center;
@@ -1786,7 +1905,7 @@ h1 em {
   line-height: 0.88;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  background: linear-gradient(180deg, #f0d48a 0%, #cfa049 62%, #8e631c 100%);
+  background: linear-gradient(180deg, #f0d48a 0%, #cfa049 62%, #8c6018 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1809,8 +1928,8 @@ h1 em {
 
 .chat-widget {
   position: fixed;
-  right: clamp(16px, 2.2vw, 28px);
-  bottom: clamp(16px, 2.2vw, 28px);
+  right: clamp(16px, 2vw, 24px);
+  bottom: clamp(16px, 2vw, 24px);
   z-index: 95;
   display: flex;
   flex-direction: column;
@@ -1819,21 +1938,21 @@ h1 em {
 }
 
 .chat-toggle {
-  width: 54px;
-  height: 54px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  border: 1px solid rgba(232, 198, 115, 0.48);
-  background: var(--obsidian);
+  border: 1px solid rgba(232, 198, 115, 0.5);
+  background: var(--navy);
   color: var(--gold-champagne);
   display: grid;
   place-items: center;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
   transition: transform 0.26s var(--ease), background 0.26s var(--ease);
 }
 
 .chat-toggle:hover {
   transform: translateY(-2px);
-  background: var(--obsidian-2);
+  background: var(--navy-2);
 }
 
 .chat-toggle svg {
@@ -1846,7 +1965,7 @@ h1 em {
   background: var(--white);
   border: 1px solid var(--line-strong);
   border-radius: 16px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 24px 60px rgba(11, 26, 42, 0.28);
   overflow: hidden;
   display: none;
   flex-direction: column;
@@ -1858,7 +1977,7 @@ h1 em {
 }
 
 .chat-head {
-  background: var(--obsidian);
+  background: var(--navy);
   color: #ffffff;
   padding: 15px 18px;
   display: flex;
@@ -1927,7 +2046,7 @@ h1 em {
 
 .bubble.user {
   align-self: flex-end;
-  background: var(--obsidian);
+  background: var(--navy);
   color: #ffffff;
   border-bottom-right-radius: 4px;
 }
@@ -1965,7 +2084,7 @@ h1 em {
   max-width: min(520px, calc(100vw - 32px));
   padding: 13px 18px;
   border-radius: 12px;
-  background: var(--obsidian);
+  background: var(--navy);
   color: var(--ink-on-dark);
   border: 1px solid rgba(232, 198, 115, 0.42);
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34);
@@ -2050,7 +2169,7 @@ h1 em {
   }
 
   .s-step--tall .s-step__media {
-    aspect-ratio: 4 / 3.4;
+    aspect-ratio: 4 / 3.3;
   }
 
   .about-split,
