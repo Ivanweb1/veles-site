@@ -175,7 +175,8 @@ h2 em,
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 11px 12px 11px 20px;
+  min-height: 50px;
+  padding: 10px 11px 10px 20px;
   border-radius: 9px;
   border: 1px solid transparent;
   font-size: 14.5px;
@@ -186,18 +187,19 @@ h2 em,
 }
 
 .btn--plain {
-  padding: 13px 20px;
+  padding: 10px 22px;
 }
 
 .btn--sm {
-  padding: 8px 9px 8px 15px;
+  min-height: 40px;
+  padding: 7px 8px 7px 15px;
   font-size: 13.5px;
   border-radius: 8px;
   gap: 10px;
 }
 
 .btn--sm.btn--plain {
-  padding: 10px 15px;
+  padding: 7px 16px;
 }
 
 .btn__icon {
@@ -463,7 +465,8 @@ h2 em,
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 9px 13px;
+  min-height: 40px;
+  padding: 7px 14px;
   border-radius: 8px;
   font-size: 13.5px;
   font-weight: 500;
