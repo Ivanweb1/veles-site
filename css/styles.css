@@ -1931,10 +1931,10 @@ h1 em {
 }
 
 .footer-brand__mark {
-  height: 44px;
+  height: clamp(64px, 6.8vw, 88px);
   width: auto;
   display: block;
-  filter: drop-shadow(0 2px 12px rgba(232, 198, 115, 0.14));
+  filter: drop-shadow(0 4px 18px rgba(232, 198, 115, 0.16));
 }
 
 .footer-grid {
