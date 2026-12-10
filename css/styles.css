@@ -342,27 +342,16 @@ h1 em {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   flex-shrink: 0;
 }
 
-/* Crisp Midnight Navy Crest Plaque matches horizontal 1.55:1 Veles monogram */
-.brand__crest {
-  width: 50px;
-  height: 38px;
-  border-radius: 9px;
-  background: var(--navy);
-  border: 1px solid rgba(232, 198, 115, 0.38);
-  display: grid;
-  place-items: center;
-  padding: 3px 6px;
-  flex-shrink: 0;
-}
-
-.brand__crest img {
-  width: 100%;
-  height: 100%;
+/* Freestanding monogram — enriched antique bronze-gold on light header for crisp contrast */
+.brand__mark {
+  height: 40px;
+  width: auto;
   object-fit: contain;
+  filter: brightness(0.82) contrast(1.3) saturate(1.22);
 }
 
 .brand__name {
@@ -374,15 +363,14 @@ h1 em {
   line-height: 1;
 }
 
+.brand--dark .brand__mark {
+  filter: none;
+}
+
 .brand--dark .brand__name {
   color: #ffffff;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-}
-
-.brand--dark .brand__crest {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(232, 198, 115, 0.38);
 }
 
 .nav-links {
