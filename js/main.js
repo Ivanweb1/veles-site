@@ -65,14 +65,9 @@
         badge: "01 · Физлица",
         title: "Банкротство физических лиц",
         desc: "Списание долгов через суд или внесудебную процедуру. Анкета, сопровождение и статусы в личном кабинете.",
-        bullets: [
-          "Списание долгов через суд или внесудебную процедуру",
-          "Удобная онлайн-анкета и загрузка документов по чек-листу",
-          "Статусы дела, график платежей и оплата в личном кабинете",
-        ],
         img: "assets/img/03-service-fl.jpg",
         href: "service-bankruptcy-fl.html",
-        peekLabel: "02 · Юрлица →",
+        peekLabel: "02 · Юрлица",
         peekTitle: "Банкротство юридических лиц",
         peekImg: "assets/img/04-service-ul.jpg",
       },
@@ -80,14 +75,9 @@
         badge: "02 · Юрлица",
         title: "Банкротство юридических лиц",
         desc: "Сопровождение процедуры для компаний: анализ, документы, контроль этапов и оплата в кабинете.",
-        bullets: [
-          "Предварительный анализ финансового состояния и обязательств компании",
-          "Сбор и передача комплекта документов без лишних встреч",
-          "Контроль этапов процедуры и прозрачные расчёты в кабинете",
-        ],
         img: "assets/img/04-service-ul.jpg",
         href: "service-bankruptcy-ul.html",
-        peekLabel: "01 · Физлица →",
+        peekLabel: "01 · Физлица",
         peekTitle: "Банкротство физических лиц",
         peekImg: "assets/img/03-service-fl.jpg",
       },
@@ -121,9 +111,6 @@
       if (badgeEl) badgeEl.textContent = item.badge;
       if (titleEl) titleEl.textContent = item.title;
       if (descEl) descEl.textContent = item.desc;
-      if (bulletsEl) {
-        bulletsEl.innerHTML = item.bullets.map((b) => `<li>${b}</li>`).join("");
-      }
       if (ctaEl) ctaEl.setAttribute("href", item.href);
       if (peekImg) peekImg.src = item.peekImg;
       if (peekLabel) peekLabel.textContent = item.peekLabel;
