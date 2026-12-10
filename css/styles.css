@@ -518,7 +518,8 @@ h1 em {
   color: var(--gold-champagne);
 }
 
-.nav-toggle {
+.nav-toggle,
+.nav-mob-portal {
   display: none;
   align-items: center;
   justify-content: center;
@@ -528,6 +529,17 @@ h1 em {
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(255, 255, 255, 0.06);
   color: #ffffff;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.nav-mob-portal {
+  color: var(--gold-champagne);
+}
+
+.nav-mob-portal:hover,
+.nav-toggle:hover {
+  border-color: rgba(232, 198, 115, 0.55);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 /* Mobile Frosted Dark Drawer */
@@ -2180,7 +2192,8 @@ h1 em {
     display: none;
   }
 
-  .nav-toggle {
+  .nav-toggle,
+  .nav-mob-portal {
     display: inline-flex;
   }
 
