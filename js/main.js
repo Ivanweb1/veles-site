@@ -375,7 +375,32 @@
   });
 
   /* ------------------------------------------------------------------
-     7. Graceful notice for unbuilt subpages during Homepage review
+     7. Cookie Consent Banner
+  ------------------------------------------------------------------ */
+  const cookieBanner = document.querySelector("#cookie-banner");
+  const cookieAccept = document.querySelector("#cookie-accept");
+  if (cookieBanner && cookieAccept) {
+    let accepted = false;
+    try {
+      accepted = localStorage.getItem("veles_cookies_accepted") === "1";
+    } catch (_) {}
+
+    if (!accepted) {
+      cookieBanner.classList.add("is-visible");
+      document.body.classList.add("has-cookie-banner");
+    }
+
+    cookieAccept.addEventListener("click", () => {
+      try {
+        localStorage.setItem("veles_cookies_accepted", "1");
+      } catch (_) {}
+      cookieBanner.classList.remove("is-visible");
+      document.body.classList.remove("has-cookie-banner");
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     8. Graceful notice for unbuilt subpages during Homepage review
   ------------------------------------------------------------------ */
   if (CONCEPT_PREVIEW) {
     const toast = document.querySelector("#concept-toast");

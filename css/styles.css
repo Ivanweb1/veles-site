@@ -150,6 +150,7 @@ h1 em {
   font-style: italic;
   font-weight: 500;
   letter-spacing: 0;
+  padding-left: 0.06em;
 }
 
 .lead {
@@ -1696,7 +1697,7 @@ h1 em {
 }
 
 /* ==========================================================================
-   6. NEWS & CASES — Warm Linen Magazine Spread
+   6. NEWS & CASES — Full-Bleed Cover Story + Pure Typographic Editorial Cards
    ========================================================================== */
 
 .news-head {
@@ -1705,23 +1706,27 @@ h1 em {
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px 32px;
-  margin-bottom: clamp(32px, 4vw, 46px);
+  margin-bottom: clamp(32px, 4vw, 44px);
 }
 
 .news-spread {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   gap: clamp(20px, 2.5vw, 28px);
   align-items: stretch;
 }
 
 .news-cover {
+  position: relative;
+  min-height: 490px;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--navy);
   color: #ffffff;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
+  box-shadow: var(--shadow-md);
   transition: transform 0.34s var(--ease), box-shadow 0.34s var(--ease);
 }
 
@@ -1730,28 +1735,39 @@ h1 em {
   box-shadow: var(--shadow-lg);
 }
 
-.news-cover__media {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-}
-
-.news-cover__media img {
+.news-cover__bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center 32%;
   transition: transform 0.7s var(--ease);
 }
 
-.news-cover:hover .news-cover__media img {
+.news-cover:hover .news-cover__bg {
   transform: scale(1.04);
 }
 
+.news-cover__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 20, 32, 0.06) 0%,
+    rgba(11, 20, 32, 0.2) 38%,
+    rgba(11, 20, 32, 0.86) 72%,
+    rgba(11, 20, 32, 0.97) 100%
+  );
+}
+
 .news-cover__body {
-  padding: clamp(26px, 3vw, 34px);
+  position: relative;
+  z-index: 2;
+  padding: clamp(28px, 3.4vw, 40px);
   display: flex;
   flex-direction: column;
-  flex: 1;
 }
 
 .news-date {
@@ -1764,22 +1780,26 @@ h1 em {
 }
 
 .news-cover__body h3 {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-family: var(--font-sans);
-  font-size: clamp(1.38rem, 2vw, 1.8rem);
+  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
   font-weight: 500;
-  letter-spacing: -0.024em;
-  line-height: 1.2;
+  letter-spacing: -0.014em;
+  line-height: 1.18;
+  text-wrap: balance;
+  max-width: 26ch;
 }
 
 .news-cover__body p {
-  margin: 0 0 24px;
+  margin: 0 0 26px;
   font-size: 15px;
   color: var(--ink-on-dark-muted);
+  max-width: 44ch;
 }
 
 .news-list {
   display: grid;
+  grid-template-rows: 1fr 1fr;
   gap: clamp(18px, 2.4vw, 24px);
 }
 
@@ -1787,9 +1807,9 @@ h1 em {
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: 185px minmax(0, 1fr);
+  padding: clamp(24px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
   transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
 }
 
@@ -1799,50 +1819,56 @@ h1 em {
   box-shadow: var(--shadow-md);
 }
 
-.news-item__media {
-  position: relative;
-  min-height: 185px;
-  background: var(--obsidian);
-  overflow: hidden;
-}
-
-.news-item__media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s var(--ease);
-}
-
-.news-item:hover .news-item__media img {
-  transform: scale(1.06);
-}
-
-.news-item__body {
-  padding: 24px 26px;
+.news-item__top {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
-.news-item__body .news-date {
+.news-item__top .news-date {
   color: var(--gold-ink);
+  margin-bottom: 0;
 }
 
-.news-item__body h3 {
-  margin: 0 0 8px;
+.news-item__arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  display: inline-grid;
+  place-items: center;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--navy);
+  flex-shrink: 0;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.news-item:hover .news-item__arrow {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--gold-champagne);
+  transform: translate(2px, -2px);
+}
+
+.news-item h3 {
+  margin: 0 0 10px;
   font-family: var(--font-sans);
-  font-size: clamp(1.15rem, 1.55vw, 1.35rem);
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
   font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.24;
+  letter-spacing: -0.014em;
+  line-height: 1.22;
+  text-wrap: balance;
   color: var(--ink);
 }
 
-.news-item__body p {
-  margin: 0 0 16px;
-  font-size: 14.5px;
+.news-item p {
+  margin: 0 0 22px;
+  font-size: 15px;
   color: var(--ink-secondary);
+  max-width: 44ch;
 }
 
 .news-item__more {
@@ -1853,21 +1879,23 @@ h1 em {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  transition: color 0.2s ease, gap 0.2s ease;
 }
 
 .news-item:hover .news-item__more {
   color: var(--gold-ink);
+  gap: 10px;
 }
 
 /* ==========================================================================
-   7. FOOTER — Lawora Midnight Navy + Cortiva Monumental ВЕЛЕС Wordmark
+   7. FOOTER — Midnight Navy
    ========================================================================== */
 
 .site-footer {
   background: var(--navy);
   color: var(--ink-on-dark);
   border-top: 2px solid var(--gold-primary);
-  padding: clamp(58px, 6.5vw, 86px) 0 32px;
+  padding: clamp(58px, 6.5vw, 84px) 0 32px;
   overflow: hidden;
 }
 
@@ -1875,7 +1903,7 @@ h1 em {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(28px, 4vw, 60px);
-  padding-bottom: clamp(36px, 4.5vw, 54px);
+  padding-bottom: clamp(36px, 4.5vw, 52px);
   border-bottom: 1px solid var(--line-dark);
 }
 
@@ -1913,36 +1941,98 @@ h1 em {
   color: var(--gold-champagne);
 }
 
-.footer-monument {
-  padding: clamp(22px, 3vw, 36px) 0 clamp(14px, 2vw, 24px);
-  text-align: center;
-  border-bottom: 1px solid var(--line-dark);
-  user-select: none;
-}
-
-.footer-monument__word {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: clamp(4.2rem, 17.5vw, 21rem);
-  font-weight: 500;
-  line-height: 0.88;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  background: linear-gradient(180deg, #f0d48a 0%, #cfa049 62%, #8c6018 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 12px 24px;
   padding-top: 24px;
   font-size: 13px;
-  color: rgba(245, 243, 238, 0.48);
+  color: rgba(245, 243, 238, 0.5);
+}
+
+.footer-bottom__copy {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-bottom__sep {
+  opacity: 0.45;
+}
+
+.footer-policy {
+  color: rgba(245, 243, 238, 0.68);
+  border-bottom: 1px solid rgba(232, 198, 115, 0.24);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-policy:hover {
+  color: var(--gold-champagne);
+  border-color: var(--gold-champagne);
+}
+
+/* ==========================================================================
+   Cookie Consent Banner
+   ========================================================================== */
+
+.cookie-banner {
+  position: fixed;
+  left: var(--gutter);
+  bottom: clamp(16px, 2vw, 24px);
+  z-index: 94;
+  max-width: min(500px, calc(100vw - 110px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 13px 16px 13px 20px;
+  border-radius: 14px;
+  background: rgba(11, 18, 28, 0.9);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(232, 198, 115, 0.24);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36);
+  color: rgba(245, 243, 238, 0.86);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.cookie-banner.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.cookie-banner__text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.48;
+  color: rgba(245, 243, 238, 0.82);
+}
+
+.cookie-banner__text a {
+  color: var(--gold-champagne);
+  border-bottom: 1px solid rgba(232, 198, 115, 0.4);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.cookie-banner__text a:hover {
+  color: #fff6dc;
+  border-color: #fff6dc;
+}
+
+.cookie-banner__btn {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
 }
 
 /* ==========================================================================
@@ -2291,14 +2381,25 @@ h1 em {
   }
 
   .sculptural-steps,
-  .news-item,
   .mobile-drawer__actions,
   .footer-grid {
     grid-template-columns: 1fr;
   }
 
-  .news-item__media {
-    aspect-ratio: 16 / 10;
-    min-height: 0;
+  .cookie-banner {
+    right: var(--gutter);
+    max-width: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .cookie-banner__btn {
+    width: 100%;
+  }
+
+  body.has-cookie-banner .chat-widget {
+    bottom: 142px;
   }
 }
