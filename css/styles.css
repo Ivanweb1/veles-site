@@ -1650,10 +1650,16 @@ h1 em {
   color: var(--gold-champagne);
 }
 
+.quote-navy__author {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .quote-navy__logo {
-  height: 36px;
+  height: 31px;
   width: auto;
-  opacity: 0.92;
+  opacity: 0.94;
 }
 
 .quote-navy p {
