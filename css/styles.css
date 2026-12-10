@@ -1642,10 +1642,12 @@ h1 em {
   margin-bottom: 28px;
 }
 
-.quote-navy__rule {
-  width: 44px;
-  height: 1.5px;
-  background: var(--gold-champagne);
+.quote-navy__mark {
+  font-family: var(--font-serif);
+  font-size: 68px;
+  line-height: 0.65;
+  padding-top: 14px;
+  color: var(--gold-champagne);
 }
 
 .quote-navy__logo {
