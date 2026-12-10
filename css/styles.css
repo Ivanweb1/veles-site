@@ -1,57 +1,55 @@
 /* ==========================================================================
-   ВЕЛЕС — Design System (Lawora Editorial Authority + Veles Gold)
+   ВЕЛЕС — Lawora Architectural Editorial System + Veles Logo Gold
+   Fonts: Inter Tight + Playfair Display (exact Lawora pairing)
    ========================================================================== */
 
 :root {
-  /* Brand Gold — sampled directly from Veles monogram */
+  /* Brand Gold — sampled from Veles monogram */
   --gold-bright: #efca65;
   --gold-mid: #e3b857;
   --gold-primary: #d6a046;
-  --gold-deep: #c4882e;
-  --gold-ink: #a66f1c;
+  --gold-deep: #b57a24;
+  --gold-ink: #9d6616;
   --gold-gradient: linear-gradient(135deg, #b57a24 0%, #cc9233 54%, #dfa944 100%);
   --gold-gradient-hover: linear-gradient(135deg, #a36b1c 0%, #bc8327 54%, #d39b36 100%);
   --gold-soft: rgba(214, 160, 70, 0.12);
-  --gold-border: rgba(214, 160, 70, 0.34);
+  --gold-border: rgba(214, 160, 70, 0.36);
 
-  /* Architectural Neutrals — Lawora obsidian & warm alabaster */
+  /* Lawora Architectural Neutrals */
+  --navy: #0b1a2a;
+  --navy-2: #122438;
   --obsidian: #111316;
-  --obsidian-2: #171a1f;
-  --obsidian-3: #1e2229;
-  --navy-badge: #0d1622;
-  --canvas: #f7f5f0;
-  --surface: #ffffff;
-  --surface-muted: #efeae0;
+  --surface-white: #ffffff;
+  --surface-grey: #f4f5f7;
+  --surface-chip: #ebedf0;
 
-  /* Typography colors */
-  --ink: #14171a;
-  --ink-secondary: #4e545c;
-  --ink-muted: #767d87;
-  --ink-on-dark: #f6f4ef;
-  --ink-on-dark-muted: rgba(246, 244, 239, 0.74);
+  /* Ink */
+  --ink: #0f1419;
+  --ink-secondary: #4e5660;
+  --ink-muted: #767f8a;
+  --ink-on-dark: #f5f7fa;
+  --ink-on-dark-muted: rgba(245, 247, 250, 0.72);
 
-  /* Lines & Elevations */
-  --line: rgba(20, 23, 26, 0.1);
-  --line-strong: rgba(20, 23, 26, 0.18);
+  /* Borders & Shadows */
+  --line: rgba(15, 20, 25, 0.09);
+  --line-strong: rgba(15, 20, 25, 0.16);
   --line-dark: rgba(255, 255, 255, 0.12);
-  --shadow-sm: 0 2px 10px rgba(14, 17, 22, 0.05);
-  --shadow-md: 0 14px 36px rgba(14, 17, 22, 0.08);
-  --shadow-lg: 0 24px 60px rgba(10, 12, 16, 0.18);
+  --shadow-sm: 0 2px 10px rgba(11, 26, 42, 0.05);
+  --shadow-md: 0 14px 36px rgba(11, 26, 42, 0.07);
+  --shadow-lg: 0 24px 60px rgba(11, 26, 42, 0.16);
   --shadow-nav: 0 16px 40px rgba(0, 0, 0, 0.24);
 
-  /* Fonts */
-  --font-sans: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Typography */
+  --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
 
   /* Geometry */
   --radius-sm: 8px;
   --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 26px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
   --container: 1240px;
   --gutter: clamp(18px, 3vw, 40px);
-
-  /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -68,11 +66,11 @@ html {
 
 body {
   margin: 0;
-  background: var(--canvas);
+  background: var(--surface-white);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.58;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -111,60 +109,65 @@ button {
 }
 
 /* ==========================================================================
-   Typography Utilities
+   Lawora Signature Section Marker (01 · Label) & Headings
    ========================================================================== */
 
-.eyebrow {
+.sec-tag {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold-ink);
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
-.eyebrow::before {
-  content: "";
+.sec-tag__num {
+  display: inline-grid;
+  place-items: center;
   width: 24px;
-  height: 1px;
-  background: var(--gold-primary);
+  height: 24px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
 }
 
-.eyebrow--dark {
-  color: var(--gold-bright);
-}
-
-.eyebrow--dark::before {
-  background: var(--gold-bright);
-}
-
-.display-title {
-  margin: 0;
-  font-family: var(--font-sans);
+.sec-tag__label {
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: -0.032em;
-  line-height: 1.08;
-  color: var(--ink);
+  color: var(--ink-secondary);
+  letter-spacing: 0.01em;
 }
 
-.display-title em,
 h1 em,
-h2 em {
+h2 em,
+.editorial-heading em {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
 }
 
-.muted {
+.editorial-heading {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.lead-copy {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.56;
   color: var(--ink-secondary);
 }
 
 /* ==========================================================================
-   Buttons — Signature Lawora Gold + Inset Arrow Box
+   Buttons — Signature Lawora Gold & Navy with Inset Arrow Square
    ========================================================================== */
 
 .btn {
@@ -172,86 +175,97 @@ h2 em {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 12px 14px 12px 22px;
-  border-radius: 10px;
+  padding: 11px 12px 11px 20px;
+  border-radius: 9px;
   border: 1px solid transparent;
   font-size: 14.5px;
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
-  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), background 0.28s var(--ease), border-color 0.28s var(--ease), color 0.28s var(--ease);
+  transition: transform 0.26s var(--ease), box-shadow 0.26s var(--ease), background 0.26s var(--ease), border-color 0.26s var(--ease), color 0.26s var(--ease);
 }
 
 .btn--plain {
-  padding: 14px 22px;
+  padding: 13px 20px;
 }
 
 .btn--sm {
-  padding: 8px 9px 8px 16px;
+  padding: 8px 9px 8px 15px;
   font-size: 13.5px;
-  border-radius: 9px;
+  border-radius: 8px;
   gap: 10px;
 }
 
 .btn--sm.btn--plain {
-  padding: 11px 16px;
+  padding: 10px 15px;
 }
 
 .btn__icon {
   display: inline-grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
   background: #ffffff;
   color: var(--gold-deep);
   flex-shrink: 0;
-  transition: transform 0.28s var(--ease);
+  transition: transform 0.26s var(--ease);
 }
 
 .btn--sm .btn__icon {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
 }
 
 .btn__icon svg {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
 }
 
 .btn:hover .btn__icon {
   transform: translateX(2px);
 }
 
-/* Primary Gold CTA (Lawora signature) */
 .btn-primary {
   background: var(--gold-gradient);
   color: #ffffff;
-  text-shadow: 0 1px 2px rgba(100, 62, 8, 0.22);
-  box-shadow: 0 8px 22px rgba(200, 138, 53, 0.28), inset 0 1px 0 rgba(255, 245, 214, 0.35);
+  text-shadow: 0 1px 2px rgba(90, 56, 8, 0.22);
+  box-shadow: 0 8px 22px rgba(181, 122, 36, 0.26), inset 0 1px 0 rgba(255, 245, 214, 0.32);
 }
 
 .btn-primary:hover {
   background: var(--gold-gradient-hover);
   transform: translateY(-1px);
-  box-shadow: 0 12px 28px rgba(200, 138, 53, 0.38), inset 0 1px 0 rgba(255, 245, 214, 0.45);
+  box-shadow: 0 12px 28px rgba(181, 122, 36, 0.36);
 }
 
-/* Secondary — on light backgrounds */
+.btn-navy {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.btn-navy .btn__icon {
+  color: var(--navy);
+}
+
+.btn-navy:hover {
+  background: var(--navy-2);
+  transform: translateY(-1px);
+}
+
 .btn-secondary {
-  background: var(--surface);
+  background: var(--surface-white);
   color: var(--ink);
   border-color: var(--line-strong);
 }
 
 .btn-secondary:hover {
-  border-color: var(--gold-primary);
-  color: var(--gold-ink);
+  border-color: var(--navy);
+  color: var(--navy);
   transform: translateY(-1px);
 }
 
-/* Secondary — on dark hero / dark sections */
 .btn-dark-ghost {
   background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
@@ -262,11 +276,10 @@ h2 em {
 
 .btn-dark-ghost:hover {
   background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(239, 202, 101, 0.6);
+  border-color: rgba(239, 202, 101, 0.58);
   transform: translateY(-1px);
 }
 
-/* Editorial text link button */
 .btn-link {
   display: inline-flex;
   align-items: center;
@@ -274,7 +287,7 @@ h2 em {
   font-size: 14.5px;
   font-weight: 500;
   color: var(--ink);
-  padding: 8px 0;
+  padding: 6px 0;
   border-bottom: 1px solid var(--line-strong);
   transition: color 0.22s var(--ease), border-color 0.22s var(--ease), gap 0.22s var(--ease);
 }
@@ -291,12 +304,12 @@ h2 em {
 
 .site-header {
   position: fixed;
-  top: clamp(18px, 2.2vw, 30px);
+  top: clamp(18px, 2.2vw, 28px);
   left: 0;
   right: 0;
   z-index: 90;
   pointer-events: none;
-  transition: top 0.32s var(--ease);
+  transition: top 0.3s var(--ease);
 }
 
 .site-header.is-scrolled {
@@ -307,24 +320,22 @@ h2 em {
   pointer-events: auto;
   width: min(100% - clamp(28px, 4.5vw, 68px), 1240px);
   margin-inline: auto;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(20, 23, 26, 0.08);
-  border-radius: var(--radius-md);
+  border: 1px solid rgba(15, 20, 25, 0.08);
+  border-radius: 12px;
   box-shadow: var(--shadow-nav);
-  padding: 10px 14px 10px 20px;
+  padding: 9px 12px 9px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  transition: box-shadow 0.32s var(--ease), border-color 0.32s var(--ease);
 }
 
 .site-header.is-scrolled .nav-shell {
-  background: rgba(255, 255, 255, 0.98);
-  border-color: rgba(20, 23, 26, 0.12);
-  box-shadow: 0 12px 34px rgba(10, 12, 16, 0.14);
+  border-color: rgba(15, 20, 25, 0.12);
+  box-shadow: 0 12px 32px rgba(11, 26, 42, 0.13);
 }
 
 .brand {
@@ -335,7 +346,7 @@ h2 em {
 }
 
 .brand__mark {
-  height: 36px;
+  height: 34px;
   width: auto;
   object-fit: contain;
 }
@@ -345,12 +356,12 @@ h2 em {
   font-size: 21px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: var(--navy);
   line-height: 1;
 }
 
 .brand--dark .brand__name {
-  color: var(--ink-on-dark);
+  color: #ffffff;
 }
 
 .nav-links {
@@ -359,7 +370,7 @@ h2 em {
   padding: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .nav-links > li > a,
@@ -367,7 +378,7 @@ h2 em {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 8px 14px;
+  padding: 8px 13px;
   border-radius: 8px;
   border: 0;
   background: transparent;
@@ -381,7 +392,7 @@ h2 em {
 .nav-dropdown-toggle:hover,
 .nav-item.is-open .nav-dropdown-toggle {
   color: var(--ink);
-  background: rgba(20, 23, 26, 0.045);
+  background: var(--surface-grey);
 }
 
 .nav-links > li > a.active {
@@ -391,7 +402,7 @@ h2 em {
 
 .nav-caret {
   display: inline-flex;
-  transition: transform 0.22s var(--ease);
+  transition: transform 0.2s var(--ease);
 }
 
 .nav-item.is-open .nav-caret {
@@ -437,14 +448,14 @@ h2 em {
 }
 
 .nav-dropdown a:hover {
-  background: var(--canvas);
+  background: var(--surface-grey);
   color: var(--ink);
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
@@ -453,13 +464,12 @@ h2 em {
   align-items: center;
   gap: 7px;
   padding: 9px 13px;
-  border-radius: 9px;
+  border-radius: 8px;
   font-size: 13.5px;
   font-weight: 500;
   color: var(--ink);
   border: 1px solid var(--line-strong);
-  background: transparent;
-  transition: border-color 0.22s var(--ease), color 0.22s var(--ease), background 0.22s var(--ease);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
 
 .nav-portal-link:hover {
@@ -478,15 +488,15 @@ h2 em {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 9px;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--ink);
 }
 
-/* Mobile Menu Drawer */
+/* Mobile Drawer */
 .mobile-drawer {
   display: none;
   pointer-events: auto;
@@ -494,7 +504,7 @@ h2 em {
   margin: 10px auto 0;
   background: #ffffff;
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-radius: 12px;
   box-shadow: var(--shadow-lg);
   padding: 16px;
 }
@@ -522,7 +532,7 @@ h2 em {
 
 .mobile-drawer__links a:hover,
 .mobile-drawer__links a.active {
-  background: var(--canvas);
+  background: var(--surface-grey);
   color: var(--gold-ink);
 }
 
@@ -549,24 +559,24 @@ h2 em {
 }
 
 /* ==========================================================================
-   Hero — Framed Lawora Obsidian Editorial Stage
+   1. HERO — Framed Lawora Editorial Stage
    ========================================================================== */
 
 .hero-frame {
-  padding: clamp(10px, 1.25vw, 18px);
-  background: var(--canvas);
+  padding: clamp(10px, 1.2vw, 16px);
+  background: var(--surface-white);
 }
 
 .hero-banner {
   position: relative;
-  min-height: clamp(640px, calc(100svh - 36px), 880px);
+  min-height: clamp(640px, calc(100svh - 32px), 860px);
   border-radius: var(--radius-xl);
   overflow: hidden;
   background: var(--obsidian);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  box-shadow: 0 24px 70px rgba(10, 12, 16, 0.22);
+  box-shadow: 0 22px 64px rgba(11, 26, 42, 0.2);
 }
 
 .hero-banner__media {
@@ -579,15 +589,7 @@ h2 em {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 35%;
-  filter: saturate(0.45) contrast(1.08) brightness(0.72);
-  transform: scale(1.03);
-  transition: transform 1.2s var(--ease);
-}
-
-.hero-banner__media img.is-custom-asset {
-  filter: none;
-  transform: scale(1);
+  object-position: center 42%;
 }
 
 .hero-banner__shade {
@@ -595,20 +597,9 @@ h2 em {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(60% 70% at 72% 38%, rgba(214, 160, 70, 0.11) 0%, transparent 62%),
-    linear-gradient(180deg, rgba(12, 14, 18, 0.44) 0%, rgba(12, 14, 18, 0.22) 38%, rgba(11, 13, 16, 0.88) 100%),
-    linear-gradient(90deg, rgba(11, 13, 16, 0.82) 0%, rgba(11, 13, 16, 0.42) 52%, rgba(11, 13, 16, 0.2) 100%);
-}
-
-/* Subtle architectural grain */
-.hero-banner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    radial-gradient(56% 66% at 72% 40%, rgba(214, 160, 70, 0.08) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(11, 14, 18, 0.42) 0%, rgba(11, 14, 18, 0.16) 40%, rgba(10, 13, 17, 0.86) 100%),
+    linear-gradient(90deg, rgba(10, 13, 17, 0.8) 0%, rgba(10, 13, 17, 0.36) 52%, rgba(10, 13, 17, 0.14) 100%);
 }
 
 .hero-banner__inner {
@@ -616,7 +607,7 @@ h2 em {
   z-index: 3;
   width: min(100% - clamp(32px, 5vw, 96px), 1200px);
   margin-inline: auto;
-  padding: clamp(132px, 16vh, 175px) 0 clamp(38px, 5vh, 62px);
+  padding: clamp(132px, 16vh, 170px) 0 clamp(38px, 5vh, 58px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: flex-end;
@@ -633,10 +624,10 @@ h2 em {
   gap: 10px;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--gold-bright);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .hero-kicker::before {
@@ -647,21 +638,20 @@ h2 em {
 }
 
 .hero-lead {
-  margin: 0 0 22px;
-  max-width: 540px;
-  font-size: clamp(15px, 1.35vw, 17.5px);
-  line-height: 1.56;
-  font-weight: 400;
+  margin: 0 0 20px;
+  max-width: 530px;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.54;
   color: rgba(255, 255, 255, 0.86);
 }
 
 .hero-title {
-  margin: 0 0 32px;
+  margin: 0 0 30px;
   font-family: var(--font-sans);
-  font-size: clamp(2.15rem, 5.2vw, 4.65rem);
+  font-size: clamp(2.25rem, 5.4vw, 4.9rem);
   font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.036em;
+  line-height: 1.02;
+  letter-spacing: -0.032em;
   color: #ffffff;
 }
 
@@ -670,28 +660,27 @@ h2 em {
   font-style: italic;
   font-weight: 500;
   color: #ffffff;
-  letter-spacing: -0.01em;
 }
 
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
-/* Signature Lawora Right Prestige Badge Card */
+/* Lawora Signature Right Navy Badge */
 .hero-badge {
-  width: 242px;
-  padding: 26px 22px 22px;
-  background: rgba(13, 22, 34, 0.92);
+  width: 236px;
+  padding: 24px 20px 20px;
+  background: rgba(11, 26, 42, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(227, 184, 87, 0.24);
-  border-radius: 14px;
+  border-radius: 12px;
   text-align: center;
   color: var(--ink-on-dark);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
 }
 
 .hero-badge__crest {
@@ -715,7 +704,7 @@ h2 em {
 }
 
 .hero-badge__crest img {
-  height: 44px;
+  height: 42px;
   width: auto;
   object-fit: contain;
 }
@@ -723,17 +712,16 @@ h2 em {
 .hero-badge__sub {
   display: block;
   font-size: 12px;
-  color: rgba(246, 244, 239, 0.72);
+  color: rgba(245, 247, 250, 0.72);
   margin-bottom: 4px;
 }
 
 .hero-badge__title {
   display: block;
-  font-family: var(--font-sans);
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
-  background: var(--gold-gradient);
+  background: linear-gradient(135deg, #d6a046 0%, #efca65 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -743,7 +731,7 @@ h2 em {
 .hero-badge__detail {
   display: block;
   font-size: 12.5px;
-  color: rgba(246, 244, 239, 0.8);
+  color: rgba(245, 247, 250, 0.8);
   margin-bottom: 16px;
 }
 
@@ -753,10 +741,10 @@ h2 em {
   justify-content: center;
   gap: 8px;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
   font-size: 11px;
-  letter-spacing: 0.04em;
-  color: rgba(246, 244, 239, 0.72);
+  letter-spacing: 0.03em;
+  color: rgba(245, 247, 250, 0.72);
 }
 
 .hero-badge__dot {
@@ -768,121 +756,103 @@ h2 em {
 }
 
 /* ==========================================================================
-   Sections Common
+   Sections Shared Rhythm (Lawora White ↔ Light Architectural Grey)
    ========================================================================== */
 
 .section {
-  padding-block: clamp(64px, 7.5vw, 108px);
+  padding-block: clamp(68px, 7.5vw, 112px);
 }
 
-.section--tight-top {
-  padding-top: 0;
+.section--white {
+  background: var(--surface-white);
 }
 
-.section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px 32px;
-  margin-bottom: clamp(30px, 3.8vw, 48px);
+.section--grey {
+  background: var(--surface-grey);
 }
 
-.section-head__text {
-  max-width: 680px;
-}
-
-.section-head h2 {
-  margin: 0 0 12px;
-  font-family: var(--font-sans);
-  font-size: clamp(1.95rem, 3.4vw, 3rem);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.032em;
-  color: var(--ink);
-}
-
-.section-head p {
-  margin: 0;
-  font-size: 16px;
-  color: var(--ink-secondary);
-  max-width: 58ch;
+.section--bordered {
+  border-top: 1px solid var(--line);
 }
 
 /* ==========================================================================
-   Section 2 — Interactive Quiz
+   2. QUIZ — Lawora Split Editorial + Navy Overlay Photo + Crisp Quiz Stage
    ========================================================================== */
 
-.quiz {
+.quiz-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: clamp(20px, 2.6vw, 32px);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4vw, 56px);
   align-items: stretch;
 }
 
-.quiz-visual {
+.quiz-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.quiz-intro__head p {
+  margin-top: 14px;
+  max-width: 44ch;
+}
+
+.quiz-photo-wrap {
   position: relative;
-  min-height: 410px;
+  flex: 1;
+  min-height: 300px;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--obsidian);
-  box-shadow: var(--shadow-md);
 }
 
-.quiz-visual img {
+.quiz-photo-wrap img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.55) contrast(1.06) brightness(0.84);
 }
 
-.quiz-visual img.is-custom-asset {
-  filter: none;
-}
-
-.quiz-visual::after {
-  content: "";
+/* Lawora signature bottom-right navy callout card tucked over photo */
+.quiz-photo-callout {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(14, 17, 22, 0.08) 0%, rgba(14, 17, 22, 0.25) 55%, rgba(14, 17, 22, 0.88) 100%);
-}
-
-.quiz-visual__caption {
-  position: absolute;
-  left: 24px;
-  right: 24px;
-  bottom: 24px;
-  z-index: 2;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  max-width: 310px;
+  margin-left: auto;
   padding: 18px 20px;
   border-radius: 12px;
-  background: rgba(17, 19, 22, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(239, 202, 101, 0.24);
-  color: var(--ink-on-dark);
-  font-size: 14.5px;
-  line-height: 1.5;
+  background: rgba(11, 26, 42, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(227, 184, 87, 0.26);
+  color: #ffffff;
 }
 
-.quiz-visual__caption::before {
-  content: "Анонимно · 2 минуты";
+.quiz-photo-callout__kicker {
   display: block;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold-bright);
   margin-bottom: 6px;
 }
 
+.quiz-photo-callout p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: rgba(245, 247, 250, 0.88);
+}
+
 .quiz-card {
-  background: var(--surface);
+  background: var(--surface-grey);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: clamp(24px, 3.2vw, 42px);
-  box-shadow: var(--shadow-md);
+  padding: clamp(24px, 3.2vw, 40px);
   display: flex;
   flex-direction: column;
 }
@@ -901,11 +871,11 @@ h2 em {
 }
 
 #quiz-step-label {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--gold-ink);
+  color: var(--navy);
 }
 
 .quiz-back-btn {
@@ -918,13 +888,12 @@ h2 em {
   border-radius: 6px;
   font-size: 13px;
   font-weight: 500;
-  color: var(--ink-muted);
-  transition: color 0.2s ease, background 0.2s ease;
+  color: var(--ink-secondary);
 }
 
 .quiz-back-btn:hover {
   color: var(--ink);
-  background: var(--canvas);
+  background: #ffffff;
 }
 
 .quiz-back-btn[hidden] {
@@ -934,7 +903,7 @@ h2 em {
 .quiz-bar {
   height: 4px;
   border-radius: 999px;
-  background: var(--surface-muted);
+  background: rgba(11, 26, 42, 0.1);
   overflow: hidden;
 }
 
@@ -957,7 +926,7 @@ h2 em {
   display: none;
   flex-direction: column;
   flex: 1;
-  animation: panelFade 0.34s var(--ease);
+  animation: panelFade 0.3s var(--ease);
 }
 
 .quiz-panel.is-active {
@@ -976,12 +945,11 @@ h2 em {
 }
 
 .quiz-question h3 {
-  margin: 0 0 10px;
-  font-family: var(--font-sans);
-  font-size: clamp(1.35rem, 2.1vw, 1.72rem);
+  margin: 0 0 8px;
+  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
   font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.22;
+  letter-spacing: -0.024em;
+  line-height: 1.2;
   color: var(--ink);
 }
 
@@ -993,7 +961,47 @@ h2 em {
 
 .quiz-answers {
   display: grid;
-  gap: 12px;
+  gap: 10px;
+}
+
+.quiz-answer-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  padding: 17px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color 0.22s var(--ease), transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.quiz-answer-btn:hover {
+  border-color: var(--gold-primary);
+  transform: translateX(4px);
+  box-shadow: 0 8px 20px rgba(11, 26, 42, 0.06);
+}
+
+.quiz-answer-btn__arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: background 0.22s var(--ease);
+}
+
+.quiz-answer-btn:hover .quiz-answer-btn__arrow {
+  background: var(--gold-gradient);
 }
 
 .quiz-footnote {
@@ -1010,54 +1018,10 @@ h2 em {
 }
 
 .quiz-footnote strong {
-  color: var(--ink-secondary);
-  font-weight: 500;
-}
-
-.quiz-answer-btn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-  text-align: left;
-  padding: 18px 20px;
-  border-radius: 12px;
-  border: 1px solid var(--line-strong);
-  background: var(--canvas);
-  font-size: 15.5px;
-  font-weight: 500;
   color: var(--ink);
-  transition: border-color 0.22s var(--ease), background 0.22s var(--ease), transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+  font-weight: 500;
 }
 
-.quiz-answer-btn:hover {
-  border-color: var(--gold-primary);
-  background: #ffffff;
-  transform: translateX(4px);
-  box-shadow: 0 8px 22px rgba(200, 138, 53, 0.12);
-}
-
-.quiz-answer-btn__arrow {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  background: #ffffff;
-  border: 1px solid var(--line);
-  color: var(--ink-muted);
-  flex-shrink: 0;
-  transition: background 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
-}
-
-.quiz-answer-btn:hover .quiz-answer-btn__arrow {
-  background: var(--gold-gradient);
-  border-color: transparent;
-  color: #ffffff;
-}
-
-/* Contacts step */
 .quiz-contact-fields {
   display: grid;
   gap: 14px;
@@ -1074,19 +1038,18 @@ h2 em {
 
 .quiz-field input {
   width: 100%;
-  padding: 13px 15px;
-  border-radius: 10px;
+  padding: 13px 14px;
+  border-radius: 9px;
   border: 1px solid var(--line-strong);
-  background: var(--canvas);
+  background: #ffffff;
   font-size: 15px;
   color: var(--ink);
-  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .quiz-field input:focus {
   outline: none;
   border-color: var(--gold-primary);
-  background: #ffffff;
   box-shadow: 0 0 0 3px rgba(214, 160, 70, 0.16);
 }
 
@@ -1096,376 +1059,430 @@ h2 em {
   width: fit-content;
   padding: 6px 12px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .quiz-result__badge.ok {
-  background: rgba(214, 160, 70, 0.16);
-  color: var(--gold-ink);
-  border: 1px solid var(--gold-border);
+  background: var(--navy);
+  color: var(--gold-bright);
 }
 
 .quiz-result__badge.warn {
-  background: rgba(20, 23, 26, 0.07);
-  color: var(--ink);
+  background: #ffffff;
+  color: var(--navy);
   border: 1px solid var(--line-strong);
 }
 
 #quiz-result-title {
-  margin: 0 0 12px;
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  margin: 0 0 10px;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
 
 #quiz-result-text {
-  margin: 0 0 28px;
+  margin: 0 0 26px;
   color: var(--ink-secondary);
-  font-size: 15.5px;
-}
-
-/* ==========================================================================
-   Section 3 — Services (2 Editorial Photo Banners)
-   ========================================================================== */
-
-.service-banners {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(18px, 2.4vw, 28px);
-}
-
-.service-banner {
-  position: relative;
-  min-height: 440px;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--obsidian);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: clamp(26px, 3vw, 38px);
-  box-shadow: var(--shadow-md);
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
-}
-
-.service-banner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  pointer-events: none;
-  transition: border-color 0.35s var(--ease);
-}
-
-.service-banner:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-}
-
-.service-banner:hover::after {
-  border-color: rgba(239, 202, 101, 0.55);
-}
-
-.service-banner img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.45) contrast(1.06) brightness(0.75);
-  transition: transform 0.75s var(--ease);
-}
-
-.service-banner img.is-custom-asset {
-  filter: none;
-}
-
-.service-banner:hover img {
-  transform: scale(1.05);
-}
-
-.service-banner__shade {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(180deg, rgba(13, 16, 20, 0.18) 0%, rgba(13, 16, 20, 0.46) 44%, rgba(11, 13, 17, 0.94) 100%);
-}
-
-.service-banner__top {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: auto;
-}
-
-.service-banner__tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: rgba(17, 19, 22, 0.66);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(239, 202, 101, 0.42);
-  color: var(--gold-bright);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.service-banner__num {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 20px;
-  color: rgba(255, 255, 255, 0.72);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
-}
-
-.service-banner__body {
-  position: relative;
-  z-index: 3;
-  padding-top: 90px;
-}
-
-.service-banner__body h3 {
-  margin: 0 0 12px;
-  font-family: var(--font-sans);
-  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  color: #ffffff;
-}
-
-.service-banner__body p {
-  margin: 0 0 24px;
   font-size: 15px;
-  line-height: 1.55;
-  color: var(--ink-on-dark-muted);
-  max-width: 46ch;
-}
-
-.service-banner__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14.5px;
-  font-weight: 500;
-  color: var(--gold-bright);
-  transition: gap 0.25s var(--ease), color 0.25s var(--ease);
-}
-
-.service-banner:hover .service-banner__cta {
-  gap: 14px;
-  color: #ffffff;
 }
 
 /* ==========================================================================
-   Section 4 — Steps (Dark Obsidian Editorial Band)
+   3. SERVICES — EXACT Lawora 03 Expandable Architectural Rows
    ========================================================================== */
 
-.steps-band {
-  margin-inline: clamp(10px, 1.25vw, 18px);
-  border-radius: var(--radius-xl);
-  background: var(--obsidian);
-  color: var(--ink-on-dark);
-  padding-block: clamp(64px, 7.5vw, 104px);
-  position: relative;
-  overflow: hidden;
-}
-
-.steps-band::before {
-  content: "";
-  position: absolute;
-  top: -180px;
-  right: -120px;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(214, 160, 70, 0.12) 0%, transparent 68%);
-  pointer-events: none;
-}
-
-.steps-band .section-head h2 {
-  color: #ffffff;
-}
-
-.steps-band .section-head p {
-  color: var(--ink-on-dark-muted);
-}
-
-.steps {
+.split-header {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  position: relative;
-  z-index: 1;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 24px 48px;
+  align-items: end;
+  margin-bottom: clamp(36px, 4.5vw, 56px);
 }
 
-.step {
-  background: var(--obsidian-2);
-  border: 1px solid var(--line-dark);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+.split-header__right {
   display: flex;
   flex-direction: column;
-  transition: transform 0.32s var(--ease), border-color 0.32s var(--ease);
-}
-
-.step:hover {
-  transform: translateY(-4px);
-  border-color: rgba(239, 202, 101, 0.4);
-}
-
-.step-media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: var(--obsidian-3);
-}
-
-.step-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.45) contrast(1.06) brightness(0.76);
-  transition: transform 0.6s var(--ease);
-}
-
-.step-media img.is-custom-asset {
-  filter: none;
-}
-
-.step:hover .step-media img {
-  transform: scale(1.06);
-}
-
-.step-num {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 36px;
-  height: 30px;
-  padding: 0 9px;
-  border-radius: 7px;
-  background: rgba(13, 22, 34, 0.86);
-  border: 1px solid rgba(239, 202, 101, 0.42);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 15px;
-  color: var(--gold-bright);
-}
-
-.step-body {
-  padding: 22px 22px 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  flex: 1;
-}
-
-.step-body h3 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  color: #ffffff;
-}
-
-.step-body p {
-  margin: 0;
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: var(--ink-on-dark-muted);
-}
-
-/* ==========================================================================
-   Section 5 — About & Quote Band
-   ========================================================================== */
-
-.band {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  gap: clamp(24px, 4vw, 56px);
-  align-items: stretch;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
-  padding: clamp(28px, 4.2vw, 56px);
-  box-shadow: var(--shadow-md);
-}
-
-.band__copy h2 {
-  margin: 0 0 14px;
-  font-size: clamp(1.85rem, 3vw, 2.65rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-
-.band__copy p {
-  margin: 0 0 24px;
-  font-size: 16px;
-  color: var(--ink-secondary);
-  max-width: 50ch;
-}
-
-.band__list {
-  list-style: none;
-  margin: 0 0 30px;
-  padding: 0;
-  display: grid;
-  gap: 12px;
-}
-
-.band__list li {
-  display: flex;
   align-items: flex-start;
-  gap: 12px;
-  font-size: 15.5px;
+  gap: 14px;
+}
+
+.service-rows {
+  border-top: 1px solid var(--line-strong);
+}
+
+.service-row {
+  border-bottom: 1px solid var(--line-strong);
+  padding-block: clamp(28px, 3.6vw, 42px);
+  display: grid;
+  grid-template-columns: minmax(150px, 0.24fr) minmax(0, 0.48fr) minmax(240px, 0.28fr);
+  gap: 24px 36px;
+  align-items: start;
+}
+
+.service-row__index {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  padding-top: 6px;
+}
+
+.service-row__main h3 {
+  margin: 0 0 16px;
+  font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+  font-weight: 500;
+  letter-spacing: -0.026em;
+  line-height: 1.12;
   color: var(--ink);
 }
 
-.band__list li::before {
+.service-row__desc {
+  margin: 0 0 18px;
+  font-size: 15px;
+  color: var(--ink-secondary);
+  max-width: 52ch;
+}
+
+.service-row__bullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.service-row__bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.service-row__bullets li::before {
   content: "";
-  width: 7px;
-  height: 7px;
-  margin-top: 9px;
-  border-radius: 1px;
-  transform: rotate(45deg);
-  background: var(--gold-primary);
+  width: 6px;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: var(--navy);
   flex-shrink: 0;
 }
 
-.band__actions {
+.service-row__aside {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.service-row__top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
 }
 
-/* Prestige Navy/Obsidian Quote Card */
+.service-row__toggle {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: #ffffff;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.service-row__toggle:hover {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.service-row__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.service-pill {
+  padding: 6px 11px;
+  border-radius: 6px;
+  background: var(--surface-grey);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+/* Expandable photo strip spanning columns 2 + 3 just like Lawora */
+.service-row__media {
+  grid-column: 2 / 4;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s var(--ease), margin-top 0.4s var(--ease);
+}
+
+.service-row.is-open .service-row__media {
+  grid-template-rows: 1fr;
+  margin-top: 8px;
+}
+
+.service-row__media-inner {
+  overflow: hidden;
+}
+
+.service-row__figure {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 6.8;
+  background: var(--obsidian);
+}
+
+.service-row__figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+
+.service-row__figure:hover img {
+  transform: scale(1.03);
+}
+
+/* Swap CTA button style based on expanded state like Lawora (Gold when open, Navy when closed) */
+.service-row:not(.is-open) .service-row__cta {
+  background: var(--navy);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.service-row:not(.is-open) .service-row__cta .btn__icon {
+  color: var(--navy);
+}
+
+/* ==========================================================================
+   4. STEPS — EXACT Lawora 06 Sticky Left Column + Right Editorial Photo Cards
+   ========================================================================== */
+
+.process-split {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.38fr) minmax(0, 0.62fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.process-sticky {
+  position: sticky;
+  top: 108px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.process-sticky__rail {
+  margin-top: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+  width: 100%;
+  display: grid;
+  gap: 10px;
+}
+
+.process-rail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.process-rail-item strong {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--gold-ink);
+  min-width: 24px;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 34px);
+}
+
+.process-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.process-card__media {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--obsidian);
+  box-shadow: var(--shadow-sm);
+}
+
+.process-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease);
+}
+
+.process-card:hover .process-card__media img {
+  transform: scale(1.04);
+}
+
+.process-card__num {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--gold-ink);
+}
+
+.process-card h3 {
+  margin: -6px 0 0;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.24;
+  color: var(--ink);
+}
+
+.process-card p {
+  margin: -4px 0 0;
+  font-size: 14.5px;
+  line-height: 1.54;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   5. ABOUT & QUOTE — Lawora 02 Asymmetric Statement + 04 Why Choose Us Cards
+   ========================================================================== */
+
+.about-top {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.34fr) minmax(0, 0.66fr);
+  gap: 28px clamp(32px, 5vw, 72px);
+  align-items: start;
+  margin-bottom: clamp(36px, 4.5vw, 56px);
+}
+
+.about-top__left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.about-top__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.about-top__headline {
+  margin: 0;
+  font-size: clamp(2.15rem, 4.1vw, 3.65rem);
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -0.032em;
+  color: var(--ink);
+}
+
+.about-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(20px, 2.6vw, 28px);
+  align-items: stretch;
+}
+
+/* Lawora 04 Why Choose Us feature cards with Navy icon squares */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.why-card {
+  background: var(--surface-grey);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), background 0.28s var(--ease);
+}
+
+.why-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-primary);
+  background: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+.why-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: var(--gold-bright);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.why-card__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.why-card h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+}
+
+.why-card__link {
+  margin-top: auto;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--gold-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Lawora Deep Navy Quote Panel */
 .quote-card {
   position: relative;
   margin: 0;
-  padding: clamp(28px, 3.6vw, 44px);
+  padding: clamp(28px, 3.4vw, 40px);
   border-radius: var(--radius-lg);
-  background: var(--navy-badge);
-  color: var(--ink-on-dark);
-  border: 1px solid rgba(227, 184, 87, 0.25);
+  background: var(--navy);
+  color: #ffffff;
+  border: 1px solid rgba(227, 184, 87, 0.24);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1484,19 +1501,19 @@ h2 em {
   position: relative;
   z-index: 1;
   font-family: var(--font-serif);
-  font-size: 56px;
-  line-height: 0.7;
+  font-size: 52px;
+  line-height: 0.72;
   color: var(--gold-mid);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .quote-card p {
   position: relative;
   z-index: 1;
-  margin: 0 0 32px;
+  margin: 0 0 28px;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.3rem, 2.05vw, 1.65rem);
+  font-size: clamp(1.25rem, 1.9vw, 1.55rem);
   font-weight: 500;
   line-height: 1.38;
   color: #ffffff;
@@ -1509,13 +1526,13 @@ h2 em {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 20px;
+  padding-top: 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .quote-card cite {
   font-style: normal;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1523,159 +1540,215 @@ h2 em {
 }
 
 .quote-card__logo {
-  height: 30px;
+  height: 28px;
   width: auto;
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
 /* ==========================================================================
-   Section 6 — News & Cases
+   6. NEWS & CASES — EXACT Lawora 05 Tabbed Showcase + Circular Gold Action
    ========================================================================== */
 
-.news-grid {
+.showcase-head {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  gap: clamp(18px, 2.4vw, 28px);
-  align-items: stretch;
+  grid-template-columns: minmax(180px, 0.34fr) minmax(0, 0.66fr);
+  gap: 20px 40px;
+  align-items: start;
+  margin-bottom: clamp(28px, 3.6vw, 42px);
 }
 
-.news-card {
+.showcase-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.showcase-tab {
   position: relative;
+  text-align: left;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-top: 2px solid transparent;
+  background: var(--surface-white);
   display: flex;
   flex-direction: column;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  padding: clamp(24px, 3vw, 34px);
-  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  gap: 10px;
+  transition: border-color 0.24s var(--ease), box-shadow 0.24s var(--ease), transform 0.24s var(--ease);
 }
 
-.news-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--gold-primary);
+.showcase-tab:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+}
+
+.showcase-tab.is-active {
+  border-top-color: var(--gold-primary);
   box-shadow: var(--shadow-md);
 }
 
-.news-date {
-  display: inline-block;
+.showcase-tab__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold-ink);
-  margin-bottom: 14px;
+  color: var(--ink-muted);
 }
 
-.news-card h3 {
-  margin: 0 0 12px;
-  font-size: clamp(1.2rem, 1.65vw, 1.45rem);
+.showcase-tab.is-active .showcase-tab__meta {
+  color: var(--gold-ink);
+}
+
+.showcase-tab__title {
+  font-size: 15.5px;
   font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.24;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
   color: var(--ink);
 }
 
-.news-card p {
-  margin: 0;
-  font-size: 15px;
-  color: var(--ink-secondary);
-}
-
-.news-card__more {
-  margin-top: 20px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--gold-ink);
-}
-
-/* Featured Dark Editorial News Card */
-.news-card.featured {
-  min-height: 380px;
-  background: var(--obsidian);
-  border-color: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+.showcase-stage {
+  position: relative;
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  justify-content: flex-end;
+  min-height: 410px;
+  background: var(--obsidian);
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(26px, 3.8vw, 46px);
+  box-shadow: var(--shadow-lg);
 }
 
-.news-card.featured .news-card__bg {
+.showcase-stage__img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.35) contrast(1.08) brightness(0.5);
-  transition: transform 0.7s var(--ease);
+  transition: transform 0.7s var(--ease), opacity 0.3s ease;
 }
 
-.news-card.featured .news-card__bg.is-custom-asset {
-  filter: brightness(0.65);
+.showcase-stage:hover .showcase-stage__img {
+  transform: scale(1.03);
 }
 
-.news-card.featured:hover .news-card__bg {
-  transform: scale(1.05);
-}
-
-.news-card.featured::after {
-  content: "";
+.showcase-stage__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(13, 16, 20, 0.22) 0%, rgba(13, 16, 20, 0.92) 85%);
   z-index: 1;
+  background: linear-gradient(180deg, rgba(11, 20, 30, 0.16) 0%, rgba(11, 20, 30, 0.45) 45%, rgba(11, 20, 30, 0.92) 100%);
 }
 
-.news-card.featured > *:not(.news-card__bg) {
+.showcase-stage__content {
   position: relative;
   z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-.news-card.featured .news-date {
+.showcase-stage__text {
+  max-width: 620px;
+}
+
+.showcase-stage__date {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--gold-bright);
-  margin-bottom: auto;
-  padding-bottom: 48px;
+  margin-bottom: 10px;
 }
 
-.news-card.featured h3 {
+.showcase-stage__text h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
   color: #ffffff;
-  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
 }
 
-.news-card.featured p {
+.showcase-stage__text p {
+  margin: 0;
+  font-size: 15.5px;
   color: var(--ink-on-dark-muted);
-  margin-bottom: 26px;
-  max-width: 44ch;
 }
 
-.news-stack {
+/* Lawora Signature Circular Gold Action Button */
+.showcase-orb {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--gold-gradient);
+  color: #ffffff;
   display: grid;
-  gap: clamp(18px, 2.4vw, 24px);
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 14px 32px rgba(181, 122, 36, 0.42);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.showcase-stage:hover .showcase-orb {
+  transform: scale(1.08) rotate(8deg);
+  box-shadow: 0 18px 40px rgba(181, 122, 36, 0.52);
+}
+
+.showcase-orb svg {
+  width: 22px;
+  height: 22px;
+}
+
+.showcase-foot {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
 }
 
 /* ==========================================================================
-   Footer — Deep Obsidian
+   7. FOOTER — Lawora Deep Midnight Navy Architecture
    ========================================================================== */
 
 .site-footer {
-  margin-top: clamp(20px, 3vw, 40px);
-  background: var(--obsidian);
+  background: var(--navy);
   color: var(--ink-on-dark);
-  border-top: 1px solid rgba(227, 184, 87, 0.24);
-  padding: clamp(54px, 6vw, 84px) 0 34px;
+  padding: clamp(58px, 6.5vw, 88px) 0 34px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.38fr) minmax(0, 0.62fr);
+  gap: 24px 48px;
+  align-items: start;
+  padding-bottom: clamp(36px, 4.5vw, 52px);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.footer-statement {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(28px, 4vw, 60px);
-  padding-bottom: 44px;
+  padding: clamp(34px, 4vw, 48px) 0;
   border-bottom: 1px solid var(--line-dark);
 }
 
-.footer-brand-desc {
-  margin: 16px 0 0;
+.footer-cta-box p {
+  margin: 0 0 18px;
   max-width: 34ch;
   font-size: 14.5px;
   color: var(--ink-on-dark-muted);
@@ -1700,7 +1773,7 @@ h2 em {
 
 .footer-col a {
   font-size: 15px;
-  color: rgba(246, 244, 239, 0.8);
+  color: rgba(245, 247, 250, 0.8);
   transition: color 0.2s ease;
 }
 
@@ -1716,11 +1789,11 @@ h2 em {
   gap: 12px;
   padding-top: 26px;
   font-size: 13.5px;
-  color: rgba(246, 244, 239, 0.52);
+  color: rgba(245, 247, 250, 0.5);
 }
 
 /* ==========================================================================
-   Online Chat Widget
+   Online Chat Widget & Concept Toast
    ========================================================================== */
 
 .chat-widget {
@@ -1738,18 +1811,18 @@ h2 em {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  border: 1px solid rgba(239, 202, 101, 0.5);
-  background: var(--obsidian);
+  border: 1px solid rgba(239, 202, 101, 0.48);
+  background: var(--navy);
   color: var(--gold-bright);
   display: grid;
   place-items: center;
-  box-shadow: 0 14px 32px rgba(10, 12, 16, 0.32);
-  transition: transform 0.26s var(--ease), background 0.26s var(--ease), color 0.26s var(--ease);
+  box-shadow: 0 14px 32px rgba(11, 26, 42, 0.34);
+  transition: transform 0.26s var(--ease), background 0.26s var(--ease);
 }
 
 .chat-toggle:hover {
   transform: translateY(-2px);
-  background: var(--navy-badge);
+  background: var(--navy-2);
 }
 
 .chat-toggle svg {
@@ -1762,7 +1835,7 @@ h2 em {
   background: #ffffff;
   border: 1px solid var(--line-strong);
   border-radius: 16px;
-  box-shadow: 0 24px 60px rgba(10, 12, 16, 0.26);
+  box-shadow: 0 24px 60px rgba(11, 26, 42, 0.26);
   overflow: hidden;
   display: none;
   flex-direction: column;
@@ -1774,7 +1847,7 @@ h2 em {
 }
 
 .chat-head {
-  background: var(--obsidian);
+  background: var(--navy);
   color: #ffffff;
   padding: 15px 18px;
   display: flex;
@@ -1801,7 +1874,7 @@ h2 em {
 .chat-close {
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.72);
   width: 28px;
   height: 28px;
   border-radius: 6px;
@@ -1822,7 +1895,7 @@ h2 em {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  background: var(--canvas);
+  background: var(--surface-grey);
 }
 
 .bubble {
@@ -1843,7 +1916,7 @@ h2 em {
 
 .bubble.user {
   align-self: flex-end;
-  background: var(--obsidian);
+  background: var(--navy);
   color: #ffffff;
   border-bottom-right-radius: 4px;
 }
@@ -1860,9 +1933,9 @@ h2 em {
   flex: 1;
   min-width: 0;
   padding: 10px 12px;
-  border-radius: 9px;
+  border-radius: 8px;
   border: 1px solid var(--line-strong);
-  background: var(--canvas);
+  background: var(--surface-grey);
   font-size: 14px;
 }
 
@@ -1872,7 +1945,6 @@ h2 em {
   background: #ffffff;
 }
 
-/* Concept preview toast (when clicking links to inner pages not yet built) */
 .concept-toast {
   position: fixed;
   left: 50%;
@@ -1882,7 +1954,7 @@ h2 em {
   max-width: min(520px, calc(100vw - 32px));
   padding: 13px 18px;
   border-radius: 12px;
-  background: var(--obsidian);
+  background: var(--navy);
   color: var(--ink-on-dark);
   border: 1px solid rgba(239, 202, 101, 0.42);
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.32);
@@ -1904,13 +1976,13 @@ h2 em {
 }
 
 /* ==========================================================================
-   Scroll Reveal Motion
+   Scroll Reveal
    ========================================================================== */
 
 [data-reveal] {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.72s var(--ease), transform 0.72s var(--ease);
+  transform: translateY(20px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
 }
 
 [data-reveal].is-visible {
@@ -1943,19 +2015,36 @@ h2 em {
     display: inline-flex;
   }
 
-  .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .service-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 
-  .band {
+  .service-row__media {
+    grid-column: 1 / -1;
+  }
+
+  .process-split {
+    grid-template-columns: 1fr;
+  }
+
+  .process-sticky {
+    position: static;
+  }
+
+  .about-bottom {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 900px) {
-  .hero-banner__inner {
+  .hero-banner__inner,
+  .quiz-layout,
+  .split-header,
+  .about-top,
+  .showcase-head,
+  .footer-top {
     grid-template-columns: 1fr;
-    align-items: flex-start;
   }
 
   .hero-badge {
@@ -1977,14 +2066,9 @@ h2 em {
     justify-content: flex-start;
   }
 
-  .quiz,
-  .service-banners,
-  .news-grid {
+  .why-grid,
+  .showcase-tabs {
     grid-template-columns: 1fr;
-  }
-
-  .quiz-visual {
-    min-height: 290px;
   }
 
   .footer-grid {
@@ -1996,7 +2080,7 @@ h2 em {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .hero-frame {
     padding: 8px;
   }
@@ -2006,24 +2090,17 @@ h2 em {
     min-height: 600px;
   }
 
-  .steps-band {
-    margin-inline: 8px;
-    border-radius: 18px;
-  }
-
-  .steps {
-    grid-template-columns: 1fr;
-  }
-
-  .service-banner {
-    min-height: 360px;
-  }
-
-  .mobile-drawer__actions {
-    grid-template-columns: 1fr;
-  }
-
+  .process-grid,
+  .mobile-drawer__actions,
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .service-row__figure {
+    aspect-ratio: 16 / 10;
+  }
+
+  .showcase-stage {
+    min-height: 360px;
   }
 }

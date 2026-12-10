@@ -3,32 +3,7 @@
   const CONCEPT_PREVIEW = true;
 
   /* ------------------------------------------------------------------
-     1. Seamless image fallback: uses local generated assets/img/*.jpg
-        if present; otherwise falls back to preview stock photography.
-  ------------------------------------------------------------------ */
-  document.querySelectorAll("img[data-fallback]").forEach((img) => {
-    const useFallback = () => {
-      if (img.dataset.fallbackApplied) return;
-      img.dataset.fallbackApplied = "1";
-      img.src = img.dataset.fallback;
-    };
-
-    img.addEventListener("error", useFallback, { once: true });
-    img.addEventListener("load", () => {
-      if (!img.dataset.fallbackApplied) {
-        img.classList.add("is-custom-asset");
-      }
-    });
-
-    if (img.complete && img.naturalWidth === 0) {
-      useFallback();
-    } else if (img.complete && img.naturalWidth > 0 && !img.dataset.fallbackApplied) {
-      img.classList.add("is-custom-asset");
-    }
-  });
-
-  /* ------------------------------------------------------------------
-     2. Floating Header scroll elevation
+     1. Floating Header scroll state
   ------------------------------------------------------------------ */
   const header = document.querySelector("#site-header");
   if (header) {
@@ -40,7 +15,7 @@
   }
 
   /* ------------------------------------------------------------------
-     3. Dropdown & Mobile Drawer Navigation
+     2. Dropdown & Mobile Drawer Navigation
   ------------------------------------------------------------------ */
   document.querySelectorAll(".nav-item.has-dropdown").forEach((item) => {
     const btn = item.querySelector(".nav-dropdown-toggle");
@@ -67,19 +42,6 @@
     });
   });
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      document.querySelectorAll(".nav-item.has-dropdown.is-open").forEach((item) => {
-        item.classList.remove("is-open");
-        item.querySelector(".nav-dropdown-toggle")?.setAttribute("aria-expanded", "false");
-      });
-      mobileDrawer?.classList.remove("is-open");
-      navToggle?.setAttribute("aria-expanded", "false");
-      chatPanel?.classList.remove("open");
-      chatToggle?.setAttribute("aria-expanded", "false");
-    }
-  });
-
   const navToggle = document.querySelector(".nav-toggle");
   const mobileDrawer = document.querySelector("#mobile-drawer");
   if (navToggle && mobileDrawer) {
@@ -91,7 +53,51 @@
   }
 
   /* ------------------------------------------------------------------
-     4. Scroll Reveal Observer
+     3. Lawora Expandable Service Rows (+ / − toggle)
+  ------------------------------------------------------------------ */
+  document.querySelectorAll("[data-service-row]").forEach((row) => {
+    const toggleBtn = row.querySelector(".service-row__toggle");
+    if (!toggleBtn) return;
+    toggleBtn.addEventListener("click", () => {
+      const isOpen = row.classList.toggle("is-open");
+      toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      toggleBtn.textContent = isOpen ? "−" : "+";
+    });
+  });
+
+  /* ------------------------------------------------------------------
+     4. Lawora Tabbed News & Cases Showcase
+  ------------------------------------------------------------------ */
+  const showcaseRoot = document.querySelector("#news-showcase");
+  if (showcaseRoot) {
+    const tabs = [...showcaseRoot.querySelectorAll("[data-news-tab]")];
+    const stage = showcaseRoot.querySelector("#showcase-stage");
+    const imgEl = showcaseRoot.querySelector("#showcase-img");
+    const dateEl = showcaseRoot.querySelector("#showcase-date");
+    const titleEl = showcaseRoot.querySelector("#showcase-title");
+    const descEl = showcaseRoot.querySelector("#showcase-desc");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        if (imgEl && tab.dataset.img) {
+          imgEl.src = tab.dataset.img;
+          imgEl.alt = tab.dataset.title || "";
+        }
+        if (dateEl) dateEl.textContent = tab.dataset.date || "";
+        if (titleEl) titleEl.textContent = tab.dataset.title || "";
+        if (descEl) descEl.textContent = tab.dataset.desc || "";
+        if (stage && tab.dataset.href) stage.setAttribute("href", tab.dataset.href);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     5. Scroll Reveal Observer
   ------------------------------------------------------------------ */
   const revealNodes = document.querySelectorAll("[data-reveal]");
   if ("IntersectionObserver" in window && revealNodes.length) {
@@ -104,7 +110,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
     );
     revealNodes.forEach((el) => io.observe(el));
   } else {
@@ -112,7 +118,7 @@
   }
 
   /* ------------------------------------------------------------------
-     5. Interactive Bankruptcy Quiz (verbatim prototype logic + back nav)
+     6. Interactive Bankruptcy Quiz (verbatim prototype logic + back nav)
   ------------------------------------------------------------------ */
   const quizRoot = document.querySelector("#bankruptcy-quiz");
   if (quizRoot) {
@@ -276,7 +282,7 @@
   }
 
   /* ------------------------------------------------------------------
-     6. Online Chat Widget
+     7. Online Chat Widget
   ------------------------------------------------------------------ */
   const chatToggle = document.querySelector("#chat-toggle");
   const chatPanel = document.querySelector("#chat-panel");
@@ -296,6 +302,18 @@
   });
 
   chatClose?.addEventListener("click", () => setChatOpen(false));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".nav-item.has-dropdown.is-open").forEach((item) => {
+        item.classList.remove("is-open");
+        item.querySelector(".nav-dropdown-toggle")?.setAttribute("aria-expanded", "false");
+      });
+      mobileDrawer?.classList.remove("is-open");
+      navToggle?.setAttribute("aria-expanded", "false");
+      setChatOpen(false);
+    }
+  });
 
   chatForm?.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -319,7 +337,7 @@
   });
 
   /* ------------------------------------------------------------------
-     7. Graceful notice for unbuilt subpages during Homepage review
+     8. Graceful notice for unbuilt subpages during Homepage review
   ------------------------------------------------------------------ */
   if (CONCEPT_PREVIEW) {
     const toast = document.querySelector("#concept-toast");
@@ -339,7 +357,7 @@
       link.addEventListener("click", (e) => {
         e.preventDefault();
         const heading = link.querySelector("h3")?.textContent?.trim();
-        const label = heading || link.textContent.replace(/[→▾]/g, "").trim() || href;
+        const label = heading || link.textContent.replace(/[→▾↗]/g, "").trim() || href;
         showToast(label);
       });
     });
