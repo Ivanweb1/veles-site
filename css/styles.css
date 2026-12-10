@@ -507,7 +507,7 @@ h1 em {
 .hero__inner {
   position: relative;
   z-index: 2;
-  padding: clamp(136px, 16vh, 176px) 0 clamp(32px, 4.5vh, 48px);
+  padding-block: clamp(136px, 16vh, 176px) clamp(32px, 4.5vh, 48px);
   display: flex;
   flex-direction: column;
   gap: clamp(44px, 7vh, 76px);
