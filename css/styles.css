@@ -346,16 +346,16 @@ h1 em {
   flex-shrink: 0;
 }
 
-/* Crisp Midnight Navy Crest Tile makes the gold Veles monogram razor-sharp on white */
+/* Crisp Midnight Navy Crest Plaque matches horizontal 1.55:1 Veles monogram */
 .brand__crest {
-  width: 38px;
+  width: 50px;
   height: 38px;
   border-radius: 9px;
   background: var(--navy);
-  border: 1px solid rgba(232, 198, 115, 0.36);
+  border: 1px solid rgba(232, 198, 115, 0.38);
   display: grid;
   place-items: center;
-  padding: 4px;
+  padding: 3px 6px;
   flex-shrink: 0;
 }
 
@@ -633,10 +633,11 @@ h1 em {
 
 .hero__lead {
   margin: 0 0 20px;
-  max-width: 520px;
+  max-width: 600px;
+  text-wrap: balance;
   font-size: clamp(15px, 1.25vw, 17px);
-  line-height: 1.56;
-  color: rgba(245, 243, 238, 0.84);
+  line-height: 1.54;
+  color: rgba(245, 243, 238, 0.86);
 }
 
 .hero__title {
@@ -668,9 +669,8 @@ h1 em {
   display: grid;
   grid-template-columns: minmax(220px, 0.38fr) minmax(0, 0.62fr);
   gap: 24px 36px;
-  align-items: end;
-  padding-top: 26px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  align-items: center;
+  padding-top: 12px;
 }
 
 .hero__seal {
@@ -680,14 +680,14 @@ h1 em {
 }
 
 .hero__seal-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 11px;
-  border: 1px solid rgba(232, 198, 115, 0.38);
-  background: rgba(11, 26, 42, 0.85);
+  width: 56px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(232, 198, 115, 0.4);
+  background: rgba(11, 26, 42, 0.88);
   display: grid;
   place-items: center;
-  padding: 6px;
+  padding: 4px 7px;
   flex-shrink: 0;
 }
 
@@ -699,7 +699,7 @@ h1 em {
 
 .hero__seal strong {
   display: block;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 600;
   color: #ffffff;
   margin-bottom: 2px;
@@ -707,7 +707,7 @@ h1 em {
 
 .hero__seal span {
   display: block;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--ink-on-dark-muted);
 }
 
@@ -718,31 +718,32 @@ h1 em {
 }
 
 .hero__glass-card {
-  padding: 18px 22px;
-  border-radius: 13px;
-  background: rgba(11, 26, 42, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(232, 198, 115, 0.24);
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: rgba(15, 31, 50, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(232, 198, 115, 0.28);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(232, 198, 115, 0.28);
 }
 
 .hero__glass-card strong {
   display: block;
   font-family: var(--font-sans);
   font-variant-numeric: lining-nums;
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.024em;
   color: var(--gold-champagne);
-  line-height: 1.2;
-  margin-bottom: 5px;
+  line-height: 1.16;
+  margin-bottom: 6px;
 }
 
 .hero__glass-card span {
   display: block;
   font-size: 13px;
-  line-height: 1.42;
-  color: rgba(245, 243, 238, 0.8);
+  line-height: 1.44;
+  color: rgba(245, 243, 238, 0.84);
 }
 
 /* ==========================================================================
@@ -1935,6 +1936,16 @@ h1 em {
   flex-direction: column;
   align-items: flex-end;
   gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.chat-widget.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .chat-toggle {

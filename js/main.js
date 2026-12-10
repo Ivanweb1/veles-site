@@ -3,12 +3,15 @@
   const CONCEPT_PREVIEW = true;
 
   /* ------------------------------------------------------------------
-     1. Dark Header scroll elevation
+     1. Header scroll elevation + reveal chat widget after Hero scroll
   ------------------------------------------------------------------ */
   const header = document.querySelector("#site-header");
-  if (header) {
+  const chatWidget = document.querySelector(".chat-widget");
+  if (header || chatWidget) {
     const syncScroll = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 40);
+      header?.classList.toggle("is-scrolled", window.scrollY > 40);
+      const chatOpen = document.querySelector("#chat-panel")?.classList.contains("open");
+      chatWidget?.classList.toggle("is-visible", window.scrollY > 280 || Boolean(chatOpen));
     };
     window.addEventListener("scroll", syncScroll, { passive: true });
     syncScroll();
