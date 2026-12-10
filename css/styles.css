@@ -1183,9 +1183,14 @@ h1 em {
   text-wrap: balance;
 }
 
-.services-mob-all,
+.section-mob-cta,
 .service-tab__short {
   display: none;
+}
+
+.btn__icon--navy {
+  background: var(--navy);
+  color: var(--gold-champagne);
 }
 
 .service-tabs {
@@ -1699,6 +1704,16 @@ h1 em {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gold-champagne);
+}
+
+.quote-navy .btn-primary,
+.news-cover .btn-primary {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 245, 214, 0.32);
+}
+
+.quote-navy .btn-primary:hover,
+.news-cover .btn-primary:hover {
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 245, 214, 0.4);
 }
 
 /* ==========================================================================
@@ -2481,30 +2496,28 @@ h1 em {
     margin-bottom: 24px;
   }
 
-  .services-top__kicker-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-
-  .services-top__kicker-row .kicker {
-    margin-bottom: 0;
-  }
-
-  .services-mob-all {
-    display: inline-flex;
-    font-size: 12px;
-  }
-
   .service-tabs {
     border-bottom: 0;
     margin-bottom: 16px;
   }
 
-  .service-tabs__all {
+  .service-tabs__all,
+  .news-head__all {
     display: none;
+  }
+
+  .section-mob-cta {
+    display: block;
+    margin-top: 16px;
+  }
+
+  .section-mob-cta .btn {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0 10px 0 22px;
+    background: var(--white);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-sm);
   }
 
   .service-tabs__list {
@@ -2597,6 +2610,39 @@ h1 em {
     width: 100%;
     justify-content: space-between;
     padding: 0 10px 0 22px;
+  }
+
+  .quote-navy {
+    padding: 26px 22px 24px;
+  }
+
+  .quote-navy__top {
+    margin-bottom: 14px;
+  }
+
+  .quote-navy__mark {
+    font-size: 54px;
+    padding-top: 10px;
+  }
+
+  .quote-navy p {
+    margin-bottom: 24px;
+    font-size: 1.32rem;
+    line-height: 1.38;
+  }
+
+  .quote-navy__foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding-top: 18px;
+  }
+
+  .quote-navy__foot .btn {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0 10px 0 22px;
+    min-height: 46px;
   }
 }
 
