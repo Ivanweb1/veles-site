@@ -586,7 +586,7 @@ h1 em {
 
 .hero {
   position: relative;
-  min-height: clamp(640px, 94svh, 840px);
+  min-height: clamp(600px, calc(100svh - 104px), 780px);
   background: var(--obsidian);
   color: #ffffff;
   overflow: hidden;
@@ -605,7 +605,7 @@ h1 em {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 64% 38%;
+  object-position: 64% 40%;
 }
 
 .hero__shade {
@@ -615,16 +615,13 @@ h1 em {
   background:
     radial-gradient(56% 64% at 74% 40%, rgba(209, 153, 56, 0.08) 0%, transparent 62%),
     linear-gradient(90deg, rgba(12, 15, 20, 0.9) 0%, rgba(12, 15, 20, 0.56) 48%, rgba(12, 15, 20, 0.14) 100%),
-    linear-gradient(180deg, rgba(12, 15, 20, 0.42) 0%, rgba(12, 15, 20, 0.12) 44%, rgba(11, 18, 28, 0.94) 100%);
+    linear-gradient(180deg, rgba(12, 15, 20, 0.42) 0%, rgba(12, 15, 20, 0.12) 48%, rgba(11, 18, 28, 0.88) 100%);
 }
 
 .hero__inner {
   position: relative;
   z-index: 2;
-  padding-block: clamp(138px, 16vh, 178px) clamp(32px, 4.5vh, 46px);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(44px, 7vh, 72px);
+  padding-block: clamp(148px, 18vh, 196px) clamp(48px, 6.5vh, 72px);
 }
 
 .hero__copy {
@@ -664,55 +661,68 @@ h1 em {
   gap: 12px;
 }
 
-/* Ultra-clean editorial footer strip inside Hero (no heavy boxes, no duplicate logo) */
-.hero__footer-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 32px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.11);
+/* ==========================================================================
+   1.5. KEY PILLARS STRIP — Crisp Architectural White Bar Under Hero
+   ========================================================================== */
+
+.pillars-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
 }
 
-.hero__pillars {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 34px;
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.hero__pillars span {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
+.pillar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 26px 32px 26px 0;
+}
+
+.pillar + .pillar {
+  padding-left: 32px;
+  border-left: 1px solid var(--line);
+}
+
+.pillar:last-child {
+  padding-right: 0;
+}
+
+.pillar__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--linen);
+  border: 1px solid rgba(209, 153, 56, 0.34);
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.pillar__icon svg {
+  width: 21px;
+  height: 21px;
+  color: var(--gold-deep);
+}
+
+.pillar__copy strong {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.pillar__copy span {
+  display: block;
   font-size: 13.5px;
-  font-weight: 400;
-  color: rgba(245, 243, 238, 0.78);
-}
-
-.hero__pillars em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 15px;
-  color: var(--gold-champagne);
-}
-
-.hero__scroll {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(245, 243, 238, 0.72);
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.hero__scroll:hover {
-  color: var(--gold-champagne);
-  transform: translateY(2px);
+  line-height: 1.42;
+  color: var(--ink-secondary);
 }
 
 /* ==========================================================================
@@ -2159,18 +2169,25 @@ h1 em {
 }
 
 @media (max-width: 900px) {
+  .pillars-grid,
   .asymmetric-head,
   .quiz-grid,
   .service-showcase {
     grid-template-columns: 1fr;
   }
 
-  .service-stage__photo {
-    min-height: 280px;
+  .pillar {
+    padding: 20px 0;
   }
 
-  .hero__cards {
-    grid-template-columns: 1fr;
+  .pillar + .pillar {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .service-stage__photo {
+    min-height: 280px;
   }
 
   .footer-grid {
