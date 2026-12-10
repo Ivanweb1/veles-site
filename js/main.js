@@ -339,6 +339,11 @@
     setChatOpen(!chatPanel.classList.contains("open"));
   });
 
+  document.querySelector("#footer-open-chat")?.addEventListener("click", () => {
+    chatWidget?.classList.add("is-visible");
+    setChatOpen(true);
+  });
+
   chatClose?.addEventListener("click", () => setChatOpen(false));
 
   document.addEventListener("keydown", (e) => {
