@@ -3,12 +3,12 @@
   const CONCEPT_PREVIEW = true;
 
   /* ------------------------------------------------------------------
-     1. Sticky Header shadow on scroll
+     1. Dark Header scroll elevation
   ------------------------------------------------------------------ */
   const header = document.querySelector("#site-header");
   if (header) {
     const syncScroll = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 12);
+      header.classList.toggle("is-scrolled", window.scrollY > 40);
     };
     window.addEventListener("scroll", syncScroll, { passive: true });
     syncScroll();
@@ -53,7 +53,91 @@
   }
 
   /* ------------------------------------------------------------------
-     3. Scroll Reveal Observer
+     3. Cortiva Interactive Service Tabs + Clickable Peek Preview
+  ------------------------------------------------------------------ */
+  const srvRoot = document.querySelector("#service-tabs-root");
+  if (srvRoot) {
+    const services = [
+      {
+        badge: "01 · Физлица",
+        title: "Банкротство физических лиц",
+        desc: "Списание долгов через суд или внесудебную процедуру. Анкета, сопровождение и статусы в личном кабинете.",
+        bullets: [
+          "Списание долгов через суд или внесудебную процедуру",
+          "Удобная онлайн-анкета и загрузка документов по чек-листу",
+          "Статусы дела, график платежей и оплата в личном кабинете",
+        ],
+        img: "assets/img/03-service-fl.jpg",
+        href: "service-bankruptcy-fl.html",
+        peekLabel: "02 · Юрлица →",
+        peekTitle: "Банкротство юридических лиц",
+        peekImg: "assets/img/04-service-ul.jpg",
+      },
+      {
+        badge: "02 · Юрлица",
+        title: "Банкротство юридических лиц",
+        desc: "Сопровождение процедуры для компаний: анализ, документы, контроль этапов и оплата в кабинете.",
+        bullets: [
+          "Предварительный анализ финансового состояния и обязательств компании",
+          "Сбор и передача комплекта документов без лишних встреч",
+          "Контроль этапов процедуры и прозрачные расчёты в кабинете",
+        ],
+        img: "assets/img/04-service-ul.jpg",
+        href: "service-bankruptcy-ul.html",
+        peekLabel: "01 · Физлица →",
+        peekTitle: "Банкротство физических лиц",
+        peekImg: "assets/img/03-service-fl.jpg",
+      },
+    ];
+
+    let activeIdx = 0;
+    const tabs = [...srvRoot.querySelectorAll("[data-service-idx]")];
+    const imgEl = srvRoot.querySelector("#srv-img");
+    const badgeEl = srvRoot.querySelector("#srv-badge");
+    const titleEl = srvRoot.querySelector("#srv-title");
+    const descEl = srvRoot.querySelector("#srv-desc");
+    const bulletsEl = srvRoot.querySelector("#srv-bullets");
+    const ctaEl = srvRoot.querySelector("#srv-cta");
+    const peekBtn = srvRoot.querySelector("#srv-peek");
+    const peekImg = srvRoot.querySelector("#srv-peek-img");
+    const peekLabel = srvRoot.querySelector("#srv-peek-label");
+    const peekTitle = srvRoot.querySelector("#srv-peek-title");
+
+    const selectService = (idx) => {
+      activeIdx = idx;
+      const item = services[idx];
+      tabs.forEach((t, i) => {
+        const active = i === idx;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      if (imgEl) {
+        imgEl.src = item.img;
+        imgEl.alt = item.title;
+      }
+      if (badgeEl) badgeEl.textContent = item.badge;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (bulletsEl) {
+        bulletsEl.innerHTML = item.bullets.map((b) => `<li>${b}</li>`).join("");
+      }
+      if (ctaEl) ctaEl.setAttribute("href", item.href);
+      if (peekImg) peekImg.src = item.peekImg;
+      if (peekLabel) peekLabel.textContent = item.peekLabel;
+      if (peekTitle) peekTitle.textContent = item.peekTitle;
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => selectService(Number(tab.dataset.serviceIdx)));
+    });
+
+    peekBtn?.addEventListener("click", () => {
+      selectService(activeIdx === 0 ? 1 : 0);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     4. Scroll Reveal Observer
   ------------------------------------------------------------------ */
   const revealNodes = document.querySelectorAll("[data-reveal]");
   if ("IntersectionObserver" in window && revealNodes.length) {
@@ -74,7 +158,7 @@
   }
 
   /* ------------------------------------------------------------------
-     4. Interactive Bankruptcy Quiz (Segmented Workbench + Back Nav)
+     5. Interactive Bankruptcy Quiz
   ------------------------------------------------------------------ */
   const quizRoot = document.querySelector("#bankruptcy-quiz");
   if (quizRoot) {
@@ -246,7 +330,7 @@
   }
 
   /* ------------------------------------------------------------------
-     5. Online Chat Widget
+     6. Online Chat Widget
   ------------------------------------------------------------------ */
   const chatToggle = document.querySelector("#chat-toggle");
   const chatPanel = document.querySelector("#chat-panel");
@@ -301,7 +385,7 @@
   });
 
   /* ------------------------------------------------------------------
-     6. Graceful notice for unbuilt subpages during Homepage review
+     7. Graceful notice for unbuilt subpages during Homepage review
   ------------------------------------------------------------------ */
   if (CONCEPT_PREVIEW) {
     const toast = document.querySelector("#concept-toast");
