@@ -1414,13 +1414,13 @@ h1 em {
 }
 
 /* ==========================================================================
-   4. STEPS — Cortiva Sculptural Staggered-Height Photo Gallery
+   4. STEPS — Clean Staggered Editorial Gallery (16:10 full-frame photos)
    ========================================================================== */
 
 .centered-head {
   text-align: center;
-  max-width: 680px;
-  margin: 0 auto clamp(38px, 5vw, 56px);
+  max-width: 980px;
+  margin: 0 auto clamp(40px, 5vw, 60px);
 }
 
 .centered-head .kicker::before {
@@ -1428,7 +1428,9 @@ h1 em {
 }
 
 .centered-head p {
-  margin-top: 12px;
+  margin-top: 14px;
+  max-width: 58ch;
+  margin-inline: auto;
 }
 
 .sculptural-steps {
@@ -1444,17 +1446,18 @@ h1 em {
   gap: 14px;
 }
 
+/* Subtle alternating editorial wave rhythm on desktop */
+.s-step:nth-child(even) {
+  margin-top: 28px;
+}
+
 .s-step__media {
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--obsidian);
-  aspect-ratio: 4 / 3.3;
+  aspect-ratio: 16 / 10.5;
   box-shadow: var(--shadow-sm);
-}
-
-.s-step--tall .s-step__media {
-  aspect-ratio: 4 / 4.7;
 }
 
 .s-step__media img {
@@ -1468,30 +1471,32 @@ h1 em {
   transform: scale(1.05);
 }
 
-.s-step__num {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 5px 11px;
-  border-radius: 8px;
-  background: rgba(11, 26, 42, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(232, 198, 115, 0.4);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 14px;
-  color: var(--gold-champagne);
+.s-step__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-strong);
 }
 
-.s-step h3 {
-  margin: 2px 0 0;
+.s-step__head h3 {
+  margin: 0;
   font-family: var(--font-sans);
-  font-size: 19.5px;
+  font-size: 19px;
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.014em;
   line-height: 1.24;
   color: var(--ink);
+}
+
+.s-step__num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--gold-ink);
+  flex-shrink: 0;
 }
 
 .s-step p {
@@ -2178,8 +2183,8 @@ h1 em {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .s-step--tall .s-step__media {
-    aspect-ratio: 4 / 3.3;
+  .s-step:nth-child(even) {
+    margin-top: 0;
   }
 
   .about-split,
