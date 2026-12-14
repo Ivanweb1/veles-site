@@ -1445,6 +1445,20 @@ h1 em {
   margin-inline: auto;
 }
 
+.centered-head--wide,
+.centered-head--wide p {
+  max-width: none;
+}
+
+.centered-head--wide .mixed-heading {
+  font-size: clamp(1.9rem, 3.3vw, 3.15rem);
+  text-wrap: balance;
+}
+
+.centered-head--wide p {
+  text-wrap: balance;
+}
+
 .sculptural-steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
