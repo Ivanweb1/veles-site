@@ -4350,7 +4350,7 @@ body.page--light-top .site-header .nav-shell {
   margin-bottom: 3px;
 }
 
-.map-card__badge span {
+.map-card__badge > div span {
   display: block;
   font-size: 13.5px;
   color: rgba(245, 243, 238, 0.72);
@@ -4364,11 +4364,13 @@ body.page--light-top .site-header .nav-shell {
   background: rgba(232, 198, 115, 0.14);
   border: 1px solid rgba(232, 198, 115, 0.34);
   color: var(--gold-champagne);
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .map-card__pin-pill svg {
+  display: block;
   width: 19px;
   height: 19px;
 }
