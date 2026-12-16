@@ -1,6 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /login.html
-Disallow: /cabinet.html
-
-Sitemap: https://ivanweb1.github.io/veles-site/sitemap.xml
+Disallow: /
