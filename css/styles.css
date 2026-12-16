@@ -2807,6 +2807,25 @@ body.page--light-top .site-header .nav-shell {
   align-items: end;
 }
 
+.page-hero__grid--cabinet {
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: 16px clamp(20px, 2.8vw, 32px);
+}
+
+.page-hero__grid--cabinet .page-hero__lead {
+  max-width: 68ch;
+}
+
+.page-hero__stack {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+}
+
+.page-hero__stack .page-hero__lead {
+  max-width: 62ch;
+}
+
 .page-hero__title {
   margin: 0;
   font-family: var(--font-sans);
