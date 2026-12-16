@@ -1,21 +1,4 @@
 (function () {
-  // Built pages navigate live; remaining unbuilt pages still show the preview toast
-  const BUILT_PAGES = new Set([
-    "index.html",
-    "services.html",
-    "apply.html",
-    "service-bankruptcy-fl.html",
-    "service-bankruptcy-ul.html",
-    "about.html",
-    "certification.html",
-    "contacts.html",
-    "news.html",
-    "news-bankruptcy-stages.html",
-    "news-installment.html",
-    "news-case.html",
-    "news-documents.html",
-  ]);
-
   /* ------------------------------------------------------------------
      1. Header scroll elevation + reveal chat widget after Hero scroll
   ------------------------------------------------------------------ */
@@ -530,6 +513,12 @@
     document.querySelector("#docs-upload-list")
   );
 
+  bindUploadZone(
+    document.querySelector("#profile-upload-zone"),
+    document.querySelector("#profile-docs-extra"),
+    document.querySelector("#profile-upload-list")
+  );
+
   const applyForm = document.querySelector("#apply-form");
   if (applyForm) {
     applyForm.addEventListener("submit", (e) => {
@@ -543,29 +532,106 @@
   }
 
   /* ------------------------------------------------------------------
-     9. Graceful notice for unbuilt subpages while remaining pages roll out
+     9. Auth & Personal Cabinet Interactions + Status Toast
   ------------------------------------------------------------------ */
   const toast = document.querySelector("#concept-toast");
   let toastTimer = null;
 
-  const showToast = (label) => {
+  const showToast = (title, text) => {
     if (!toast) return;
-    toast.innerHTML = `<strong>Страница в разработке:</strong> раздел «${label}» будет готов на следующем этапе.`;
+    toast.innerHTML = `<strong>${title}</strong> ${text}`;
     toast.classList.add("is-visible");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 3600);
   };
 
-  document.querySelectorAll('a[href*=".html"]').forEach((link) => {
-    const rawHref = link.getAttribute("href") || "";
-    if (/^https?:\/\//i.test(rawHref)) return;
-    const cleanFile = rawHref.split("#")[0].split("?")[0].split("/").pop().toLowerCase();
-    if (!cleanFile || BUILT_PAGES.has(cleanFile)) return;
-    link.addEventListener("click", (e) => {
+  const authForm = document.querySelector("#auth-form");
+  if (authForm) {
+    authForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const heading = link.querySelector("h3")?.textContent?.trim();
-      const label = heading || link.textContent.replace(/[→▾↗]/g, "").trim() || cleanFile;
-      showToast(label);
+      window.location.href = "cabinet.html";
+    });
+  }
+
+  document.querySelector("#register-demo")?.addEventListener("click", () => {
+    window.location.href = "cabinet.html";
+  });
+
+  // Profile checklist upload + live counter
+  const profileCountEl = document.querySelector("#profile-docs-count");
+  const syncProfileDocsCount = () => {
+    const checklist = document.querySelector("#profile-docs-checklist");
+    if (!checklist || !profileCountEl) return;
+    const total = checklist.querySelectorAll(".cab-doc-row").length;
+    const done = checklist.querySelectorAll(".status-done").length;
+    profileCountEl.textContent = `${done} из ${total} загружено`;
+  };
+
+  document.querySelectorAll("[data-profile-upload]").forEach((input) => {
+    input.addEventListener("change", () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const actions = input.closest(".profile-doc__actions");
+      if (!actions) return;
+      actions.innerHTML = "";
+      const badge = document.createElement("span");
+      badge.className = "status status-done";
+      badge.textContent = "Загружен";
+      const fileName = document.createElement("span");
+      fileName.className = "profile-doc__file";
+      fileName.textContent = file.name;
+      actions.append(badge, fileName);
+      syncProfileDocsCount();
+      showToast("Файл загружен:", `«${file.name}» добавлен в список документов.`);
     });
   });
+
+  // Demo PDF download notice in Cabinet
+  document.querySelectorAll("[data-demo-download]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const name = link.getAttribute("data-demo-download") || "document.pdf";
+      showToast("Скачивание PDF:", `файл «${name}» в демо-режиме (подключается из Bitrix24).`);
+    });
+  });
+
+  // Demo online invoice payment in Cabinet
+  document.querySelectorAll("[data-pay-invoice]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const invoiceId = btn.getAttribute("data-pay-invoice") || "";
+      const row = btn.closest("tr");
+      const statusEl = row?.querySelector("[data-invoice-status]");
+      if (statusEl) {
+        statusEl.className = "status status-done";
+        statusEl.textContent = "Оплачен";
+      }
+      btn.remove();
+      const kpiUnpaid = document.querySelector("#kpi-unpaid");
+      if (kpiUnpaid) {
+        const remaining = document.querySelectorAll("[data-pay-invoice]").length;
+        kpiUnpaid.textContent = String(remaining);
+      }
+      showToast("Оплата принята:", `счёт ${invoiceId} отмечен как оплаченный (демо).`);
+    });
+  });
+
+  // Cabinet sidebar scroll-spy
+  const sideNavLinks = [...document.querySelectorAll('.side-nav a[href^="#"]')];
+  if (sideNavLinks.length && "IntersectionObserver" in window) {
+    const sections = sideNavLinks
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            sideNavLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === id));
+          }
+        });
+      },
+      { rootMargin: "-20% 0px -65% 0px" }
+    );
+    sections.forEach((sec) => spy.observe(sec));
+  }
 })();

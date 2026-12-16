@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Личный кабинет — Велес</title>
+  <meta name="description" content="Личный кабинет клиента Велес: ход процедуры, контакты менеджера, документы компании, график платежей, профиль и загрузка файлов." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="page--light-top">
+
+  <!-- Cabinet Frosted Dark-Glass Floating Header -->
+  <header class="site-header" id="site-header">
+    <div class="nav-shell">
+      <nav class="nav-left" aria-label="Навигация кабинета">
+        <a class="nav-back-link" href="index.html">← На сайт</a>
+      </nav>
+
+      <a class="brand brand--center" href="index.html" aria-label="Велес — на главную">
+        <img class="brand__mark" src="assets/img/logo-veles.png" alt="Велес" width="70" height="44" />
+      </a>
+
+      <div class="nav-right">
+        <a class="btn btn-primary btn--plain btn--sm" href="login.html">Выйти</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. PAGE HERO -->
+    <section class="page-hero" aria-label="Личный кабинет">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <span class="breadcrumbs__current">Личный кабинет</span>
+        </nav>
+
+        <div class="page-hero__grid">
+          <div>
+            <h1 class="page-hero__title">Моё <em>дело</em></h1>
+          </div>
+          <div class="page-hero__side">
+            <p class="page-hero__lead">
+              Ход процедуры и менеджер, документы компании, оплаты — затем ваш профиль и загруженные вами файлы.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CABINET DASHBOARD -->
+    <section class="section section--linen">
+      <div class="container">
+        <!-- Mobile Horizontal Quick Nav -->
+        <nav class="form-nav-pills cabinet-mob-nav" aria-label="Разделы кабинета">
+          <a class="form-nav-pill" href="#case"><span>01</span> Ход дела</a>
+          <a class="form-nav-pill" href="#company-docs"><span>02</span> Документы компании</a>
+          <a class="form-nav-pill" href="#payments"><span>03</span> Оплаты</a>
+          <a class="form-nav-pill" href="#profile"><span>04</span> Мой профиль</a>
+          <a class="form-nav-pill" href="#my-docs"><span>05</span> Мои документы</a>
+        </nav>
+
+        <div class="cabinet-layout">
+          <!-- Sticky Sidebar Navigation -->
+          <aside class="side-nav" aria-label="Меню личного кабинета">
+            <div class="user-chip">
+              <div class="avatar" aria-hidden="true">КЛ</div>
+              <div class="user-chip__copy">
+                <strong>Клиент Демо</strong>
+                <span>client@example.com</span>
+              </div>
+            </div>
+
+            <div class="side-nav__group">
+              <span class="side-nav__label">По делу</span>
+              <a class="active" href="#case">Ход дела</a>
+              <a href="#company-docs">Документы компании</a>
+              <a href="#payments">Оплаты</a>
+            </div>
+
+            <div class="side-nav__group">
+              <span class="side-nav__label">Профиль</span>
+              <a href="#profile">Мой профиль</a>
+              <a href="#my-docs">Мои документы</a>
+            </div>
+          </aside>
+
+          <!-- Main Zones -->
+          <div class="cabinet-main">
+            <!-- 1. Case stages + manager -->
+            <div class="cabinet-zone" id="case">
+              <div class="cabinet-zone__head">
+                <div>
+                  <h2>Ход процедуры</h2>
+                  <p>Этапы сделки и контакт вашего менеджера.</p>
+                </div>
+                <span class="status status-progress">В работе</span>
+              </div>
+
+              <div class="kpi-row">
+                <div class="kpi-card">
+                  <strong>VL-1042</strong>
+                  <span>Номер дела</span>
+                </div>
+                <div class="kpi-card">
+                  <strong id="kpi-unpaid">1</strong>
+                  <span>Счёт к оплате</span>
+                </div>
+                <div class="kpi-card">
+                  <strong>2 / 6</strong>
+                  <span>Этап процедуры</span>
+                </div>
+              </div>
+
+              <div class="case-with-manager">
+                <div class="cab-panel">
+                  <div class="case-meta">
+                    <div>
+                      <strong>Банкротство физлица</strong>
+                      <span>Услуга по договору</span>
+                    </div>
+                    <div>
+                      <strong>Текущий этап</strong>
+                      <span>Подготовка документов</span>
+                    </div>
+                  </div>
+
+                  <ul class="timeline">
+                    <li class="done"><strong>Заявка принята</strong><span>Рассмотрена, договор оформлен</span></li>
+                    <li class="done"><strong>Первый платёж</strong><span>Оплачен по графику</span></li>
+                    <li class="current"><strong>Подготовка документов</strong><span>Сейчас этот этап</span></li>
+                    <li><strong>Заседание назначено</strong><span>Ожидается</span></li>
+                    <li><strong>Вынесено решение</strong><span>Ожидается</span></li>
+                    <li><strong>Завершение</strong><span>Ожидается</span></li>
+                  </ul>
+
+                  <div class="case-next">
+                    <div>
+                      <strong>Что сейчас нужно от вас</strong>
+                      <p>Загрузите недостающие файлы в блоке «Мои документы» ниже.</p>
+                    </div>
+                    <a class="btn btn-primary btn--sm" href="#my-docs">
+                      К моим документам
+                      <span class="btn__icon" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                    </a>
+                  </div>
+                </div>
+
+                <aside class="manager-card" id="manager">
+                  <h3>Ваш менеджер</h3>
+                  <div class="user-chip">
+                    <div class="avatar" aria-hidden="true">АК</div>
+                    <div class="user-chip__copy">
+                      <strong>Анна К.</strong>
+                      <span>Дело VL-1042</span>
+                    </div>
+                  </div>
+                  <ul class="manager-meta">
+                    <li>
+                      <span>Телефон</span>
+                      <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+                    </li>
+                    <li>
+                      <span>E-mail</span>
+                      <a href="mailto:manager@veles.example">manager@veles.example</a>
+                    </li>
+                    <li>
+                      <span>Связь</span>
+                      <strong>Пн–Пт, 10:00–19:00</strong>
+                    </li>
+                  </ul>
+                  <p class="manager-card__note">
+                    По этапам, счетам и документам компании — сюда.
+                  </p>
+                  <button class="btn btn-dark-ghost btn--plain btn--sm" type="button" data-open-chat>Написать менеджеру</button>
+                </aside>
+              </div>
+            </div>
+
+            <!-- 2. Company documents -->
+            <div class="cabinet-zone" id="company-docs">
+              <div class="cabinet-zone__head">
+                <div>
+                  <h2>Документы компании</h2>
+                  <p>Файлы, которые менеджер направляет вам по ходу процедуры. Можно скачать.</p>
+                </div>
+              </div>
+
+              <div class="cab-panel">
+                <ul class="cab-doc-list">
+                  <li class="cab-doc-row">
+                    <div class="cab-doc-row__info">
+                      <strong>dogovor.pdf</strong>
+                      <span>Договор · этап «Заявка принята»</span>
+                    </div>
+                    <a class="file-pdf" href="#download-dogovor" data-demo-download="dogovor.pdf" title="Скачать PDF">
+                      <span class="file-pdf__icon" aria-hidden="true">PDF</span>
+                      <span>Скачать</span>
+                    </a>
+                  </li>
+                  <li class="cab-doc-row">
+                    <div class="cab-doc-row__info">
+                      <strong>act-consultation.pdf</strong>
+                      <span>Акт · этап «Первый платёж»</span>
+                    </div>
+                    <a class="file-pdf" href="#download-act" data-demo-download="act-consultation.pdf" title="Скачать PDF">
+                      <span class="file-pdf__icon" aria-hidden="true">PDF</span>
+                      <span>Скачать</span>
+                    </a>
+                  </li>
+                  <li class="cab-doc-row">
+                    <div class="cab-doc-row__info">
+                      <strong>request-list.pdf</strong>
+                      <span>Перечень · этап «Подготовка документов»</span>
+                    </div>
+                    <a class="file-pdf" href="#download-request-list" data-demo-download="request-list.pdf" title="Скачать PDF">
+                      <span class="file-pdf__icon" aria-hidden="true">PDF</span>
+                      <span>Скачать</span>
+                    </a>
+                  </li>
+                </ul>
+                <p class="cab-note">
+                  Загрузить сюда нельзя — только скачать. Ваши файлы — в блоке «Мои документы».
+                </p>
+              </div>
+            </div>
+
+            <!-- 3. Payments -->
+            <div class="cabinet-zone" id="payments">
+              <div class="cabinet-zone__head">
+                <div>
+                  <h2>График платежей</h2>
+                  <p>Счета по делу: оплата онлайн или скачивание PDF.</p>
+                </div>
+              </div>
+
+              <div class="cab-panel">
+                <div class="cab-table-wrap">
+                  <table class="cab-table">
+                    <thead>
+                      <tr>
+                        <th>Счёт</th>
+                        <th>Сумма</th>
+                        <th>Срок</th>
+                        <th>Статус</th>
+                        <th>Файл</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="cab-table__id">INV-501</td>
+                        <td class="cab-table__amount">30 000 ₽</td>
+                        <td>01.10.2026</td>
+                        <td><span class="status status-done">Оплачен</span></td>
+                        <td>
+                          <a class="file-pdf" href="#download-inv-501" data-demo-download="INV-501.pdf" title="Скачать PDF счёта">
+                            <span class="file-pdf__icon" aria-hidden="true">PDF</span>
+                            <span>Скачать</span>
+                          </a>
+                        </td>
+                        <td></td>
+                      </tr>
+                      <tr data-invoice="INV-502">
+                        <td class="cab-table__id">INV-502</td>
+                        <td class="cab-table__amount">30 000 ₽</td>
+                        <td>01.11.2026</td>
+                        <td><span class="status status-pay" data-invoice-status>К оплате</span></td>
+                        <td>
+                          <a class="file-pdf" href="#download-inv-502" data-demo-download="INV-502.pdf" title="Скачать PDF счёта">
+                            <span class="file-pdf__icon" aria-hidden="true">PDF</span>
+                            <span>Скачать</span>
+                          </a>
+                        </td>
+                        <td>
+                          <button class="btn btn-primary btn--plain btn--sm" type="button" data-pay-invoice="INV-502">Оплатить</button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="cab-table__id">INV-503</td>
+                        <td class="cab-table__amount">30 000 ₽</td>
+                        <td>01.12.2026</td>
+                        <td><span class="status status-progress">По графику</span></td>
+                        <td>
+                          <a class="file-pdf" href="#download-inv-503" data-demo-download="INV-503.pdf" title="Скачать PDF счёта">
+                            <span class="file-pdf__icon" aria-hidden="true">PDF</span>
+                            <span>Скачать</span>
+                          </a>
+                        </td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. My profile -->
+            <div class="cabinet-zone" id="profile">
+              <div class="cabinet-zone__head">
+                <div>
+                  <h2>Мой профиль</h2>
+                  <p>Ваши контактные данные в кабинете.</p>
+                </div>
+              </div>
+
+              <div class="cab-panel">
+                <div class="profile-summary">
+                  <div class="profile-summary__item">
+                    <span>ФИО</span>
+                    <strong>Клиент Демо</strong>
+                  </div>
+                  <div class="profile-summary__item">
+                    <span>E-mail</span>
+                    <strong>client@example.com</strong>
+                  </div>
+                  <div class="profile-summary__item">
+                    <span>Телефон</span>
+                    <strong>+7 (900) 111-22-33</strong>
+                  </div>
+                  <div class="profile-summary__item">
+                    <span>Документы профиля</span>
+                    <strong id="profile-docs-count">2 из 5 загружено</strong>
+                  </div>
+                </div>
+                <p class="cab-note">
+                  Данные обрабатываются конфиденциально и используются только для ведения вашего дела.
+                </p>
+              </div>
+            </div>
+
+            <!-- 5. My documents -->
+            <div class="cabinet-zone" id="my-docs">
+              <div class="cabinet-zone__head">
+                <div>
+                  <h2>Мои документы</h2>
+                  <p>Файлы, которые загружаете вы. Они уходят в вашу сделку в Bitrix24.</p>
+                </div>
+              </div>
+
+              <div class="cab-panel">
+                <div class="cab-doc-list" id="profile-docs-checklist">
+                  <div class="cab-doc-row">
+                    <div class="cab-doc-row__info">
+                      <strong>Паспорт</strong>
+                      <span>Базовый</span>
+                    </div>
+                    <div class="profile-doc__actions">
+                      <span class="status status-done">Загружен</span>
+                      <span class="profile-doc__file">passport.pdf</span>
+                    </div>
+                  </div>
+
+                  <div class="cab-doc-row">
+                    <div class="cab-doc-row__info">
+                      <strong>СНИЛС</strong>
+                      <span>Базовый</span>
+                    </div>
+                    <div class="profile-doc__actions">
+                      <span class="status status-done">Загружен</span>
+                      <span class="profile-doc__file">snils.pdf</span>
+                    </div>
+                  </div>
+
+                  <div class="cab-doc-row">
+                    <div class="cab-doc-row__info">
+                      <strong>ИНН</strong>
+                      <span>Нужен на текущем этапе</span>
+                    </div>
+                    <div class="profile-doc__actions">
+                      <label class="btn btn-light-outline btn--plain btn--sm profile-upload">
+                        Загрузить
+                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" hidden data-profile-upload="inn" />
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="cab-doc-row">
+                    <div class="cab-doc-row__info">
+                      <strong>Свидетельство о браке / расторжении</strong>
+                      <span>Если есть</span>
+                    </div>
+                    <div class="profile-doc__actions">
+                      <label class="btn btn-light-outline btn--plain btn--sm profile-upload">
+                        Загрузить
+                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" hidden data-profile-upload="marriage" />
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="cab-doc-row">
+                    <div class="cab-doc-row__info">
+                      <strong>Свидетельство о рождении детей</strong>
+                      <span>Если есть, до 18 лет</span>
+                    </div>
+                    <div class="profile-doc__actions">
+                      <label class="btn btn-light-outline btn--plain btn--sm profile-upload">
+                        Загрузить
+                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" hidden data-profile-upload="children" />
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="upload-zone" id="profile-upload-zone" role="button" tabindex="0" style="margin-top: 18px;" aria-label="Загрузить дополнительный файл">
+                  <span class="upload-zone__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M12 16V5m0 0-4 4m4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M4 16.5v1A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5v-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <strong>Дополнительный файл — перетащите или выберите</strong>
+                  <span>PDF, JPG, PNG · можно добавить несколько файлов</span>
+                </div>
+                <input type="file" id="profile-docs-extra" multiple accept=".pdf,.jpg,.jpeg,.png" hidden />
+                <ul class="upload-list" id="profile-upload-list" style="margin-top: 12px;" aria-live="polite"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-crest">
+        <a class="footer-brand" href="index.html" aria-label="Велес — на главную">
+          <img class="footer-brand__mark" src="assets/img/logo-veles.png" alt="Велес" width="136" height="88" />
+        </a>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col footer-col--lead">
+          <h4>О сервисе</h4>
+          <p class="footer-desc">
+            Онлайн-сервис по банкротству: заявка, поддержка и личный кабинет.
+          </p>
+          <a class="btn btn-primary btn--sm" href="apply.html">
+            Оставить заявку
+            <span class="btn__icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Разделы</h4>
+          <ul>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="about.html">О компании</a></li>
+            <li><a href="certification.html">Аттестация</a></li>
+            <li><a href="news.html">Новости</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Услуги и кабинет</h4>
+          <ul>
+            <li><a href="service-bankruptcy-fl.html">Банкротство физлиц</a></li>
+            <li><a href="service-bankruptcy-ul.html">Банкротство юрлиц</a></li>
+            <li><a href="index.html#quiz">Экспресс-оценка</a></li>
+            <li><a href="login.html">Личный кабинет</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col--contacts">
+          <h4>Связь</h4>
+          <a class="footer-phone" href="tel:+70000000000">+7 (000) 000-00-00</a>
+          <a class="footer-email" href="mailto:info@veles.example">info@veles.example</a>
+          <p class="footer-hours">Пн–Пт, 10:00–19:00</p>
+          <button class="footer-chat-link" id="footer-open-chat" type="button">
+            Открыть онлайн-чат <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom__copy">
+          <span>© 2026 Велес</span>
+          <span class="footer-bottom__sep" aria-hidden="true">·</span>
+          <span>Все права защищены</span>
+        </div>
+        <a class="footer-policy" href="privacy.html">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ONLINE CHAT WIDGET -->
+  <div class="chat-widget">
+    <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Онлайн-чат Велес">
+      <div class="chat-head">
+        <span class="chat-head__status">
+          <span class="chat-head__dot" aria-hidden="true"></span>
+          Онлайн-чат Велес
+        </span>
+        <button type="button" class="chat-close" id="chat-close" aria-label="Закрыть чат">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8m0-8-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="chat-body" id="chat-body">
+        <div class="bubble bot">Вопрос по делу? Напишите менеджеру.</div>
+      </div>
+      <form class="chat-form" id="chat-form">
+        <input type="text" placeholder="Ваше сообщение..." aria-label="Сообщение" />
+        <button class="btn btn-primary btn--plain btn--sm" type="submit" aria-label="Отправить">→</button>
+      </form>
+    </div>
+    <button class="chat-toggle" id="chat-toggle" type="button" aria-label="Открыть онлайн-чат" aria-expanded="false" aria-controls="chat-panel">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8A2.5 2.5 0 0 1 17.5 17H9.6l-4.2 3.2A.75.75 0 0 1 4.2 19.6V17H6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8.5 9.5h7M8.5 12.8h4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="concept-toast" id="concept-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
