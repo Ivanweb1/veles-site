@@ -3348,14 +3348,25 @@ body.page--light-top .site-header .nav-shell {
 
 .form-nav-pills {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.form-nav-pills::-webkit-scrollbar {
+  display: none;
 }
 
 .form-nav-pill {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 7px 13px;
   border-radius: 999px;
   background: var(--white);
@@ -4012,5 +4023,18 @@ body.page--light-top .site-header .nav-shell {
 
   .guidance-banner__actions {
     width: 100%;
+  }
+
+  .form-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-nav-pills {
+    width: calc(100% + var(--gutter) * 2);
+    max-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
   }
 }
