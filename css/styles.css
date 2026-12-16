@@ -5043,6 +5043,10 @@ a.contact-list__value:hover {
 }
 
 /* Cabinet Header Extras */
+.nav-left--cab {
+  gap: 12px;
+}
+
 .nav-back-link {
   display: inline-flex;
   align-items: center;
@@ -5052,12 +5056,74 @@ a.contact-list__value:hover {
   font-size: 14px;
   font-weight: 500;
   color: rgba(245, 243, 238, 0.84);
+  white-space: nowrap;
   transition: color 0.2s ease, background 0.2s ease;
 }
 
 .nav-back-link:hover {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-cab-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.nav-cab-case {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(245, 243, 238, 0.88);
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-cab-case:hover {
+  border-color: rgba(232, 198, 115, 0.45);
+  color: #ffffff;
+}
+
+.nav-cab-case__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-champagne);
+}
+
+.nav-right--cab {
+  gap: 8px;
+}
+
+.nav-logout-link {
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .nav-cab-sep,
+  .nav-cab-case,
+  .nav-cab-chat {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-back-link {
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  .nav-logout-link {
+    padding: 0 11px;
+    font-size: 13px;
+  }
 }
 
 /* Cabinet Mobile Horizontal Quick Nav */
