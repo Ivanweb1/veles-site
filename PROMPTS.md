@@ -19,6 +19,8 @@
 | 7 | `07-step-3.jpg` | Шаг 03: Связь и согласование | **16:10** (`960×600`) |
 | 8 | `08-step-4.jpg` | Шаг 04: Личный кабинет | **16:10** (`960×600`) |
 | 9 | `09-news-featured.jpg` | Главная карточка «Новости и кейсы» | **4:5** (`1200×1500`) |
+| 10 | `10-service-fl-banner.jpg` | Баннер страницы «Банкротство физлиц» (опционально, пока подхватывает `03-service-fl.jpg`) | **16:9** (`1920×1080`) |
+| 11 | `11-service-ul-banner.jpg` | Баннер страницы «Банкротство юрлиц» (опционально, пока подхватывает `04-service-ul.jpg`) | **16:9** (`1920×1080`) |
 
 ---
 
@@ -107,4 +109,22 @@ Minimalist dark luxury workspace photograph featuring a sleek dark aluminum tabl
 
 ```text
 Moody fine-art editorial photograph of classic dark architectural stone columns and tall shadowed corridor of a modern courthouse interior, a single soft diagonal shaft of warm golden sunlight grazing the textured limestone. Deep obsidian shadows dominating the lower two-thirds for white editorial headline readability, muted charcoal and warm antique gold tones, 50mm lens, cinematic stillness, no people, no text --ar 4:5
+```
+
+---
+
+## 10. Баннер «Банкротство физических лиц» — `10-service-fl-banner.jpg`
+**Сюжет:** Широкоформатный баннер 16:9 для страницы услуги ФЛ — спокойный тёплый кабинет с аккуратной кремовой папкой и тяжёлой латунной ручкой справа от центра, глубокая чистая тень слева под белый заголовок и кнопку.
+
+```text
+Wide editorial architectural photograph of a serene private legal desk in dark smoked walnut, positioned in the right half of the frame: a clean cream cotton legal dossier bound with a subtle brushed brass clasp and an antique gold fountain pen resting beside a sleek matte-black desk lamp casting warm directional light. Left half falls into deep clean obsidian-charcoal shadow for website hero typography, shallow depth of field, calm sense of clarity and financial relief, refined charcoal and brushed gold palette, 50mm f/2.0 lens, no people, no readable text --ar 16:9
+```
+
+---
+
+## 11. Баннер «Банкротство юридических лиц» — `11-service-ul-banner.jpg`
+**Сюжет:** Широкоформатный баннер 16:9 для страницы услуги ЮЛ — тёмная архитектурная переговорная / фасад делового центра в сумерках справа, глубокая графитовая тень слева под заголовок.
+
+```text
+Wide architectural fine-art photograph of an executive modern law and corporate boardroom overlooking dark twilight glass towers, dark honed stone table in the right third accented by a subtle brushed antique brass architectural line and warm amber evening glow along the window frame. Deep clean obsidian shadow across the left half for hero typography, authoritative restrained corporate aesthetic, charcoal slate and muted warm gold palette, shot on 35mm architectural lens, ultra-crisp luxury editorial photography, no people, no text or signage --ar 16:9
 ```

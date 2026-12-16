@@ -1,19 +1,29 @@
 (function () {
-  // Set to false once the remaining 14 pages are built and linked
-  const CONCEPT_PREVIEW = true;
+  // Built pages navigate live; remaining unbuilt pages still show the preview toast
+  const BUILT_PAGES = new Set([
+    "index.html",
+    "services.html",
+    "apply.html",
+    "service-bankruptcy-fl.html",
+    "service-bankruptcy-ul.html",
+  ]);
 
   /* ------------------------------------------------------------------
      1. Header scroll elevation + reveal chat widget after Hero scroll
   ------------------------------------------------------------------ */
   const header = document.querySelector("#site-header");
   const chatWidget = document.querySelector(".chat-widget");
+  const isHomeHero = Boolean(document.querySelector(".hero"));
   if (header || chatWidget) {
     const syncScroll = () => {
       header?.classList.toggle("is-scrolled", window.scrollY > 40);
       const chatOpen = document.querySelector("#chat-panel")?.classList.contains("open");
-      chatWidget?.classList.toggle("is-visible", window.scrollY > 280 || Boolean(chatOpen));
+      const threshold = isHomeHero ? 280 : 120;
+      const shortPage = document.documentElement.scrollHeight <= window.innerHeight + 160;
+      chatWidget?.classList.toggle("is-visible", window.scrollY > threshold || shortPage || Boolean(chatOpen));
     };
     window.addEventListener("scroll", syncScroll, { passive: true });
+    window.addEventListener("resize", syncScroll, { passive: true });
     syncScroll();
   }
 
@@ -339,9 +349,11 @@
     setChatOpen(!chatPanel.classList.contains("open"));
   });
 
-  document.querySelector("#footer-open-chat")?.addEventListener("click", () => {
-    chatWidget?.classList.add("is-visible");
-    setChatOpen(true);
+  document.querySelectorAll("#footer-open-chat, [data-open-chat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      chatWidget?.classList.add("is-visible");
+      setChatOpen(true);
+    });
   });
 
   chatClose?.addEventListener("click", () => setChatOpen(false));
@@ -405,29 +417,147 @@
   }
 
   /* ------------------------------------------------------------------
-     8. Graceful notice for unbuilt subpages during Homepage review
+     8. Application Forms: Conditional Reveals, File Upload & Submit
   ------------------------------------------------------------------ */
-  if (CONCEPT_PREVIEW) {
-    const toast = document.querySelector("#concept-toast");
-    let toastTimer = null;
+  document.querySelectorAll("[data-reveal-group]").forEach((group) => {
+    const sync = () => {
+      const checked = group.querySelector("input[type='radio']:checked");
+      group.querySelectorAll(".choice-item").forEach((item) => {
+        const input = item.querySelector("input[type='radio']");
+        item.classList.toggle("is-selected", Boolean(input && input.checked));
+      });
 
-    const showToast = (label) => {
-      if (!toast) return;
-      toast.innerHTML = `<strong>Концепт главной на утверждении:</strong> страница «${label}» будет оформлена в этом стиле сразу после согласования главной.`;
-      toast.classList.add("is-visible");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 3600);
+      const panels = new Set(
+        [...group.querySelectorAll("input[data-reveal]")].map((input) => input.getAttribute("data-reveal"))
+      );
+      panels.forEach((id) => {
+        const panel = document.querySelector(`[data-reveal-panel="${id}"]`);
+        if (!panel) return;
+        const shouldOpen = Boolean(checked && checked.getAttribute("data-reveal") === id);
+        panel.classList.toggle("is-open", shouldOpen);
+        if (!shouldOpen) {
+          panel.querySelectorAll("input, select, textarea").forEach((field) => {
+            if (field.type === "radio" || field.type === "checkbox") {
+              field.checked = false;
+            } else {
+              field.value = "";
+            }
+          });
+          panel.querySelectorAll(".choice-item.is-selected").forEach((el) => el.classList.remove("is-selected"));
+          panel.querySelectorAll(".field-reveal.is-open").forEach((el) => el.classList.remove("is-open"));
+        }
+      });
+
+      if (checked && checked.getAttribute("data-reveal")) {
+        const nested = document.querySelector(`[data-reveal-panel="${checked.getAttribute("data-reveal")}"]`);
+        nested?.querySelectorAll("[data-reveal-group]").forEach((nestedGroup) => {
+          nestedGroup.dispatchEvent(new Event("change"));
+        });
+      }
+    };
+    group.addEventListener("change", sync);
+    sync();
+  });
+
+  const bindUploadZone = (zone, fileInput, uploadList) => {
+    if (!zone || !fileInput || !uploadList) return;
+    const formatSize = (bytes) => {
+      if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} МБ`;
+      return `${Math.max(1, Math.round(bytes / 1024))} КБ`;
+    };
+    const addFiles = (files) => {
+      [...files].forEach((file) => {
+        const li = document.createElement("li");
+        const meta = document.createElement("span");
+        meta.className = "upload-list__meta";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "upload-list__name";
+        nameEl.textContent = file.name;
+
+        const sizeEl = document.createElement("span");
+        sizeEl.className = "upload-list__size";
+        sizeEl.textContent = formatSize(file.size);
+
+        meta.append(nameEl, sizeEl);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "upload-list__remove";
+        removeBtn.setAttribute("aria-label", `Удалить файл ${file.name}`);
+        removeBtn.textContent = "×";
+        removeBtn.addEventListener("click", () => li.remove());
+
+        li.append(meta, removeBtn);
+        uploadList.appendChild(li);
+      });
     };
 
-    document.querySelectorAll('a[href$=".html"]').forEach((link) => {
-      const href = link.getAttribute("href") || "";
-      if (href === "index.html") return;
-      link.addEventListener("click", (e) => {
+    zone.addEventListener("click", () => fileInput.click());
+    zone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        const heading = link.querySelector("h3")?.textContent?.trim();
-        const label = heading || link.textContent.replace(/[→▾↗]/g, "").trim() || href;
-        showToast(label);
-      });
+        fileInput.click();
+      }
+    });
+    fileInput.addEventListener("change", () => {
+      addFiles(fileInput.files);
+      fileInput.value = "";
+    });
+    zone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      zone.classList.add("dragover");
+    });
+    zone.addEventListener("dragleave", () => zone.classList.remove("dragover"));
+    zone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      zone.classList.remove("dragover");
+      if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files);
+    });
+  };
+
+  bindUploadZone(
+    document.querySelector(".upload-zone:not(#profile-upload-zone)"),
+    document.querySelector("#docs"),
+    document.querySelector("#docs-upload-list")
+  );
+
+  const applyForm = document.querySelector("#apply-form");
+  if (applyForm) {
+    applyForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const successBox = document.querySelector("#apply-success");
+      if (successBox) {
+        successBox.hidden = false;
+        successBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
     });
   }
+
+  /* ------------------------------------------------------------------
+     9. Graceful notice for unbuilt subpages while remaining pages roll out
+  ------------------------------------------------------------------ */
+  const toast = document.querySelector("#concept-toast");
+  let toastTimer = null;
+
+  const showToast = (label) => {
+    if (!toast) return;
+    toast.innerHTML = `<strong>Страница в разработке:</strong> раздел «${label}» будет готов на следующем этапе.`;
+    toast.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 3600);
+  };
+
+  document.querySelectorAll('a[href*=".html"]').forEach((link) => {
+    const rawHref = link.getAttribute("href") || "";
+    if (/^https?:\/\//i.test(rawHref)) return;
+    const cleanFile = rawHref.split("#")[0].split("?")[0].split("/").pop().toLowerCase();
+    if (!cleanFile || BUILT_PAGES.has(cleanFile)) return;
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const heading = link.querySelector("h3")?.textContent?.trim();
+      const label = heading || link.textContent.replace(/[→▾↗]/g, "").trim() || cleanFile;
+      showToast(label);
+    });
+  });
 })();

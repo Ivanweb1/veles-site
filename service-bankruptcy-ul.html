@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Банкротство юридических лиц — Велес</title>
+  <meta name="description" content="Сопровождение банкротства юридических лиц: анализ задолженности, активы, документы, контроль этапов и оплат в личном кабинете." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Frosted Dark-Glass Floating Header -->
+  <header class="site-header" id="site-header">
+    <div class="nav-shell">
+      <nav class="nav-left" aria-label="Основная навигация">
+        <a class="nav-mob-portal" href="login.html" aria-label="Личный кабинет" title="Личный кабинет">
+          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm0 2c-3.8 0-6.5 1.9-6.5 4.2 0 .4.3.8.8.8h11.4c.5 0 .8-.4.8-.8 0-2.3-2.7-4.2-6.5-4.2Z" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Главная</a></li>
+          <li><a class="active" href="services.html">Услуги</a></li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+              О компании
+              <span class="nav-caret" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+            <ul class="nav-dropdown">
+              <li><a href="about.html">О компании</a></li>
+              <li><a href="certification.html">Аттестация</a></li>
+              <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+          </li>
+          <li><a href="news.html">Новости</a></li>
+        </ul>
+      </nav>
+
+      <a class="brand brand--center" href="index.html" aria-label="Велес — на главную">
+        <img class="brand__mark" src="assets/img/logo-veles.png" alt="Велес" width="70" height="44" />
+      </a>
+
+      <div class="nav-right">
+        <div class="nav-actions">
+          <a class="nav-portal-link" href="login.html">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm0 2c-3.8 0-6.5 1.9-6.5 4.2 0 .4.3.8.8.8h11.4c.5 0 .8-.4.8-.8 0-2.3-2.7-4.2-6.5-4.2Z" stroke="currentColor" stroke-width="1.5"/></svg>
+            Личный кабинет
+          </a>
+          <a class="btn btn-primary btn--sm" href="#request-form">
+            Оставить заявку
+            <span class="btn__icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <ul class="mobile-drawer__links">
+        <li><a href="index.html">Главная</a></li>
+        <li><a class="active" href="services.html">Услуги</a></li>
+        <li>
+          <a href="about.html">О компании</a>
+          <div class="mobile-drawer__sub">
+            <a href="certification.html">Аттестация</a>
+            <a href="contacts.html">Контакты</a>
+          </div>
+        </li>
+        <li><a href="news.html">Новости</a></li>
+      </ul>
+      <div class="mobile-drawer__actions">
+        <a class="btn btn-dark-ghost btn--plain btn--sm" href="login.html">Личный кабинет</a>
+        <a class="btn btn-primary btn--sm" href="#request-form">
+          Оставить заявку
+          <span class="btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. SERVICE HERO BANNER -->
+    <section class="service-hero" aria-label="Банкротство юридических лиц">
+      <div class="service-hero__media">
+        <img
+          src="assets/img/11-service-ul-banner.jpg"
+          onerror="this.onerror=null;this.src='assets/img/04-service-ul.jpg';"
+          alt="Офисное здание компании — банкротство юридических лиц"
+          width="1920"
+          height="1080"
+        />
+      </div>
+      <div class="service-hero__shade" aria-hidden="true"></div>
+
+      <div class="container service-hero__inner">
+        <div class="service-hero__copy">
+          <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+            <a href="services.html">Услуги</a>
+            <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+            <span class="breadcrumbs__current">Банкротство юрлиц</span>
+          </nav>
+          <span class="kicker">Услуга · 02</span>
+          <h1 class="service-hero__title">Банкротство <em>юридических лиц</em></h1>
+          <p class="service-hero__lead">
+            Сопровождение процедуры для компаний: анализ задолженности, документы, этапы дела и контроль в личном кабинете.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn-primary" href="#request-form">
+              Оставить заявку
+              <span class="btn__icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
+            <a class="btn btn-dark-ghost btn--plain" href="service-bankruptcy-fl.html">Для физических лиц</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT SERVICE & HOW TO START -->
+    <section class="section section--white">
+      <div class="container">
+        <div class="service-overview" data-reveal>
+          <div class="overview-card">
+            <span class="kicker">Об услуге</span>
+            <h2>Что из себя представляет <em>банкротство юрлица</em></h2>
+            <p class="overview-card__lead">
+              Помогаем организации пройти процедуру цивилизованно: фиксируем ситуацию, готовим документы,
+              сопровождаем этапы и даём руководству прозрачную картину по статусу и оплатам.
+            </p>
+            <ul class="overview-points">
+              <li class="overview-point">
+                <span class="overview-point__num">01</span>
+                <span class="overview-point__text">Разбор долгов, активов и рисков компании</span>
+              </li>
+              <li class="overview-point">
+                <span class="overview-point__num">02</span>
+                <span class="overview-point__text">Подготовка комплекта документов по организации</span>
+              </li>
+              <li class="overview-point">
+                <span class="overview-point__num">03</span>
+                <span class="overview-point__text">Ведение этапов процедуры и коммуникация с кредиторами</span>
+              </li>
+              <li class="overview-point">
+                <span class="overview-point__num">04</span>
+                <span class="overview-point__text">Статусы, файлы и счета — в личном кабинете контактного лица</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="start-card">
+            <div>
+              <span class="kicker">Первый шаг</span>
+              <h2>Как начать</h2>
+              <p>
+                Заполните анкету по организации — мы рассмотрим заявку и свяжемся с контактным лицом.
+                Оплата — после согласования.
+              </p>
+            </div>
+            <div class="start-card__foot">
+              <span class="start-card__meta">Конфиденциально · Без предоплаты</span>
+              <a class="btn btn-primary" href="#request-form">
+                Перейти к анкете
+                <span class="btn__icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. APPLICATION FORM -->
+    <section class="section section--linen" id="request-form">
+      <div class="container">
+        <div class="form-head" data-reveal>
+          <div>
+            <span class="kicker">Анкета на рассмотрение</span>
+            <h2 class="mixed-heading">Заявка для <em>юридического лица</em></h2>
+          </div>
+          <nav class="form-nav-pills" aria-label="Разделы анкеты">
+            <a class="form-nav-pill" href="#ul-company"><span>01</span> Организация</a>
+            <a class="form-nav-pill" href="#ul-contact"><span>02</span> Контакт</a>
+            <a class="form-nav-pill" href="#ul-finance"><span>03</span> Финансы</a>
+            <a class="form-nav-pill" href="#ul-bank"><span>04</span> Реквизиты</a>
+            <a class="form-nav-pill" href="#ul-extra"><span>05</span> Дополнительно</a>
+            <a class="form-nav-pill" href="#ul-docs"><span>06</span> Документы</a>
+          </nav>
+        </div>
+
+        <div class="service-form-layout">
+          <form class="app-form" id="apply-form">
+            <input type="hidden" name="service" value="Банкротство юридического лица" />
+
+            <!-- 01. Данные организации -->
+            <div class="form-section" id="ul-company">
+              <div class="form-section__head">
+                <span class="form-section__num">01</span>
+                <h3 class="form-section__title">Данные организации</h3>
+              </div>
+
+              <label class="form-field">
+                Наименование организации
+                <input type="text" name="company_name" required placeholder="ООО «Пример»" />
+              </label>
+
+              <div class="form-row">
+                <label class="form-field">
+                  ИНН
+                  <input type="text" name="inn" required placeholder="10 цифр" />
+                </label>
+                <label class="form-field">
+                  ОГРН
+                  <input type="text" name="ogrn" required placeholder="13 цифр" />
+                </label>
+              </div>
+
+              <label class="form-field">
+                Юридический адрес
+                <input type="text" name="legal_address" required placeholder="Индекс, регион, город, улица, дом" />
+              </label>
+
+              <label class="form-field">
+                Фактический адрес
+                <span class="field-hint">Если совпадает с юридическим — укажите «совпадает»</span>
+                <input type="text" name="actual_address" required placeholder="Адрес ведения деятельности" />
+              </label>
+
+              <label class="form-field">
+                Примерная сумма задолженности
+                <input type="text" name="debt_amount" required placeholder="Например: 5 000 000 ₽" />
+              </label>
+            </div>
+
+            <!-- 02. Контактное лицо -->
+            <div class="form-section" id="ul-contact">
+              <div class="form-section__head">
+                <span class="form-section__num">02</span>
+                <h3 class="form-section__title">Контактное лицо</h3>
+              </div>
+
+              <div class="form-row">
+                <label class="form-field">
+                  ФИО контактного лица
+                  <input type="text" name="contact_name" required placeholder="Иванов Иван Иванович" autocomplete="name" />
+                </label>
+                <label class="form-field">
+                  Должность
+                  <input type="text" name="contact_position" required placeholder="Генеральный директор / бухгалтер" />
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label class="form-field">
+                  Телефон
+                  <input type="tel" name="phone" required placeholder="+7 (___) ___-__-__" autocomplete="tel" />
+                </label>
+                <label class="form-field">
+                  Электронная почта
+                  <input type="email" name="email" required placeholder="company@example.com" autocomplete="email" />
+                </label>
+              </div>
+            </div>
+
+            <!-- 03. Финансовое состояние -->
+            <div class="form-section" id="ul-finance">
+              <div class="form-section__head">
+                <span class="form-section__num">03</span>
+                <h3 class="form-section__title">Финансовое состояние</h3>
+              </div>
+
+              <label class="form-field">
+                Основной вид деятельности
+                <input type="text" name="activity" required placeholder="Например: оптовая торговля" />
+              </label>
+
+              <div class="form-row">
+                <label class="form-field">
+                  Численность сотрудников
+                  <input type="text" name="employees" required placeholder="Например: 12" />
+                </label>
+                <label class="form-field">
+                  Среднемесячная выручка
+                  <input type="text" name="revenue" required placeholder="Например: 800 000 ₽" />
+                </label>
+              </div>
+
+              <div class="choice-list choice-list--two" data-reveal-group="has_assets">
+                <label class="choice-item">
+                  <input type="radio" name="has_assets" value="yes" required data-reveal="assets-yes" />
+                  <div class="choice-item__copy">
+                    <strong>Есть имущество / активы</strong>
+                    <span>Недвижимость, техника, транспорт, дебиторка</span>
+                  </div>
+                </label>
+                <label class="choice-item">
+                  <input type="radio" name="has_assets" value="no" />
+                  <div class="choice-item__copy">
+                    <strong>Существенных активов нет</strong>
+                  </div>
+                </label>
+              </div>
+
+              <div class="field-reveal" data-reveal-panel="assets-yes">
+                <label class="form-field">
+                  Кратко об имуществе и активах
+                  <textarea name="assets_details" rows="2" placeholder="Что есть на балансе, ориентировочная стоимость"></textarea>
+                </label>
+              </div>
+            </div>
+
+            <!-- 04. Банковские реквизиты -->
+            <div class="form-section" id="ul-bank">
+              <div class="form-section__head">
+                <span class="form-section__num">04</span>
+                <h3 class="form-section__title">Банковские реквизиты</h3>
+              </div>
+
+              <div class="choice-list choice-list--two" data-reveal-group="bank_accounts">
+                <label class="choice-item">
+                  <input type="radio" name="bank_accounts" value="yes" required data-reveal="bank-yes" />
+                  <div class="choice-item__copy">
+                    <strong>Есть расчётные счета</strong>
+                    <span>Укажите банк и номер счёта</span>
+                  </div>
+                </label>
+                <label class="choice-item">
+                  <input type="radio" name="bank_accounts" value="no" />
+                  <div class="choice-item__copy">
+                    <strong>Счетов нет / заблокированы</strong>
+                  </div>
+                </label>
+              </div>
+
+              <div class="field-reveal" data-reveal-panel="bank-yes">
+                <div class="form-row">
+                  <label class="form-field">
+                    Банк
+                    <input type="text" name="bank_name" placeholder="Название банка" />
+                  </label>
+                  <label class="form-field">
+                    Расчётный счёт
+                    <input type="text" name="bank_account" placeholder="20 цифр" />
+                  </label>
+                </div>
+              </div>
+
+              <label class="form-field">
+                Даты типичных поступлений / платежей
+                <input type="text" name="payment_dates" required placeholder="Например: зарплата 10 числа, аренда 5 числа" />
+              </label>
+            </div>
+
+            <!-- 05. Дополнительно -->
+            <div class="form-section" id="ul-extra">
+              <div class="form-section__head">
+                <span class="form-section__num">05</span>
+                <h3 class="form-section__title">Дополнительно</h3>
+              </div>
+
+              <div class="choice-list choice-list--two" data-reveal-group="enforcement">
+                <label class="choice-item">
+                  <input type="radio" name="enforcement" value="yes" required data-reveal="enf-yes" />
+                  <div class="choice-item__copy">
+                    <strong>Есть исполнительные производства / аресты</strong>
+                  </div>
+                </label>
+                <label class="choice-item">
+                  <input type="radio" name="enforcement" value="no" />
+                  <div class="choice-item__copy">
+                    <strong>Исполнительных производств нет</strong>
+                  </div>
+                </label>
+              </div>
+
+              <div class="field-reveal" data-reveal-panel="enf-yes">
+                <label class="form-field">
+                  Кратко о производствах
+                  <textarea name="enforcement_details" rows="2" placeholder="Кто взыскатель, сумма, что арестовано"></textarea>
+                </label>
+              </div>
+
+              <label class="form-field">
+                Комментарий к ситуации
+                <textarea name="comment" rows="3" placeholder="Основные кредиторы, причины неплатёжеспособности"></textarea>
+              </label>
+            </div>
+
+            <!-- 06. Документы организации (необязательно) -->
+            <div class="form-section" id="ul-docs">
+              <div class="form-section__head">
+                <span class="form-section__num">06</span>
+                <h3 class="form-section__title">Документы организации (необязательно)</h3>
+              </div>
+              <p class="field-hint" style="margin-top: -8px;">
+                Можно прикрепить баланс, список кредиторов или выписку ЕГРЮЛ сейчас — либо загрузить позже в личном кабинете.
+              </p>
+
+              <div class="upload-zone" role="button" tabindex="0" aria-label="Загрузить документы организации">
+                <span class="upload-zone__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 16V5m0 0-4 4m4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M4 16.5v1A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5v-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <strong>Перетащите файлы сюда или нажмите для выбора</strong>
+                <span>PDF, JPG, PNG, DOC, XLS · можно добавить несколько файлов</span>
+              </div>
+              <input type="file" id="docs" name="docs" multiple hidden accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx" />
+              <ul class="upload-list" id="docs-upload-list" aria-live="polite"></ul>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-submit-bar">
+              <p class="form-consent">
+                Отправляя анкету, вы соглашаетесь с
+                <a href="privacy.html">Политикой конфиденциальности</a>.
+                Оплата на этом шаге не требуется.
+              </p>
+              <button class="btn btn-primary" type="submit">
+                Отправить заявку
+                <span class="btn__icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="form-success" id="apply-success" hidden role="status" aria-live="polite">
+              <span class="form-success__badge">Заявка принята</span>
+              <h3>Спасибо! Анкета по организации получена</h3>
+              <p>Заявка принята. Мы свяжемся с контактным лицом для уточнения деталей.</p>
+            </div>
+          </form>
+
+          <!-- Sticky Sidebar -->
+          <aside class="sticky-aside">
+            <div class="aside-card">
+              <h2>Что будет дальше</h2>
+              <p>После отправки анкеты специалист проверит данные по организации и свяжется с вами.</p>
+              <ol class="aside-steps">
+                <li><span class="aside-steps__num">01</span>Анализ ситуации компании</li>
+                <li><span class="aside-steps__num">02</span>Уточнение документов</li>
+                <li><span class="aside-steps__num">03</span>Доступ в личный кабинет</li>
+                <li><span class="aside-steps__num">04</span>Оплата после согласования</li>
+              </ol>
+            </div>
+
+            <div class="aside-switcher">
+              <p>Оформляете банкротство как физическое лицо?</p>
+              <a class="btn btn-dark-ghost btn--plain btn--sm" href="service-bankruptcy-fl.html">
+                Нужна форма для физлица →
+              </a>
+            </div>
+
+            <button class="aside-chat-btn" type="button" data-open-chat>
+              Есть вопрос по анкете? Написать в чат →
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-crest">
+        <a class="footer-brand" href="index.html" aria-label="Велес — на главную">
+          <img class="footer-brand__mark" src="assets/img/logo-veles.png" alt="Велес" width="136" height="88" />
+        </a>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col footer-col--lead">
+          <h4>О сервисе</h4>
+          <p class="footer-desc">
+            Онлайн-сервис по банкротству: заявка, поддержка и личный кабинет.
+          </p>
+          <a class="btn btn-primary btn--sm" href="apply.html">
+            Оставить заявку
+            <span class="btn__icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Разделы</h4>
+          <ul>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="about.html">О компании</a></li>
+            <li><a href="certification.html">Аттестация</a></li>
+            <li><a href="news.html">Новости</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Услуги и кабинет</h4>
+          <ul>
+            <li><a href="service-bankruptcy-fl.html">Банкротство физлиц</a></li>
+            <li><a href="service-bankruptcy-ul.html">Банкротство юрлиц</a></li>
+            <li><a href="index.html#quiz">Экспресс-оценка</a></li>
+            <li><a href="login.html">Личный кабинет</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col--contacts">
+          <h4>Связь</h4>
+          <a class="footer-phone" href="tel:+70000000000">+7 (000) 000-00-00</a>
+          <a class="footer-email" href="mailto:info@veles.example">info@veles.example</a>
+          <p class="footer-hours">Пн–Пт, 10:00–19:00</p>
+          <button class="footer-chat-link" id="footer-open-chat" type="button">
+            Открыть онлайн-чат <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom__copy">
+          <span>© 2026 Велес</span>
+          <span class="footer-bottom__sep" aria-hidden="true">·</span>
+          <span>Все права защищены</span>
+        </div>
+        <a class="footer-policy" href="privacy.html">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COOKIE CONSENT BANNER -->
+  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Уведомление о файлах cookie">
+    <p class="cookie-banner__text">
+      Мы используем файлы cookie для корректной работы сайта. Подробнее — в
+      <a href="privacy.html">Политике конфиденциальности</a>.
+    </p>
+    <button class="btn btn-primary btn--plain btn--sm cookie-banner__btn" id="cookie-accept" type="button">
+      Принять
+    </button>
+  </div>
+
+  <!-- ONLINE CHAT WIDGET -->
+  <div class="chat-widget">
+    <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Онлайн-чат Велес">
+      <div class="chat-head">
+        <span class="chat-head__status">
+          <span class="chat-head__dot" aria-hidden="true"></span>
+          Онлайн-чат Велес
+        </span>
+        <button type="button" class="chat-close" id="chat-close" aria-label="Закрыть чат">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8m0-8-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="chat-body" id="chat-body">
+        <div class="bubble bot">Поможем заполнить анкету по банкротству юрлица.</div>
+      </div>
+      <form class="chat-form" id="chat-form">
+        <input type="text" placeholder="Ваше сообщение..." aria-label="Сообщение" />
+        <button class="btn btn-primary btn--plain btn--sm" type="submit" aria-label="Отправить">→</button>
+      </form>
+    </div>
+    <button class="chat-toggle" id="chat-toggle" type="button" aria-label="Открыть онлайн-чат" aria-expanded="false" aria-controls="chat-panel">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8A2.5 2.5 0 0 1 17.5 17H9.6l-4.2 3.2A.75.75 0 0 1 4.2 19.6V17H6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8.5 9.5h7M8.5 12.8h4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="concept-toast" id="concept-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
