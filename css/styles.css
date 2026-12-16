@@ -3190,7 +3190,8 @@ body.page--light-top .site-header .nav-shell {
 
 .guidance-banner p {
   margin: 0;
-  max-width: 56ch;
+  max-width: 66ch;
+  text-wrap: balance;
   font-size: 15px;
   color: var(--ink-on-dark-muted);
 }
