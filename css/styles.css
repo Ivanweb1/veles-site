@@ -3474,6 +3474,7 @@ body.page--light-top .site-header .nav-shell {
 
 .form-field input[type="text"],
 .form-field input[type="email"],
+.form-field input[type="password"],
 .form-field input[type="tel"],
 .form-field input[type="date"],
 .form-field input[type="number"],
