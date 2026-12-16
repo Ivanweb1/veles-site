@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Личный кабинет — Велес</title>
   <meta name="description" content="Личный кабинет клиента Велес: ход процедуры, контакты менеджера, документы компании, график платежей, профиль и загрузка файлов." />
+  <meta name="theme-color" content="#0b1a2a" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" /></noscript>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261216" />
 </head>
 <body class="page--light-top">
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
   <!-- Cabinet Frosted Dark-Glass Floating Header -->
   <header class="site-header" id="site-header">
@@ -28,7 +35,7 @@
       </nav>
 
       <a class="brand brand--center" href="index.html" aria-label="Велес — на главную">
-        <img class="brand__mark" src="assets/img/logo-veles.png" alt="Велес" width="70" height="44" />
+        <img class="brand__mark" src="assets/img/logo-veles.png" alt="Велес" width="70" height="44" decoding="async" />
       </a>
 
       <div class="nav-right nav-right--cab">
@@ -48,7 +55,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- 1. PAGE HERO -->
     <section class="page-hero" aria-label="Личный кабинет">
       <div class="container">
@@ -96,7 +103,7 @@
 
             <div class="side-nav__group">
               <span class="side-nav__label">По делу</span>
-              <a class="active" href="#case">Ход дела</a>
+              <a class="active" aria-current="page" href="#case">Ход дела</a>
               <a href="#company-docs">Документы компании</a>
               <a href="#payments">Оплаты</a>
             </div>
@@ -452,7 +459,7 @@
     <div class="container">
       <div class="footer-crest">
         <a class="footer-brand" href="index.html" aria-label="Велес — на главную">
-          <img class="footer-brand__mark" src="assets/img/logo-veles.png" alt="Велес" width="136" height="88" />
+          <img class="footer-brand__mark" src="assets/img/logo-veles.png" alt="Велес" width="136" height="88" loading="lazy" decoding="async" />
         </a>
       </div>
 
@@ -543,6 +550,6 @@
 
   <div class="concept-toast" id="concept-toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261216" defer></script>
 </body>
 </html>

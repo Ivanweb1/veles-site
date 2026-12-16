@@ -5,12 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Услуги — Велес</title>
   <meta name="description" content="Две услуги Велес: банкротство физических и юридических лиц. Заявка на рассмотрение без предоплаты, оплата после согласования в личном кабинете." />
+  <meta name="theme-color" content="#0b1a2a" />
+  <link rel="canonical" href="https://ivanweb1.github.io/veles-site/services.html" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="Велес" />
+  <meta property="og:title" content="Услуги — Велес" />
+  <meta property="og:description" content="Две услуги Велес: банкротство физических и юридических лиц. Заявка на рассмотрение без предоплаты, оплата после согласования в личном кабинете." />
+  <meta property="og:url" content="https://ivanweb1.github.io/veles-site/services.html" />
+  <meta property="og:image" content="https://ivanweb1.github.io/veles-site/assets/img/03-service-fl.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" /></noscript>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261216" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://ivanweb1.github.io/veles-site/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Услуги",
+      "item": "https://ivanweb1.github.io/veles-site/services.html"
+    }
+  ]
+}
+  </script>
 </head>
 <body class="page--light-top">
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
   <!-- Frosted Dark-Glass Floating Header -->
   <header class="site-header" id="site-header">
@@ -21,7 +56,7 @@
         </a>
         <ul class="nav-links">
           <li><a href="index.html">Главная</a></li>
-          <li><a class="active" href="services.html">Услуги</a></li>
+          <li><a class="active" aria-current="page" href="services.html">Услуги</a></li>
           <li class="nav-item has-dropdown">
             <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
               О компании
@@ -40,7 +75,7 @@
       </nav>
 
       <a class="brand brand--center" href="index.html" aria-label="Велес — на главную">
-        <img class="brand__mark" src="assets/img/logo-veles.png" alt="Велес" width="70" height="44" />
+        <img class="brand__mark" src="assets/img/logo-veles.png" alt="Велес" width="70" height="44" decoding="async" />
       </a>
 
       <div class="nav-right">
@@ -68,7 +103,7 @@
     <div class="mobile-drawer" id="mobile-drawer">
       <ul class="mobile-drawer__links">
         <li><a href="index.html">Главная</a></li>
-        <li><a class="active" href="services.html">Услуги</a></li>
+        <li><a class="active" aria-current="page" href="services.html">Услуги</a></li>
         <li>
           <a href="about.html">О компании</a>
           <div class="mobile-drawer__sub">
@@ -90,7 +125,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- 1. PAGE HERO -->
     <section class="page-hero" aria-label="Каталог услуг">
       <div class="container">
@@ -119,7 +154,7 @@
         <div class="catalog-grid" data-reveal>
           <article class="catalog-card">
             <div class="catalog-card__media">
-              <img src="assets/img/03-service-fl.jpg" alt="Банкротство физических лиц" width="1600" height="1000" />
+              <img src="assets/img/03-service-fl.jpg" alt="Банкротство физических лиц" width="1200" height="750" fetchpriority="high" decoding="async" />
             </div>
             <div class="catalog-card__body">
               <h2>Банкротство физических лиц</h2>
@@ -145,7 +180,7 @@
 
           <article class="catalog-card">
             <div class="catalog-card__media">
-              <img src="assets/img/04-service-ul.jpg" alt="Банкротство юридических лиц" width="1600" height="1000" />
+              <img src="assets/img/04-service-ul.jpg" alt="Банкротство юридических лиц" width="1200" height="750" decoding="async" />
             </div>
             <div class="catalog-card__body">
               <h2>Банкротство юридических лиц</h2>
@@ -202,7 +237,7 @@
     <div class="container">
       <div class="footer-crest">
         <a class="footer-brand" href="index.html" aria-label="Велес — на главную">
-          <img class="footer-brand__mark" src="assets/img/logo-veles.png" alt="Велес" width="136" height="88" />
+          <img class="footer-brand__mark" src="assets/img/logo-veles.png" alt="Велес" width="136" height="88" loading="lazy" decoding="async" />
         </a>
       </div>
 
@@ -304,6 +339,6 @@
 
   <div class="concept-toast" id="concept-toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261216" defer></script>
 </body>
 </html>
