@@ -4289,9 +4289,10 @@ body.page--light-top .site-header .nav-shell {
   padding-top: 18px;
   border-top: 1px solid var(--line);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
 }
 
 .cert-card__status {
@@ -5245,6 +5246,7 @@ a.contact-list__value:hover {
   scroll-margin-top: 104px;
   display: grid;
   gap: 18px;
+  min-width: 0;
 }
 
 .cabinet-zone__head {
@@ -5363,6 +5365,7 @@ a.contact-list__value:hover {
   border-radius: var(--radius-lg);
   padding: clamp(22px, 2.8vw, 32px);
   box-shadow: var(--shadow-sm);
+  min-width: 0;
 }
 
 .case-meta {
@@ -5826,5 +5829,293 @@ a.contact-list__value:hover {
   .case-next .btn {
     width: 100%;
     justify-content: space-between;
+  }
+}
+
+/* ==========================================================================
+   12. SMALL-MOBILE HARDENING (320px – 480px) ACROSS ALL 16 PAGES
+   ========================================================================== */
+
+/* Prevent grid-item blowout from wide children (tables, URLs, filenames) */
+.app-form,
+.article-card,
+.editorial-card,
+.overview-card,
+.start-card,
+.auth-card,
+.auth-info,
+.contact-panel,
+.cab-table-wrap,
+.manager-card,
+.aside-card,
+.aside-switcher {
+  min-width: 0;
+}
+
+.contact-list__value,
+.manager-meta a,
+.profile-doc__file {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --gutter: 14px;
+  }
+
+  .section {
+    padding-block: 48px;
+  }
+
+  .page-hero {
+    padding: 102px 0 24px;
+  }
+
+  /* Compact Floating Header for 320px–480px */
+  .site-header {
+    top: 10px;
+  }
+
+  .site-header.is-scrolled {
+    top: 8px;
+  }
+
+  .nav-shell {
+    padding: 7px 10px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .brand--center {
+    padding: 0 2px;
+  }
+
+  .brand__mark {
+    height: 36px;
+  }
+
+  .nav-toggle,
+  .nav-mob-portal {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Cabinet header: keep clean 3-item fit down to 320px */
+  .nav-back-link {
+    padding: 7px 8px;
+    gap: 5px;
+    font-size: 13px;
+  }
+
+  .nav-logout-link {
+    min-height: 38px;
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .nav-logout-link span {
+    display: none;
+  }
+
+  /* Typography safe for long Russian words at 320px (292px inner width) */
+  .hero__title {
+    font-size: clamp(1.85rem, 9vw, 2.45rem);
+  }
+
+  .page-hero__title,
+  .service-hero__title {
+    font-size: clamp(1.62rem, 7.6vw, 2.15rem);
+    overflow-wrap: break-word;
+  }
+
+  .article-hero__title {
+    font-size: clamp(1.52rem, 7.2vw, 2rem);
+    overflow-wrap: break-word;
+  }
+
+  .mixed-heading {
+    font-size: clamp(1.55rem, 7.2vw, 2rem);
+    overflow-wrap: break-word;
+  }
+
+  .centered-head--wide .mixed-heading {
+    font-size: clamp(1.5rem, 6.8vw, 1.95rem);
+  }
+
+  /* Allow long CTA labels to wrap cleanly instead of overflowing 320px cards */
+  .btn {
+    white-space: normal;
+    text-align: left;
+    line-height: 1.2;
+    min-height: 46px;
+    padding: 9px 10px 9px 16px;
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .btn--plain {
+    text-align: center;
+    padding: 10px 16px;
+  }
+
+  .btn--sm {
+    min-height: 38px;
+    padding: 7px 8px 7px 13px;
+    font-size: 13px;
+  }
+
+  .btn--sm.btn--plain {
+    padding: 7px 13px;
+  }
+
+  /* Hero CTA stack cleanly full-width */
+  .hero__cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__cta .btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hero__cta .btn--plain {
+    justify-content: center;
+  }
+
+  .hero__inner {
+    padding-block: 282px 34px;
+  }
+
+  .service-hero__inner {
+    padding-block: 248px 32px;
+  }
+
+  .article-hero__inner {
+    padding-block: 232px 32px;
+  }
+
+  /* Compact card paddings on 320px–480px */
+  .quiz-panel-card,
+  .app-form,
+  .overview-card,
+  .start-card,
+  .aside-card,
+  .aside-switcher,
+  .editorial-card,
+  .company-tile,
+  .cert-card,
+  .contact-panel,
+  .article-card,
+  .auth-card,
+  .auth-info,
+  .cab-panel,
+  .manager-card,
+  .guidance-banner,
+  .catalog-card__body {
+    padding: 20px 16px;
+  }
+
+  .quiz-answer-btn {
+    padding: 14px 13px;
+    gap: 10px;
+    font-size: 14.5px;
+  }
+
+  .quiz-answer-btn__key {
+    width: 26px;
+    height: 26px;
+    font-size: 12.5px;
+  }
+
+  .quiz-answer-btn__arrow {
+    width: 24px;
+    height: 24px;
+  }
+
+  .service-tab {
+    font-size: 12.5px;
+    padding: 10px 6px;
+  }
+
+  .focus-item {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  .focus-item__left {
+    gap: 12px;
+  }
+
+  .focus-item__title {
+    font-size: 15px;
+  }
+
+  .field-reveal {
+    padding: 14px 12px;
+  }
+
+  .choice-item {
+    padding: 13px 13px;
+    gap: 10px;
+  }
+
+  .upload-zone {
+    padding: 22px 14px;
+  }
+
+  .auth-info__foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .auth-info__foot .btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .cab-doc-row {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px;
+  }
+
+  .cab-table {
+    min-width: 500px;
+    font-size: 13.5px;
+  }
+
+  .cab-table td,
+  .cab-table th {
+    padding-inline: 8px;
+  }
+
+  .profile-summary__item,
+  .kpi-card {
+    padding: 15px 16px;
+  }
+
+  .map-card {
+    min-height: 280px;
+  }
+
+  /* Compact 2-column footer safe at 320px */
+  .footer-grid {
+    gap: 20px 14px;
+  }
+
+  .footer-col a {
+    font-size: 13.5px;
+  }
+
+  .footer-bottom {
+    gap: 8px 16px;
+    font-size: 12.5px;
+  }
+
+  /* Prevent cookie banner & chat toggle overlap at 320px */
+  body.has-cookie-banner .chat-widget {
+    bottom: 178px;
   }
 }
