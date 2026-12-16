@@ -3105,8 +3105,8 @@ body.page--light-top .site-header .nav-shell {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px 16px;
+  justify-content: flex-start;
+  gap: 12px;
 }
 
 .catalog-card__note {
@@ -4019,6 +4019,11 @@ body.page--light-top .site-header .nav-shell {
   .guidance-banner__actions .btn {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .catalog-card__foot .btn--plain,
+  .guidance-banner__actions .btn--plain {
+    justify-content: center;
   }
 
   .guidance-banner__actions {
