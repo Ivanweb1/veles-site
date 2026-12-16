@@ -9,6 +9,11 @@
     "about.html",
     "certification.html",
     "contacts.html",
+    "news.html",
+    "news-bankruptcy-stages.html",
+    "news-installment.html",
+    "news-case.html",
+    "news-documents.html",
   ]);
 
   /* ------------------------------------------------------------------
