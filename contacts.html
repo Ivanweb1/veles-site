@@ -120,66 +120,14 @@
       <div class="container">
         <div class="contacts-split" data-reveal>
           <div class="map-card" aria-label="Карта офиса Велес">
-            <svg class="map-card__canvas" viewBox="0 0 720 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <radialGradient id="mapGlow" cx="52%" cy="42%" r="48%">
-                  <stop offset="0%" stop-color="#d19938" stop-opacity="0.22" />
-                  <stop offset="55%" stop-color="#12253a" stop-opacity="0.1" />
-                  <stop offset="100%" stop-color="#0b1a2a" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-              <rect width="720" height="520" fill="#0b1a2a" />
-              <!-- Architectural City Blocks -->
-              <g fill="#12253a" opacity="0.62">
-                <rect x="34" y="28" width="124" height="82" rx="6" />
-                <rect x="186" y="20" width="142" height="90" rx="6" />
-                <rect x="358" y="34" width="136" height="76" rx="6" />
-                <rect x="524" y="22" width="160" height="88" rx="6" />
-                <rect x="46" y="138" width="112" height="106" rx="6" />
-                <rect x="188" y="138" width="140" height="104" rx="6" />
-                <rect x="358" y="140" width="136" height="100" rx="6" />
-                <rect x="524" y="138" width="154" height="106" rx="6" />
-                <rect x="38" y="274" width="120" height="114" rx="6" />
-                <rect x="188" y="272" width="140" height="116" rx="6" />
-                <rect x="358" y="270" width="136" height="118" rx="6" />
-                <rect x="524" y="274" width="160" height="114" rx="6" />
-              </g>
-              <!-- Street Network -->
-              <g fill="none" stroke="rgba(245, 243, 238, 0.14)" stroke-width="1.5">
-                <path d="M0 124 H720" />
-                <path d="M0 256 H720" />
-                <path d="M0 402 H720" />
-                <path d="M172 0 V520" />
-                <path d="M342 0 V520" />
-                <path d="M510 0 V520" />
-              </g>
-              <!-- Primary Avenues -->
-              <g fill="none" stroke="rgba(232, 198, 115, 0.28)" stroke-width="2.5">
-                <path d="M0 256 L342 256 L510 124 L720 124" />
-                <path d="M342 0 V520" />
-              </g>
-              <rect width="720" height="520" fill="url(#mapGlow)" />
-              <!-- Office Pin -->
-              <g transform="translate(342, 224)">
-                <circle r="44" fill="rgba(209, 153, 56, 0.12)" />
-                <circle r="24" fill="rgba(209, 153, 56, 0.24)" stroke="rgba(232, 198, 115, 0.55)" stroke-width="1.2" />
-                <circle r="9" fill="#e8c673" />
-                <circle r="3.5" fill="#0b1a2a" />
-              </g>
-            </svg>
-
-            <div class="map-card__badge">
-              <div>
-                <strong>Карта офиса · Велес</strong>
-                <span>г. Москва, ул. Примерная, д. 1, офис 101</span>
-              </div>
-              <span class="map-card__pin-pill" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-                  <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7"/>
-                </svg>
-              </span>
-            </div>
+            <iframe
+              class="map-card__frame"
+              src="https://yandex.ru/map-widget/v1/?ll=37.617698%2C55.755864&amp;z=15&amp;pt=37.617698,55.755864,pm2orgm"
+              title="Офис Велес на Яндекс Картах"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
           </div>
 
           <div class="contact-panel">

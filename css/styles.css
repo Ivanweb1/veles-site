@@ -4309,70 +4309,18 @@ body.page--light-top .site-header .nav-shell {
   min-height: 440px;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: var(--navy);
-  border: 1px solid rgba(232, 198, 115, 0.22);
-  box-shadow: var(--shadow-md);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  background: var(--linen-deep);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
 }
 
-.map-card__canvas {
+.map-card__frame {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  border: 0;
   display: block;
-}
-
-.map-card__badge {
-  position: relative;
-  z-index: 2;
-  margin: 20px;
-  padding: 18px 22px;
-  border-radius: 14px;
-  background: rgba(11, 18, 28, 0.82);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  border: 1px solid rgba(232, 198, 115, 0.26);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.map-card__badge strong {
-  display: block;
-  font-size: 15px;
-  font-weight: 500;
-  color: #ffffff;
-  margin-bottom: 3px;
-}
-
-.map-card__badge > div span {
-  display: block;
-  font-size: 13.5px;
-  color: rgba(245, 243, 238, 0.72);
-}
-
-.map-card__pin-pill {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: rgba(232, 198, 115, 0.14);
-  border: 1px solid rgba(232, 198, 115, 0.34);
-  color: var(--gold-champagne);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.map-card__pin-pill svg {
-  display: block;
-  width: 19px;
-  height: 19px;
 }
 
 .contact-panel {
