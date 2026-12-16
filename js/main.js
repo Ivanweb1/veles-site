@@ -553,6 +553,18 @@
     });
   }
 
+  document.querySelectorAll("[data-toggle-password]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const input = btn.closest(".password-field")?.querySelector("input");
+      if (!input) return;
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.classList.toggle("is-shown", show);
+      btn.setAttribute("aria-pressed", show ? "true" : "false");
+      btn.setAttribute("aria-label", show ? "Скрыть пароль" : "Показать пароль");
+    });
+  });
+
   document.querySelector("#register-demo")?.addEventListener("click", () => {
     window.location.href = "cabinet.html";
   });

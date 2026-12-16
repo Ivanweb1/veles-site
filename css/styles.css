@@ -4827,6 +4827,55 @@ a.contact-list__value:hover {
   margin-top: 6px;
 }
 
+.password-field {
+  position: relative;
+  display: block;
+}
+
+.password-field input {
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.password-toggle:hover {
+  color: var(--ink);
+  background: rgba(17, 22, 28, 0.06);
+}
+
+.password-toggle svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.password-toggle .icon-eye-off {
+  display: none;
+}
+
+.password-toggle.is-shown .icon-eye {
+  display: none;
+}
+
+.password-toggle.is-shown .icon-eye-off {
+  display: block;
+}
+
 .auth-card__actions .btn {
   width: 100%;
 }
