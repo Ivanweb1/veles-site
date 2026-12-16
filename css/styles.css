@@ -2728,7 +2728,7 @@ h1 em {
    8. INNER PAGES — Architectural Dark Hero, Service Hero, Catalog & Forms
    ========================================================================== */
 
-/* Shared Breadcrumbs on Dark */
+/* Shared Breadcrumbs */
 .breadcrumbs {
   display: flex;
   flex-wrap: wrap;
@@ -2736,44 +2736,57 @@ h1 em {
   gap: 8px;
   margin-bottom: 18px;
   font-size: 13px;
-  color: rgba(245, 243, 238, 0.56);
+  color: var(--ink-muted);
 }
 
 .breadcrumbs a {
-  color: rgba(245, 243, 238, 0.78);
+  color: var(--ink-secondary);
   transition: color 0.2s ease;
 }
 
 .breadcrumbs a:hover {
-  color: var(--gold-champagne);
+  color: var(--gold-ink);
 }
 
 .breadcrumbs__sep {
-  opacity: 0.42;
+  opacity: 0.45;
 }
 
 .breadcrumbs__current {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Breadcrumbs on dark photographic service hero */
+.service-hero .breadcrumbs {
+  color: rgba(245, 243, 238, 0.56);
+}
+
+.service-hero .breadcrumbs a {
+  color: rgba(245, 243, 238, 0.78);
+}
+
+.service-hero .breadcrumbs a:hover {
   color: var(--gold-champagne);
 }
 
-/* Dark Architectural Subpage Hero (Services, Apply, etc.) */
-.page-hero {
-  position: relative;
-  background: var(--navy);
-  color: #ffffff;
-  padding: clamp(134px, 14vw, 174px) 0 clamp(54px, 6.2vw, 80px);
-  overflow: hidden;
-  border-bottom: 1px solid rgba(232, 198, 115, 0.16);
+.service-hero .breadcrumbs__current {
+  color: var(--gold-champagne);
 }
 
-.page-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(58% 82% at 88% 12%, rgba(209, 153, 56, 0.16) 0%, transparent 62%),
-    radial-gradient(40% 60% at 12% 100%, rgba(18, 37, 58, 0.85) 0%, transparent 70%);
-  pointer-events: none;
+/* Solid frosted-dark floating nav on light-top inner pages */
+body.page--light-top .site-header .nav-shell {
+  background: rgba(11, 18, 28, 0.92);
+  border-color: rgba(232, 198, 115, 0.22);
+  box-shadow: 0 14px 36px rgba(11, 26, 42, 0.16);
+}
+
+/* Light Warm-Linen Editorial Subpage Hero (Services, Apply, etc.) */
+.page-hero {
+  position: relative;
+  background: var(--linen);
+  color: var(--ink);
+  padding: clamp(128px, 13vw, 162px) 0 clamp(32px, 4vw, 48px);
 }
 
 .page-hero .container {
@@ -2782,24 +2795,26 @@ h1 em {
 }
 
 .page-hero .kicker {
-  color: var(--gold-champagne);
+  color: var(--gold-ink);
 }
 
 .page-hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: 24px clamp(24px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 20px clamp(24px, 4vw, 56px);
   align-items: end;
+  padding-bottom: clamp(28px, 3.6vw, 40px);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .page-hero__title {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(2.25rem, 4.5vw, 4.1rem);
+  font-size: clamp(2.25rem, 4.4vw, 3.85rem);
   font-weight: 500;
-  line-height: 0.96;
+  line-height: 0.98;
   letter-spacing: -0.014em;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .page-hero__title em {
@@ -2808,30 +2823,31 @@ h1 em {
   font-weight: 500;
   line-height: 0.84;
   padding-left: 0.05em;
-  color: var(--gold-champagne);
+  color: var(--ink);
 }
 
 .page-hero__side {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 18px;
+  gap: 14px;
 }
 
 .page-hero__lead {
   margin: 0;
   max-width: 48ch;
-  font-size: clamp(15px, 1.2vw, 16.5px);
+  font-size: clamp(15px, 1.18vw, 16px);
   line-height: 1.56;
-  color: rgba(245, 243, 238, 0.8);
+  color: var(--ink-secondary);
 }
 
 .page-hero__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 18px;
+  gap: 8px 18px;
   font-size: 13px;
-  color: rgba(245, 243, 238, 0.66);
+  font-weight: 500;
+  color: var(--ink-muted);
 }
 
 .page-hero__meta span {
@@ -2846,6 +2862,10 @@ h1 em {
   height: 5px;
   border-radius: 50%;
   background: var(--gold-primary);
+}
+
+.page-hero + .section--linen {
+  padding-top: 0;
 }
 
 /* Photographic Service Hero Banner (FL & UL pages) */
@@ -2870,7 +2890,7 @@ h1 em {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 64% 42%;
+  object-position: 70% 48%;
 }
 
 .service-hero__shade {
@@ -2878,9 +2898,8 @@ h1 em {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(54% 66% at 78% 36%, rgba(209, 153, 56, 0.08) 0%, transparent 62%),
-    linear-gradient(90deg, rgba(11, 17, 25, 0.92) 0%, rgba(11, 17, 25, 0.68) 52%, rgba(11, 17, 25, 0.24) 100%),
-    linear-gradient(180deg, rgba(11, 17, 25, 0.48) 0%, rgba(11, 17, 25, 0.16) 44%, rgba(11, 17, 25, 0.9) 100%);
+    linear-gradient(90deg, rgba(11, 17, 25, 0.74) 0%, rgba(11, 17, 25, 0.34) 48%, rgba(11, 17, 25, 0.04) 100%),
+    linear-gradient(180deg, rgba(11, 17, 25, 0.42) 0%, rgba(11, 17, 25, 0.08) 44%, rgba(11, 17, 25, 0.86) 100%);
 }
 
 .service-hero__inner {
@@ -2972,14 +2991,6 @@ h1 em {
 
 .catalog-card:hover .catalog-card__media img {
   transform: scale(1.04);
-}
-
-.catalog-card__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(11, 18, 28, 0.34) 0%, rgba(11, 18, 28, 0.06) 45%, rgba(11, 18, 28, 0.56) 100%);
-  pointer-events: none;
 }
 
 .catalog-card__badges {
@@ -3932,6 +3943,10 @@ h1 em {
     height: 310px;
     -webkit-mask-image: linear-gradient(180deg, #000 56%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 56%, transparent 100%);
+  }
+
+  .service-hero__media img {
+    object-position: 80% 46%;
   }
 
   .service-hero__shade {
