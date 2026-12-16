@@ -6,6 +6,9 @@
     "apply.html",
     "service-bankruptcy-fl.html",
     "service-bankruptcy-ul.html",
+    "about.html",
+    "certification.html",
+    "contacts.html",
   ]);
 
   /* ------------------------------------------------------------------
