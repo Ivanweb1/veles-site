@@ -422,11 +422,13 @@
 
             <!-- Submit -->
             <div class="form-submit-bar">
-              <p class="form-consent">
-                Отправляя анкету, вы соглашаетесь с
-                <a href="privacy.html">Политикой конфиденциальности</a>.
-                Оплата на этом шаге не требуется.
-              </p>
+              <label class="form-consent">
+                <input type="checkbox" name="consent" required />
+                <span>
+                  Согласен с <a href="privacy.html">Политикой конфиденциальности</a> и&nbsp;обработкой данных.
+                  <span class="form-consent__sub">Оплата на этом шаге не требуется.</span>
+                </span>
+              </label>
               <button class="btn btn-primary" type="submit">
                 Отправить заявку
                 <span class="btn__icon" aria-hidden="true">
